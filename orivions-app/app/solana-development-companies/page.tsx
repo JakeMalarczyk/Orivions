@@ -18,6 +18,17 @@ const content: CategoryContent = {
   ctaHref: '/solana-dapp-development-quotes?ref=dev-category',
   sections: [
     {
+      heading: 'Solana development cost and timeline at a glance',
+      body: 'Typical builds by our dApp cost calculator method, before the security audit:',
+      bullets: [
+        ['Vesting program, basic interface', 'freelancer, 2-3 weeks, about $3,000-5,500.'],
+        ['NFT marketplace, production app', 'agency, 3-4 weeks, about $28,500-57,500.'],
+        ['Consumer app on existing protocols, web and mobile', 'agency, 5-7 weeks, about $48,500-96,500.'],
+        ['Lending protocol, 2 programs, oracle', 'agency, 7-10 weeks, about $73,500-147,000.'],
+      ],
+      link: { text: 'For a range based on your own scope, use the free', href: '/tools/solana-dapp-cost-calculator', label: 'Solana dApp cost calculator' },
+    },
+    {
       heading: 'Why hire a specialized Solana development company?',
       body: "Building on Solana requires genuine expertise with Rust, the Anchor framework, and Solana's account model, meaningfully different from EVM-based development. A team with real Solana experience avoids costly mistakes around account validation, compute budgets, and PDA (Program Derived Address) design that a generalist blockchain shop might not catch.",
     },
@@ -45,6 +56,15 @@ const content: CategoryContent = {
         ['Maintenance and upgrades', 'monitoring, program upgrades through a controlled process, and support after launch.'],
       ],
       link: { text: 'If you are not sure which approach to pick, see', href: '/blog/anchor-vs-native-rust-solana', label: 'Anchor vs native Rust for Solana programs' },
+    },
+    {
+      heading: 'What to check for each service',
+      bullets: [
+        ['Solana smart contract development', 'ask for mainnet programs in Anchor or native Rust, a sample test suite and how they design account and signer checks.'],
+        ['Solana DeFi app development', 'look for shipped lending, swap or vault code, oracle handling and fuzz or invariant tests, and plan a full independent audit.'],
+        ['Solana dApp development services', 'try the wallet flow, transaction errors and mobile support in apps they shipped, not only the on-chain part.'],
+        ['Solana development consulting', 'a short paid discovery or architecture review before a build; the output should be a written scope, the main risks and milestones.'],
+      ],
     },
     {
       heading: 'What to look for in a Solana dev shop',
@@ -102,7 +122,7 @@ const content: CategoryContent = {
   faqs: [
     {
       q: 'How much does it cost to build a Solana dApp?',
-      a: 'Pricing varies widely by scope: a simple program with a basic interface might start around $3,000-5,500, while a full protocol with frontend, multiple programs, and integrations can run $20,000 or more. See live indicative pricing on Orivions Market Insights.',
+      a: 'Pricing varies widely by scope: a simple program with a basic interface might start around $3,000-5,500, while a full protocol with frontend, multiple programs, and integrations can run $20,000 or more. Use the free Solana dApp cost calculator for a range for your own scope.',
     },
     {
       q: 'How long does it take to build a Solana program?',

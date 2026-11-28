@@ -18,6 +18,17 @@ const content: CategoryContent = {
   ctaHref: '/solana-audit-quotes?ref=audits-category',
   sections: [
     {
+      heading: 'Solana audit cost and timeline at a glance',
+      body: 'Typical prices by our audit cost calculator method, fix review included. Most audits take 1-3 weeks once they start.',
+      bullets: [
+        ['Token vesting, 500 lines', 'about $5,500-10,000.'],
+        ['Staking program, 1,500 lines', 'about $12,000-21,000.'],
+        ['Lending protocol, 2 programs, oracle, 3,000 lines', 'about $37,000-64,500.'],
+        ['Perps DEX, native Rust, 3 programs, 6,000 lines', 'about $90,500-158,000.'],
+      ],
+      link: { text: 'For a range based on your own code, use the free', href: '/tools/solana-audit-cost-calculator', label: 'Solana audit cost calculator' },
+    },
+    {
       heading: 'Why get a smart contract audit before launching on Solana?',
       body: 'Solana programs that handle user funds, token logic, or protocol governance carry real financial risk if they contain vulnerabilities. Unlike a typical web application, a bug in a deployed smart contract often cannot be quietly patched; it can mean an irreversible loss of funds. An independent audit catches logic errors, access-control issues, and Solana-specific pitfalls (account validation, PDA derivation, signer checks) before they reach mainnet.',
     },
@@ -43,6 +54,28 @@ const content: CategoryContent = {
         ['Final report', 'a final version you can share with users, partners and exchanges.'],
       ],
       link: { text: 'Plan your timeline with', href: '/blog/how-long-does-a-solana-audit-take', label: 'how long a Solana audit takes' },
+    },
+    {
+      heading: 'Solana security audit: what the report contains',
+      bullets: [
+        ['Scope and commit', 'the programs reviewed and the exact commit, so anyone can tie the report to the deployed code.'],
+        ['Method', 'manual review, tools and tests used, and what was out of scope.'],
+        ['Findings by severity', 'critical, high, medium, low and informational, each with an explanation.'],
+        ['A fix per finding', 'what to change and why, specific to your code.'],
+        ['Fix review status', 'which findings were fixed, which were acknowledged, checked against a later commit.'],
+      ],
+      link: { text: 'Already have one? See', href: '/blog/solana-audit-reports', label: 'where to find Solana audit reports and how to check them' },
+    },
+    {
+      heading: 'Who audits Solana programs',
+      body: "Independent security firms and researchers who specialize in Rust and Solana's account model. Before you book one, check:",
+      bullets: [
+        ['Public reports on Solana programs', 'not only EVM audits, with findings specific to the code.'],
+        ['Anchor and native Rust', 'whether they review the framework you use.'],
+        ['Named reviewers', 'who will actually read your code, and their past Solana work.'],
+        ['Fix review in the quote', 'and how long they keep it open after the first report.'],
+        ['Start date', 'good firms are often booked weeks ahead, so ask early.'],
+      ],
     },
     {
       heading: 'What to look for in a Solana auditor',

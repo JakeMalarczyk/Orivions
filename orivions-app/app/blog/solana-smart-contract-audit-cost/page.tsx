@@ -50,8 +50,8 @@ export default function PostPage() {
         with several interacting programs, oracles and complex math can run into the tens of
         thousands. For a range based on your own code, try our free{' '}
         <Link href="/tools/solana-audit-cost-calculator" className="text-blue-deep">Solana audit cost calculator</Link>;
-        live, indicative ranges from verified providers are on our{' '}
-        <Link href="/insights" className="text-blue-deep">insights page</Link>.
+        to compare real prices for your code, request{' '}
+        <Link href="/solana-audit-quotes?ref=audit-cost-guide" className="text-blue-deep">audit quotes from verified firms</Link>.
       </P>
       <P>
         Most auditors price by engineer-time: how many security engineers, for how many days. A
@@ -70,6 +70,16 @@ export default function PostPage() {
           ['Deliverables:', 'a fix review, a public report, economic or design review and post-audit support may or may not be included in the base price.'],
         ]}
       />
+
+      <H2>Smart contract audit price in 2026</H2>
+      <P>
+        In our calculator, one security engineer-day costs $1,600-2,800 in 2026. The price of an
+        audit is that day rate times the engineer-days your code needs: about 3.5 days for a
+        500-line program, 7.5 for a 1,500-line staking program and 23 for a 3,000-line DeFi
+        protocol with an oracle. That is how $5,500, $12,000 and $37,000 starting prices come
+        about. The same logic holds for smart contract audits on any chain: code size and
+        complexity set the days, the firm sets the day rate.
+      </P>
 
       <H2>Audit cost next to build cost</H2>
       <P>

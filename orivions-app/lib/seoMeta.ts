@@ -61,7 +61,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'A 30-minute due-diligence routine for Web3 service providers: on-chain work, repositories, audit reports, references, company details and the people behind it.',
   },
   'solana-smart-contract-audit-cost': {
-    title: 'Solana smart contract audit cost: $5.5K to $90K+',
+    title: 'Solana smart contract audit cost 2026: $5.5K to $90K+',
     description: 'What a Solana smart contract audit costs, why quotes for the same project differ, and how to get a better audit for the same budget.',
   },
   'anchor-vs-native-rust-solana': {

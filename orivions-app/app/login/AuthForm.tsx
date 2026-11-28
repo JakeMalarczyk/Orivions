@@ -124,8 +124,8 @@ export default function AuthForm() {
             <div className="text-white/60">Success fee, no subscription</div>
           </div>
           <div>
-            <div className="font-heading text-2xl font-semibold">Top 20</div>
-            <div className="text-white/60">Founding Provider badges</div>
+            <div className="font-heading text-2xl font-semibold">Up to 3</div>
+            <div className="text-white/60">Hand-picked providers per brief</div>
           </div>
         </div>
       </div>
