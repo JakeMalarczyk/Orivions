@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '@/components/PageHero';
-import { FOUNDER_JSONLD, SITE_URL, ogImageUrl } from '@/lib/blog';
+import { SITE_URL, ogImageUrl } from '@/lib/blog';
 
 const DESCRIPTION =
   'Orivions is the verified B2B marketplace for onchain teams. How it works for teams and providers, how verification works and how Orivions makes money.';
@@ -105,7 +105,6 @@ export default function AboutPage() {
         about: { '@id': `${SITE_URL}/#organization` },
         mainEntity: { '@id': `${SITE_URL}/#organization` },
       },
-      FOUNDER_JSONLD,
       {
         '@type': 'FAQPage',
         '@id': `${url}#faq`,

@@ -5,7 +5,6 @@ import { Newsreader, Inter } from 'next/font/google';
 import Script from 'next/script';
 import Footer from '@/components/Footer';
 import PageViewTracker from '@/components/PageViewTracker';
-import { FOUNDER_JSONLD } from '@/lib/blog';
 import { CONTACT_EMAIL } from '@/lib/contact';
 import './globals.css';
 
@@ -86,7 +85,6 @@ const siteJsonLd = {
         caption: 'Orivions',
       },
       image: { '@id': `${siteUrl}/#logo` },
-      founder: FOUNDER_JSONLD,
       email: CONTACT_EMAIL,
       contactPoint: {
         '@type': 'ContactPoint',

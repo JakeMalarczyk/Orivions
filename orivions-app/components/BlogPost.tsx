@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import PageHero from '@/components/PageHero';
-import { AUTHOR, FOUNDER_JSONLD, SITE_URL, isoDate, formatPostDate, getPost, ogImageUrl, postUrl, relatedPosts, type Post } from '@/lib/blog';
+import { AUTHOR, AUTHOR_JSONLD, SITE_URL, isoDate, formatPostDate, getPost, ogImageUrl, postUrl, relatedPosts, type Post } from '@/lib/blog';
 import { POST_SEO } from '@/lib/seoMeta';
 
 // Shared layout for every blog post: breadcrumb, byline with dates, FAQ block,
@@ -55,7 +55,7 @@ function jsonLd(post: Post) {
       keywords: post.tags.join(', '),
       articleSection: post.category,
       image: ogImageUrl(post.title, post.category),
-      author: FOUNDER_JSONLD,
+      author: AUTHOR_JSONLD,
       publisher: { '@id': `${SITE_URL}/#organization` },
     },
     {
@@ -185,7 +185,7 @@ export default function BlogPost({
         title={post.title}
         lede={
           <span className="text-base text-white/60">
-            By <span className="font-semibold text-white/80">{AUTHOR.name}</span>, {AUTHOR.role} ·{' '}
+            By <span className="font-semibold text-white/80">{AUTHOR.name}</span> ·{' '}
             <time dateTime={post.datePublished}>{formatPostDate(post.datePublished)}</time>
             {post.dateModified !== post.datePublished && (
               <>

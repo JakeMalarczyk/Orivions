@@ -26,24 +26,18 @@ export interface Post {
   faqs?: PostFaq[];
 }
 
-// Articles are written by the founder. Every page emits the same Person node
-// under the same @id, so search engines merge it into one person instead of two
-// conflicting ones.
+// Articles are published under the team name, not a person. The author points to the
+// same Organization node as the publisher, so search engines see one entity.
 export const AUTHOR = {
-  name: 'Kuba Malarczyk',
-  role: 'Founder',
+  name: 'Orivions team',
   url: `${SITE_URL}/about`,
 };
 
-export const FOUNDER_JSONLD = {
-  '@type': 'Person',
-  '@id': `${SITE_URL}/about#kuba-malarczyk`,
-  name: 'Kuba Malarczyk',
-  alternateName: ['Jakub (Kuba) Malarczyk', 'Jakub Malarczyk'],
-  jobTitle: 'Founder',
-  url: `${SITE_URL}/about`,
-  worksFor: { '@id': `${SITE_URL}/#organization` },
-  sameAs: ['https://x.com/Orivions', 'https://dev.to/orivions'],
+export const AUTHOR_JSONLD = {
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: 'Orivions',
+  url: SITE_URL,
 };
 
 /** Schema.org wants a full date-time with a time zone; posts store plain dates. */
