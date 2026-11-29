@@ -35,7 +35,7 @@ const SOCIAL_PROFILES = [
   'https://x.com/Orivions',
   'https://github.com/JakeMalarczyk/Orivions',
   'https://github.com/JakeMalarczyk/solana-security-checklists',
-  'https://dev.to/jakemalarczyk',
+  'https://dev.to/orivions',
 ];
 
 export const metadata: Metadata = {
