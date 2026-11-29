@@ -43,7 +43,7 @@ export const FOUNDER_JSONLD = {
   jobTitle: 'Founder',
   url: `${SITE_URL}/about`,
   worksFor: { '@id': `${SITE_URL}/#organization` },
-  sameAs: ['https://dev.to/orivions', 'https://github.com/JakeMalarczyk'],
+  sameAs: ['https://x.com/Orivions', 'https://dev.to/orivions'],
 };
 
 /** Schema.org wants a full date-time with a time zone; posts store plain dates. */

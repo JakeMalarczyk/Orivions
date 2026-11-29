@@ -33,8 +33,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://orivions.com';
 // AI answer engines connect them to orivions.com as one entity.
 const SOCIAL_PROFILES = [
   'https://x.com/Orivions',
-  'https://github.com/JakeMalarczyk/Orivions',
-  'https://github.com/JakeMalarczyk/solana-security-checklists',
   'https://dev.to/orivions',
 ];
 
