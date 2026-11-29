@@ -14,6 +14,18 @@ const VERDICT = {
   late: { title: 'Not realistic as planned', tone: 'border-danger/40' },
 } as const;
 
+const todayUtc = () => {
+  const now = new Date();
+  return new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+};
+// A step whose comfortable date has passed is due now; one whose latest date has passed is overdue.
+function when(dates: [Date, Date]): string {
+  const today = todayUtc();
+  if (dates[1] < today) return 'Overdue';
+  if (dates[0] < today) return 'Now';
+  return formatDate(dates[0]);
+}
+
 function parseDate(v: string): Date | null {
   const d = new Date(`${v}T00:00:00Z`);
   return Number.isNaN(d.getTime()) ? null : d;
@@ -29,8 +41,7 @@ export default function LaunchPlanner() {
   const plan = useMemo(() => {
     const l = parseDate(launch);
     if (!l || needs.length === 0) return null;
-    const now = new Date();
-    const today = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+    const today = todayUtc();
     const input: AuditInput = { lines, programs: 1, complexity, framework: 'anchor', integrations: 'none', fixReview: true, rush: false };
     return launchPlan(input, l, today, needs);
   }, [launch, lines, complexity, needs]);
@@ -51,7 +62,7 @@ export default function LaunchPlanner() {
         `Mainnet launch planned for ${formatDate(parseDate(launch)!)}.`,
         needs.includes('audit') && `About ${lines.toLocaleString('en-US')} lines of Rust, ${COMPLEXITY.find((c) => c.id === complexity)!.label.toLowerCase()} protocol.`,
         `We need ${NEEDS.filter((n) => needs.includes(n.id)).map((n) => n.smartMatch).join(', ')}.`,
-        ...plan.steps.filter((s) => s.need !== 'launch').map((s) => `${s.title}: by ${formatDate(s.dates[0])}.`),
+        ...plan.steps.filter((s) => s.need !== 'launch').map((s) => `${s.title}: ${when(s.dates) === 'Now' || when(s.dates) === 'Overdue' ? `as soon as possible (latest ${formatDate(s.dates[1])})` : `by ${formatDate(s.dates[0])}`}.`),
       ]
         .filter(Boolean)
         .join(' ')
@@ -120,7 +131,7 @@ export default function LaunchPlanner() {
                   <li key={s.need} className="border-b border-white/10 pb-3">
                     <div className="flex items-baseline justify-between gap-3">
                       <span className="font-semibold">{s.title}</span>
-                      <span className="whitespace-nowrap text-sm tabular-nums text-blue-light">{formatDate(s.dates[0])}</span>
+                      <span className="whitespace-nowrap text-sm tabular-nums text-blue-light">{s.need === 'launch' ? formatDate(s.dates[0]) : when(s.dates)}</span>
                     </div>
                     {s.need !== 'launch' && s.dates[1].getTime() !== s.dates[0].getTime() && (
                       <div className="mt-0.5 text-xs text-white/60">Latest: {formatDate(s.dates[1])}</div>
