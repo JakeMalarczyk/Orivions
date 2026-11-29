@@ -33,6 +33,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/tools/solana-audit-cost-calculator', label: 'Audit cost calculator' },
       { href: '/tools/solana-audit-readiness-check', label: 'Audit readiness check' },
       { href: '/tools/solana-audit-timeline-planner', label: 'Audit timeline planner' },
+      { href: '/tools/solana-launch-planner', label: 'Launch planner' },
       { href: '/tools/solana-dapp-cost-calculator', label: 'dApp cost calculator' },
       { href: '/tools/solana-program-check', label: 'Upgrade authority check' },
       { href: '/solana-glossary', label: 'Glossary' },

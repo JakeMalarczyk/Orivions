@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
+import Turnstile, { TURNSTILE_ENABLED, type TurnstileHandle } from '@/components/Turnstile';
 import { trackEvent } from '@/lib/analytics';
 import { READINESS_GROUPS, READINESS_ITEMS } from '@/lib/auditReadiness';
 
@@ -22,6 +23,64 @@ const BANDS = [
 ];
 
 const strip = (t: string) => t.replace(/\.$/, '');
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Optional: the visitor asks for the result by email. Goes through /api/concierge (captcha,
+// rate limit, admin notification) with source 'readiness-report'; a person sends the email.
+function EmailResult({ summary }: { summary: string }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [consent, setConsent] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [error, setError] = useState('');
+  const [token, setToken] = useState('');
+  const captcha = useRef<TurnstileHandle>(null);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    const fail = (m: string) => { setStatus('error'); setError(m); };
+    if (name.trim().length < 2) return fail('Enter your name.');
+    if (!EMAIL_RE.test(email.trim())) return fail('Enter a valid email address.');
+    if (!consent) return fail('Tick the box so we can email you.');
+    if (TURNSTILE_ENABLED && !token) return fail('Checking that you are human, try again in a moment.');
+    setStatus('loading');
+    try {
+      const res = await fetch('/api/concierge', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, need: summary, needCategory: 'Security audit', source: 'readiness-report', captchaToken: token }),
+      });
+      if (res.status === 429) return fail('Too many requests. Try again later.');
+      if (!res.ok) throw new Error('failed');
+      trackEvent('concierge_submit', { label: 'readiness-report' });
+      setStatus('success');
+    } catch {
+      fail('Something went wrong. Please try again.');
+    } finally {
+      captcha.current?.reset();
+    }
+  }
+
+  if (status === 'success') {
+    return <p className="mt-5 rounded-xl bg-white/10 p-4 text-sm">Thanks. We will email your result and the fix list within one business day.</p>;
+  }
+  return (
+    <form onSubmit={submit} noValidate className="mt-5 rounded-xl bg-white/10 p-4">
+      <div className="text-sm font-semibold">Email me this result</div>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" aria-label="Your name" className="mt-3 w-full rounded-lg px-3 py-2 text-sm text-ink" />
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" autoComplete="email" aria-label="Email" className="mt-2 w-full rounded-lg px-3 py-2 text-sm text-ink" />
+      <label className="mt-2 flex gap-2 text-xs text-white/75">
+        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-light" />
+        <span>Email me the result. Orivions may follow up once about an audit. See the <Link href="/privacy" className="underline">privacy policy</Link>.</span>
+      </label>
+      <Turnstile ref={captcha} onToken={setToken} action="readiness-report" className="mt-2" />
+      <button type="submit" disabled={status === 'loading'} className="mt-3 w-full rounded-lg border border-white/40 px-4 py-2 text-sm font-semibold disabled:opacity-60">
+        {status === 'loading' ? 'Sending…' : 'Send me the result'}
+      </button>
+      {status === 'error' && <p className="mt-2 text-xs font-medium text-danger">{error}</p>}
+    </form>
+  );
+}
 
 export default function ReadinessCheck() {
   const [answers, setAnswers] = useState<Record<string, Answer>>({});
@@ -112,6 +171,14 @@ export default function ReadinessCheck() {
               )}
             </>
           )}
+          {done && (
+            <EmailResult
+              summary={[
+                `Audit readiness result: ${score}% (${band.title}).`,
+                gaps.length ? `Open items: ${gaps.map((g) => `${strip(g.title)} (${answers[g.title] === 'no' ? 'not yet' : 'partly'})`).join('; ')}.` : 'No open items.',
+              ].join(' ')}
+            />
+          )}
           <Link
             href="/solana-audit-quotes?ref=audit-readiness#request"
             data-cta="audit-quotes-readiness"
@@ -119,7 +186,7 @@ export default function ReadinessCheck() {
           >
             Get up to 3 audit quotes in 72 hours →
           </Link>
-          <p className="mt-3 text-center text-xs text-white/60">Free for teams. Nothing you enter here leaves your browser.</p>
+          <p className="mt-3 text-center text-xs text-white/60">Free for teams. Your answers stay in your browser unless you ask us to email the result.</p>
         </div>
       </div>
     </div>

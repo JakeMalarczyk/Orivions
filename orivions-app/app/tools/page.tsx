@@ -27,6 +27,11 @@ const TOOLS = [
     text: 'Enter your mainnet launch date and code size and get the latest date to contact auditors, with the phases of an audit laid out.',
   },
   {
+    href: '/tools/solana-launch-planner',
+    title: 'Solana launch planner',
+    text: 'Enter your mainnet date and what you still need, and get the latest dates to book an audit, a lawyer, infrastructure and launch marketing.',
+  },
+  {
     href: '/tools/solana-dapp-cost-calculator',
     title: 'Solana dApp cost calculator',
     text: 'Build cost and timeline for your dApp: programs, frontend, backend, extras, and whether a freelancer or an agency builds it.',

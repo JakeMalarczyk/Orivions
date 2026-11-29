@@ -10,7 +10,7 @@ import { timingSafeEqual } from 'crypto';
 // Auth: "Authorization: Bearer <CRM_SYNC_SECRET>". Without the secret set the route refuses
 // every request. It needs the service role key, because the tables are admin-only under RLS.
 //
-// GET  -> { companies: [...], notes: [...] }
+// GET  -> { companies: [...], notes: [...], readinessReports: [...] }
 // POST -> body { companies: [{ id?, name, side, ... }], notes: [{ side, name, kind, body, created_at }] }
 //         companies with an id are updated, the others are inserted; notes are matched to their
 //         company by side + name and skipped when an identical note already exists.
@@ -65,14 +65,21 @@ export async function GET(request: Request) {
   const db = admin();
   if (!db) return NextResponse.json({ ok: false, error: 'no_service_key' }, { status: 500 });
 
-  const [companies, notes] = await Promise.all([
+  const [companies, notes, reports] = await Promise.all([
     db.from('crm_companies').select('*').order('id', { ascending: true }).limit(5000),
     db.from('crm_notes').select('id, company_id, kind, body, created_at').order('id', { ascending: true }).limit(20000),
+    // "Email me this result" requests from the audit readiness check; the daily routine emails them.
+    db
+      .from('concierge_requests')
+      .select('id, client_name, client_email, project_description, created_at')
+      .eq('category', 'readiness-report')
+      .order('created_at', { ascending: false })
+      .limit(50),
   ]);
   if (companies.error || notes.error) {
     return NextResponse.json({ ok: false, error: (companies.error ?? notes.error)?.message }, { status: 500 });
   }
-  return NextResponse.json({ ok: true, companies: companies.data, notes: notes.data });
+  return NextResponse.json({ ok: true, companies: companies.data, notes: notes.data, readinessReports: reports.data ?? [] });
 }
 
 export async function POST(request: Request) {

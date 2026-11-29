@@ -78,7 +78,7 @@ export default function ReadinessCheckPage() {
       <PageHero
         eyebrow={<><Link href="/tools" className="hover:text-white">Free tools</Link> / Audit readiness check</>}
         title={TITLE}
-        lede="Twelve questions about your code, documentation, tests and process. See how ready your Solana program is for an audit and what to fix before the start date. Two minutes, no signup, and nothing you select leaves your browser."
+        lede="Twelve questions about your code, documentation, tests and process. See how ready your Solana program is for an audit and what to fix before the start date. Two minutes, no signup. Your answers stay in your browser unless you ask us to email the result."
       />
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 md:px-8">
         <ReadinessCheck />
