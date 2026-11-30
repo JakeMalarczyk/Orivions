@@ -168,7 +168,7 @@ export default function PostPage() {
       </P>
 
       <P>
-        Also useful: <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">how to secure the upgrade authority with a multisig</Link>.
+        Also useful: <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">how to secure the upgrade authority with a multisig</Link>. If your program reads prices, run the eight checks in <Link href="/blog/solana-oracle-risks" className="text-blue-deep">Solana oracle risks for protocol teams</Link>.
       </P>
 
       <P>
