@@ -617,7 +617,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 8,
     datePublished: '2026-10-17',
-    dateModified: '2026-11-26',
+    dateModified: '2026-11-30',
     tags: ['Guides', 'Security', 'Launch'],
     faqs: [
       {
@@ -900,7 +900,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 6,
     datePublished: '2026-11-12',
-    dateModified: '2026-11-12',
+    dateModified: '2026-11-30',
     tags: ['Guides', 'Infrastructure', 'Operations', 'Launch'],
     faqs: [
       {
@@ -1174,6 +1174,41 @@ export const POSTS: Post[] = [
       {
         q: 'What if a project has no public audit report?',
         a: 'Ask the team for the report and the audited commit. If they cannot share either, treat the program as unaudited and size your exposure accordingly.',
+      },
+    ],
+  },
+  {
+    slug: 'solana-oracle-risks',
+    title: 'Solana oracle risks: eight checks for protocol teams',
+    description:
+      'Solana oracle risks for protocol teams: stale prices, wrong feed IDs, fake accounts, confidence intervals, exponents, thin sources, update choice and outages.',
+    excerpt:
+      'Most oracle bugs come from a program trusting a price it should have rejected. Eight checks to run before mainnet, with a Pyth example and what to tell your auditor.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-11-30',
+    dateModified: '2026-11-30',
+    tags: ['Guides', 'Security', 'Audits', 'DeFi', 'Launch'],
+    faqs: [
+      {
+        q: 'What is an oracle on Solana?',
+        a: 'A service that brings off-chain data, usually asset prices, on-chain. The oracle network writes signed prices into accounts, and a Solana program reads those accounts and decides whether to trust them.',
+      },
+      {
+        q: 'What is a stale price and how do I prevent it?',
+        a: 'A price that was correct some time ago but not now. Set a maximum age that fits your product and reject older updates on every read. With Pyth, get_price_no_older_than takes that age and the expected feed ID.',
+      },
+      {
+        q: 'How should a protocol use the Pyth confidence interval?',
+        a: 'Pyth documents the lower bound as protection against a price pushed down and the upper bound against a price pushed up, and suggests pausing new activity when confidence divided by price passes a threshold you choose.',
+      },
+      {
+        q: 'Can I use an AMM pool price as an oracle?',
+        a: 'Not for lending, liquidations or anything that moves funds on the price. A single pool spot price can be moved inside one transaction. Use a feed that aggregates many sources.',
+      },
+      {
+        q: 'What should happen when the oracle stops updating?',
+        a: 'Decide before launch. Usually new borrowing, trading or liquidations that need a fresh price stop, while actions that reduce risk, such as repaying debt, keep working. Write it into the incident plan.',
       },
     ],
   },
