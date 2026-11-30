@@ -77,7 +77,11 @@ export default function PostPage() {
       <P>
         If your program reads a price feed, check how old the last update is. A stale price can let
         a bad trade or liquidation through. Decide your own limit, enforce it in the program, and
-        alert when the feed gets close to it.
+        alert when the feed gets close to it. The other checks for price reads are in{' '}
+        <Link href="/blog/solana-oracle-risks" className="text-blue-deep">
+          Solana oracle risks for protocol teams
+        </Link>
+        .
       </P>
 
       <H2>5. Your RPC and data pipeline</H2>
