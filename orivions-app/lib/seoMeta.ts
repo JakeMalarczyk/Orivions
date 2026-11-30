@@ -144,6 +144,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'Solana audit reports: where to find and check them',
     description: 'Where to find Solana audit reports and five checks that tie a report to the program on mainnet: commit, scope, findings, fix review and upgrade authority.',
   },
+  'solana-oracle-risks': {
+    title: 'Solana oracle risks: 8 checks for protocol teams',
+    description: 'Solana oracle risks: stale prices, wrong feed IDs, fake accounts, confidence intervals, exponents, thin sources and outages. Eight checks before mainnet.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',
