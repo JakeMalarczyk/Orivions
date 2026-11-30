@@ -293,6 +293,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['upgrade-authority', 'multisig', 'program', 'audit'],
   },
+  oracle: {
+    why: 'Lending, perps, vaults and stablecoins act on prices they cannot see themselves. A wrong price read by the program can trigger bad liquidations or let someone borrow against inflated collateral in a single transaction.',
+    check: [
+      'Ask which feeds the program reads, the maximum price age it accepts and how it uses the confidence interval.',
+      'Ask what stops and what keeps working when the feed is stale, and who can change the oracle settings.',
+    ],
+    related: ['account', 'audit', 'timelock', 'multisig'],
+  },
+  'associated-token-account': {
+    why: 'Almost every token transfer goes to an associated token account, so programs that accept token accounts have to check them. A token account that is not the expected one, or belongs to another mint, is a classic way to redirect funds.',
+    check: [
+      'Ask how each instruction checks the mint, owner and token program of every token account it receives.',
+      'Ask whether the code handles both the Token program and Token-2022 where it accepts any mint.',
+    ],
+    related: ['spl-token', 'token-2022', 'pda', 'rent'],
+  },
+  'recent-blockhash': {
+    why: 'Expired blockhashes are a common reason transactions fail under load or in slow signing flows such as multisigs and hardware wallets. How a team retries with a new blockhash also decides whether users risk sending the same action twice.',
+    check: [
+      'Ask how the client fetches the blockhash and with which commitment level.',
+      'Ask how retries work and how the app confirms that an earlier attempt did not land.',
+    ],
+    related: ['durable-nonce', 'commitment-level', 'priority-fee', 'versioned-transaction'],
+  },
+  'audit-scope': {
+    why: 'Price, timeline and the value of the report all follow from the scope. Teams often learn too late that the admin instructions, an off-chain keeper or a later commit were never reviewed.',
+    check: [
+      'Ask the auditor to confirm the repository, commit and every program in writing before the start.',
+      'List what is out of scope and decide whether it needs its own review.',
+    ],
+    related: ['audit', 'fix-review', 'verifiable-build', 'bug-bounty'],
+  },
+  'fix-review': {
+    why: 'Fixes are new code written under time pressure, and some of them introduce new bugs. Without a fix review the report shows problems found, not problems solved, and partners reading it will notice.',
+    check: [
+      'Ask whether the fix review is included in the quote and how long it takes.',
+      'Ask the auditor to name the fix commit in the final report, and deploy exactly that commit.',
+    ],
+    related: ['audit', 'audit-scope', 'verifiable-build', 'upgrade-authority'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.
@@ -722,6 +762,62 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Setting a delay so short that users cannot react in time.',
       'Leaving a second admin path that skips the timelock.',
       'Queuing changes without telling the community where to watch for them.',
+    ],
+  },
+  oracle: {
+    inPractice: [
+      'Solana programs usually read a pull oracle: someone posts a signed price update to an account, and the program reads it. With Pyth the program takes a PriceUpdateV2 account and asks for a price no older than a set age for one feed ID.',
+      'Each read should check the account owner, the feed ID and the age, then apply the exponent and the confidence interval before the price is used in any formula.',
+    ],
+    mistakes: [
+      'Accepting any price age, so an old price drives a liquidation.',
+      'Not checking the feed ID, so a valid update for another asset is accepted.',
+      'Using a single AMM pool spot price as a price feed.',
+      'Letting one admin key change the feed or the limits without a multisig or timelock.',
+    ],
+  },
+  'associated-token-account': {
+    inPractice: [
+      'The Associated Token Account program derives the address from the wallet, the token program and the mint. Because the token program is part of the seeds, the same wallet and mint give a different address under Token-2022.',
+      'The account has to exist before it can receive tokens. Senders often create it in the same transaction with an idempotent create instruction, which costs rent paid by the creator.',
+    ],
+    mistakes: [
+      'Accepting a token account without checking its mint and owner.',
+      'Deriving the address with the Token program for a Token-2022 mint.',
+      'Forgetting that a PDA owner is off the curve and needs the matching option in client libraries.',
+    ],
+  },
+  'recent-blockhash': {
+    inPractice: [
+      'The client fetches a blockhash, builds and signs the transaction, and sends it. If it does not land before the blockhash expires, it has to be rebuilt with a new blockhash and signed again.',
+      'For flows where signing takes longer than the blockhash lives, such as offline or multisig signing, a durable nonce replaces the recent blockhash.',
+    ],
+    mistakes: [
+      'Fetching the blockhash with finalized commitment, which leaves less time before it expires.',
+      'Resending with a new blockhash without checking whether the first attempt landed.',
+      'Building long signing flows on a recent blockhash instead of a durable nonce.',
+    ],
+  },
+  'audit-scope': {
+    inPractice: [
+      'A scope names the repository URL, the commit hash, the programs or files in review and the documentation the auditor gets. Quotes and dates are given for that scope, so changing it during the audit moves both.',
+      'Code freeze means no commits to in-scope code during the review, except agreed fixes.',
+    ],
+    mistakes: [
+      'Changing in-scope code after the audit starts.',
+      'Leaving out admin instructions, upgrade scripts or off-chain components that hold keys.',
+      'Calling a program audited when the deployed commit is not the one in the scope.',
+    ],
+  },
+  'fix-review': {
+    inPractice: [
+      'After the first report the team fixes findings in new commits and sends them back. The auditor reviews the changes and marks each finding, for example as fixed, partly fixed or acknowledged.',
+      'The final report names the commit after fixes. That commit is the one to deploy and to publish as a verifiable build.',
+    ],
+    mistakes: [
+      'Not including the fix review in the quote or the timeline.',
+      'Mixing new features into fix commits, which puts them outside the review.',
+      'Deploying a commit other than the one the fix review covered.',
     ],
   },
 };
