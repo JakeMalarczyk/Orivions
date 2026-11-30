@@ -256,6 +256,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A mandatory delay between queuing a sensitive change, such as a program upgrade or a parameter change, and executing it. The delay gives users time to review the change or exit.',
     link: { href: '/blog/solana-program-upgrade-authority-multisig', label: 'Securing the upgrade authority' },
   },
+  {
+    term: 'Oracle',
+    id: 'oracle',
+    definition:
+      'A service that brings off-chain data, most often asset prices, on-chain so programs can use it. On Solana the oracle network writes signed prices into accounts, and each program decides whether to trust what it reads.',
+    link: { href: '/blog/solana-oracle-risks', label: 'Solana oracle risks for protocol teams' },
+  },
+  {
+    term: 'Associated token account',
+    id: 'associated-token-account',
+    definition:
+      'The default token account for a given wallet and mint, at an address derived from the wallet, the token program and the mint. Anyone can compute that address, so wallets and programs know where to send tokens.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Recent blockhash',
+    id: 'recent-blockhash',
+    definition:
+      'A recent block hash that every Solana transaction must include. It shows the network the transaction is fresh and prevents it from being processed twice; after about 150 blocks the transaction can no longer land.',
+    link: { href: '/blog/how-to-choose-a-solana-rpc-provider', label: 'How to choose a Solana RPC provider' },
+  },
+  {
+    term: 'Audit scope',
+    id: 'audit-scope',
+    definition:
+      'The exact code an audit covers: repository, commit, programs and the features in and out of review. Anything outside the scope, including later commits, is not covered by the report.',
+    link: { href: '/blog/how-to-write-an-rfp-for-a-smart-contract-audit', label: 'How to write an audit RFP' },
+  },
+  {
+    term: 'Fix review',
+    id: 'fix-review',
+    definition:
+      'A follow-up check in which the auditor confirms that the fixes for reported findings work and add no new problems. The final report then shows the status of each finding and the commit that was checked.',
+    link: { href: '/blog/how-to-read-a-smart-contract-audit-report', label: 'How to read an audit report' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {
