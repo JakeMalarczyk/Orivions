@@ -154,7 +154,7 @@ export default function AuditCalculator() {
             and documentation. See the methodology below.
           </p>
           <Link
-            href="/solana-audit-quotes?ref=audit-calculator#request"
+            href={`/solana-audit-quotes?ref=audit-calculator&need=${encodeURIComponent(`${matchNeed} ${input.fixReview ? 'Fix review included.' : ''} ${input.rush ? 'Start within two weeks. ' : ''}Calculator estimate: ${formatUsd(result.costLow)} to ${formatUsd(result.costHigh)}, ${result.engineerDays} engineer-days, ${result.weeks[0]} to ${result.weeks[1]} weeks.`.replace(/\s+/g, ' ').trim())}#request`}
             data-cta="audit-quotes-calculator"
             className="mt-5 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
           >

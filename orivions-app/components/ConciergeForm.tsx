@@ -27,11 +27,13 @@ interface Props {
   source: string;
   title?: string;
   text?: string;
+  /** Preselected "What you need" value, for example from a tool that already knows it. */
+  category?: string;
   /** Example briefs shown as chips; defaults to one per main category. */
   examples?: { label: string; text: string }[];
 }
 
-export default function ConciergeForm({ need: initialNeed, source, title, text, examples = EXAMPLES }: Props) {
+export default function ConciergeForm({ need: initialNeed, source, title, text, category, examples = EXAMPLES }: Props) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -40,7 +42,7 @@ export default function ConciergeForm({ need: initialNeed, source, title, text, 
   const [timeline, setTimeline] = useState('');
   // Optional project details (collapsed by default).
   const [website, setWebsite] = useState('');
-  const [needCategory, setNeedCategory] = useState('');
+  const [needCategory, setNeedCategory] = useState(category && NEEDS.includes(category) ? category : '');
   const [stage, setStage] = useState('');
   const [chain, setChain] = useState('');
   const [funding, setFunding] = useState('');

@@ -56,6 +56,10 @@ export default function TimelinePlanner() {
   }
 
   const verdict = plan ? VERDICT[plan.status] : null;
+  const brief = [
+    `Solana audit, about ${input.lines.toLocaleString('en-US')} lines of Rust, ${input.programs} program${input.programs > 1 ? 's' : ''}, ${COMPLEXITY.find((c) => c.id === input.complexity)?.label.toLowerCase()} protocol, ${input.framework === 'native' ? 'native Rust' : 'Anchor'}${input.fixReview ? ', fix review included' : ''}.`,
+    plan && launch ? `Mainnet launch ${formatDate(parseDate(launch)!)}; latest comfortable date to contact auditors ${formatDate(plan.contactBy[0])}.` : '',
+  ].filter(Boolean).join(' ');
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
@@ -144,7 +148,7 @@ export default function TimelinePlanner() {
           )}
           <p className="mt-5 text-xs leading-relaxed text-white/60">A planning range, not a booking. Real calendars depend on the firm.</p>
           <Link
-            href="/solana-audit-quotes?ref=audit-timeline#request"
+            href={`/solana-audit-quotes?ref=audit-timeline&need=${encodeURIComponent(brief)}#request`}
             data-cta="audit-quotes-timeline"
             className="mt-5 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
           >

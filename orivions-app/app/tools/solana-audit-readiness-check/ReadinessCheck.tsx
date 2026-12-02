@@ -93,6 +93,10 @@ export default function ReadinessCheck() {
   const band = BANDS.find((b) => score >= b.min)!;
   const gaps = READINESS_ITEMS.filter((i) => answers[i.title] && answers[i.title] !== 'yes');
 
+  const brief = done
+    ? `Audit readiness check: ${score}% (${band.title}). ${gaps.length ? `Open items: ${gaps.map((g) => strip(g.title)).join('; ')}.` : 'No open items.'} Looking for audit quotes.`
+    : '';
+
   function answer(title: string, value: Answer) {
     const next = { ...answers, [title]: value };
     setAnswers(next);
@@ -180,7 +184,7 @@ export default function ReadinessCheck() {
             />
           )}
           <Link
-            href="/solana-audit-quotes?ref=audit-readiness#request"
+            href={`/solana-audit-quotes?ref=audit-readiness${brief ? `&need=${encodeURIComponent(brief)}` : ''}#request`}
             data-cta="audit-quotes-readiness"
             className="mt-6 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
           >

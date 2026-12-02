@@ -3,7 +3,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import PageHero from '@/components/PageHero';
+import { Suspense } from 'react';
 import ConciergeForm from '@/components/ConciergeForm';
+import PrefilledConciergeForm from '@/components/PrefilledConciergeForm';
 import { SITE_URL, ogImageUrl } from '@/lib/blog';
 
 // Client offer: send one scope, get up to three comparable audit quotes.
@@ -144,13 +146,24 @@ export default function AuditQuotesPage() {
         </div>
 
         <div className="mx-auto mt-10 max-w-3xl" id="request">
-          <ConciergeForm
-            need=""
-            source="audit-quotes"
-            examples={EXAMPLES}
-            title="Request audit quotes"
-            text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 72 hours on business days."
-          />
+          <Suspense
+            fallback={
+              <ConciergeForm
+                need=""
+                source="audit-quotes"
+                examples={EXAMPLES}
+                title="Request audit quotes"
+                text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 72 hours on business days."
+              />
+            }
+          >
+            <PrefilledConciergeForm
+              source="audit-quotes"
+              examples={EXAMPLES}
+              title="Request audit quotes"
+              text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 72 hours on business days."
+            />
+          </Suspense>
         </div>
 
         <div className="mx-auto mt-14 max-w-3xl">
