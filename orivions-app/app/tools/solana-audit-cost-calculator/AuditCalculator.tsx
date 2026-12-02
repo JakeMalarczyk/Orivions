@@ -174,7 +174,7 @@ export default function AuditCalculator() {
             Share this estimate on X ↗
           </a>
         </div>
-        <details className="group mt-4 rounded-2xl border border-line">
+        <details open className="group mt-4 rounded-2xl border border-line">
           <summary className="cursor-pointer select-none px-5 py-4 text-sm font-semibold text-ink">
             Email me this estimate and a shortlist
             <span className="block text-xs font-normal text-gray-soft">Free. A person at Orivions replies, usually within two business days.</span>
