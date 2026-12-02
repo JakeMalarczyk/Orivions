@@ -11,7 +11,7 @@ const DESCRIPTION =
   'Audit, market maker, legal, tokenomics and launch marketing: send your token launch plan once and get verified providers in the right order. Free.';
 
 export const metadata: Metadata = {
-  title: 'Solana Token Launch: Audit, Market Maker, Legal, Marketing',
+  title: 'Solana Token Launch Package: Audit to Marketing',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

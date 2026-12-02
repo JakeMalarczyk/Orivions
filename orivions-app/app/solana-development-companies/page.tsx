@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana Development Companies: Compare Vetted Teams',
+  title: 'Solana Development Companies: Compare Teams',
   description:
     'Find a Solana development company for smart contracts, DeFi and dApps. Compare vetted Anchor and full-stack teams, pricing and red flags. Free shortlist.',
   alternates: { canonical: '/solana-development-companies' },

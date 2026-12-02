@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana Marketing Agency: How to Choose and Pricing',
+  title: 'Solana Marketing Agency: Choosing and Pricing',
   description:
     'How to choose a Solana marketing agency: community, KOL and launch campaigns, red flags, pricing and metrics. Browse vetted agencies, free to contact.',
   alternates: { canonical: '/solana-marketing-growth-agencies' },

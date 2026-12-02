@@ -12,7 +12,7 @@ const DESCRIPTION =
   'Got your Solana audit report? Get matched with verified Solana developers for fixes, a multisig upgrade authority and a verifiable build. Free.';
 
 export const metadata: Metadata = {
-  title: 'Fix Solana Audit Findings: Developers for Remediation',
+  title: 'Fix Solana Audit Findings: Find Developers',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

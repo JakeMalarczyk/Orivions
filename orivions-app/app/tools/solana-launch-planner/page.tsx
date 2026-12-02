@@ -14,7 +14,7 @@ const DESCRIPTION =
   'Free planner: enter your mainnet date and get the latest dates to book an audit, a lawyer, infrastructure and launch marketing. No signup.';
 
 export const metadata: Metadata = {
-  title: 'Solana Launch Planner: Audit, Legal and Marketing Dates (free)',
+  title: 'Solana Launch Planner: Audit, Legal, Marketing',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

@@ -18,7 +18,7 @@ const DESCRIPTION =
   'Solana program under 2,000 lines? Send your scope once and get up to 3 quotes from verified audit firms in 72 hours, start within 2 weeks. Free.';
 
 export const metadata: Metadata = {
-  title: 'Small Solana Audit: 3 Quotes in 72h, Start in 2 Weeks',
+  title: 'Small Solana Audit: 3 Quotes in 72 Hours',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

@@ -11,7 +11,7 @@ const DESCRIPTION =
   'Building a Solana dApp or MVP? Send one brief and get up to 3 comparable quotes from verified Solana development companies. Free for teams.';
 
 export const metadata: Metadata = {
-  title: 'Solana dApp Development Quotes from Vetted Companies',
+  title: 'Solana dApp Development Quotes, Vetted Teams',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {

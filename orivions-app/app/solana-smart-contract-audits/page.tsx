@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana Smart Contract Audit: Cost, Auditors, Quotes',
+  title: 'Solana Smart Contract Audits: Cost and Quotes',
   description:
     'Solana smart contract audit: what it covers, typical cost and timeline, and how to choose an auditor. Get up to 3 comparable quotes from vetted firms, free.',
   alternates: { canonical: '/solana-smart-contract-audits' },

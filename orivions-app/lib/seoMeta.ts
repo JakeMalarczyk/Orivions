@@ -9,7 +9,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'Is there a marketplace for Solana service providers? Ecosystem directories, bounty boards, audit contests, freelance sites and vetted marketplaces explained.',
   },
   'how-to-evaluate-a-crypto-market-maker': {
-    title: 'Crypto market maker: questions to ask and red flags',
+    title: 'Crypto market maker: questions and red flags',
     description: 'What to ask a crypto market maker before you sign, how to check what they actually do (spread, depth, reporting) and the red flags to walk away from.',
   },
   'how-to-compare-solana-audit-firms': {
@@ -33,7 +33,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'A Solana token launch checklist: mint and freeze authority, metadata, Token-2022 extensions, supply and vesting, liquidity, audits and legal review.',
   },
   'smart-contract-audit-vs-bug-bounty': {
-    title: 'Bug bounty or audit: which does your protocol need?',
+    title: 'Bug bounty or audit: what your protocol needs',
     description: 'Audit before launch, bug bounty after. What each one catches, what it costs on Solana and how to combine them at your stage.',
   },
   'how-to-read-a-smart-contract-audit-report': {
@@ -61,7 +61,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'A 30-minute due-diligence routine for Web3 service providers: on-chain work, repositories, audit reports, references, company details and the people behind it.',
   },
   'solana-smart-contract-audit-cost': {
-    title: 'Solana smart contract audit cost 2026: $5.5K to $90K+',
+    title: 'Solana smart contract audit cost 2026: $5.5K-$90K+',
     description: 'What a Solana smart contract audit costs, why quotes for the same project differ, and how to get a better audit for the same budget.',
   },
   'anchor-vs-native-rust-solana': {
@@ -109,7 +109,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'What to monitor on a live Solana program: failed transactions, upgrade changes, keeper balances, oracle freshness and RPC lag, and who should own each alert.',
   },
   'dao-legal-structure-wrapper-options': {
-    title: 'DAO legal wrapper: legal structure options for a DAO',
+    title: 'DAO legal wrapper: structure options compared',
     description: 'Which legal structure fits your DAO: Wyoming DAO LLC, Marshall Islands DAO LLC, Cayman foundation company or Swiss structures, and what to ask a lawyer.',
   },
   'how-to-write-an-rfp-for-a-smart-contract-audit': {
@@ -129,7 +129,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'How to choose a crypto lawyer for a token launch: what to cover, questions to ask, jurisdiction, MiCA, fee structure and red flags. Not legal advice.',
   },
   'solana-verifiable-builds-explained': {
-    title: 'Solana verifiable builds explained: setup and checks',
+    title: 'Solana verifiable builds: setup and checks',
     description: 'What a Solana verifiable build proves and what it does not, setup with solana-verify and Docker, multisig authorities, hash mismatches and upgrades.',
   },
   'solana-incident-response-plan': {
@@ -141,7 +141,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'How Solana audit subsidy programs work: who decides, how much they cover, cohorts and vouchers, and how to prepare a strong application with real quotes.',
   },
   'solana-audit-reports': {
-    title: 'Solana audit reports: where to find and check them',
+    title: 'Solana audit reports: find and check them',
     description: 'Where to find Solana audit reports and five checks that tie a report to the program on mainnet: commit, scope, findings, fix review and upgrade authority.',
   },
   'solana-oracle-risks': {
