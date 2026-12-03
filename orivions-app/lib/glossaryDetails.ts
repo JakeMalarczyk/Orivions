@@ -333,6 +333,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['audit', 'audit-scope', 'verifiable-build', 'upgrade-authority'],
   },
+  'signer-check': {
+    why: 'A missing signer check is one of the oldest and most costly Solana bugs: an instruction that moves funds or changes settings but never confirms that the authority approved it. Auditors check every instruction for it first.',
+    check: [
+      'Ask which account is the authority in each instruction and where the code requires its signature.',
+      'Ask whether admin and withdraw instructions are tested with a transaction that is not signed by the authority.',
+    ],
+    related: ['account', 'anchor', 'multisig', 'audit'],
+  },
+  'arithmetic-overflow': {
+    why: 'Token amounts, fees, rewards and prices are all integer maths. An overflow or a rounding error can mint more than intended, zero out a fee or lock funds, and it often shows only with extreme inputs that normal tests never use.',
+    check: [
+      'Ask whether overflow checks are enabled in the release profile and whether the code uses checked arithmetic.',
+      'Ask how rounding is handled in fee and reward calculations, and which side it favours.',
+    ],
+    related: ['program', 'anchor', 'audit', 'fuzz-testing'],
+  },
+  'fuzz-testing': {
+    why: 'Fuzzing explores input combinations that nobody thought to write a test for, so it is a good complement to an audit and to unit tests. A team that already fuzzes its program gives auditors a head start and usually has fewer findings.',
+    check: [
+      'Ask which invariants the fuzz tests check, for example that total supply or vault balances stay consistent.',
+      'Ask how often the fuzz tests run and whether they run on every change.',
+    ],
+    related: ['audit', 'anchor', 'arithmetic-overflow', 'bug-bounty'],
+  },
+  devnet: {
+    why: 'Devnet is where a team proves that deployment, upgrade and client flows work before real funds are at stake. It does not show how a program behaves under mainnet load, so it supports a launch plan but cannot replace one.',
+    check: [
+      'Ask for a full rehearsal on devnet: deploy, initialize, run the main flows and perform an upgrade.',
+      'Ask what will be re-checked on mainnet at small size before the public launch.',
+    ],
+    related: ['program', 'verifiable-build', 'upgrade-authority', 'priority-fee'],
+  },
+  'token-vesting': {
+    why: 'Investors, partners and exchanges read the vesting terms to judge a token launch, so the schedule has to match the documents. The program that holds locked tokens is a high-value target and needs the same review as any vault.',
+    check: [
+      'Ask who can create, change or cancel a schedule, and whether that right sits behind a multisig or timelock.',
+      'Ask how the program handles a recipient wallet that is lost or replaced.',
+    ],
+    related: ['spl-token', 'multisig', 'timelock', 'audit'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.
@@ -818,6 +858,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Not including the fix review in the quote or the timeline.',
       'Mixing new features into fix commits, which puts them outside the review.',
       'Deploying a commit other than the one the fix review covered.',
+    ],
+  },
+  'signer-check': {
+    inPractice: [
+      'In Anchor, declaring an account as Signer makes the program reject the transaction if that account did not sign. In native Rust the program has to check the is_signer flag itself.',
+      'The signer must also be the right signer. The program compares it with the authority stored in the state account, for example with an Anchor has_one constraint, so a valid signature from an unrelated wallet does not count.',
+    ],
+    mistakes: [
+      'Taking the authority as a plain account and never checking that it signed.',
+      'Checking that someone signed but not that the signer is the stored authority.',
+      'Adding admin instructions late and leaving them without the check that other instructions have.',
+    ],
+  },
+  'arithmetic-overflow': {
+    inPractice: [
+      'Rust only panics on overflow when overflow checks are on. Anchor projects normally set overflow-checks to true in the release profile, and careful code also uses checked_add, checked_sub and checked_mul and returns an error on failure.',
+      'Fee and reward formulas also need a rounding rule. Rounding in the user’s favour on every call can drain a pool slowly, so the rounding direction is chosen on purpose.',
+    ],
+    mistakes: [
+      'Leaving overflow checks off in the release profile and assuming debug tests prove safety.',
+      'Casting between integer sizes, for example u128 to u64, without a check.',
+      'Multiplying before dividing in a way that overflows, or dividing first and losing precision.',
+    ],
+  },
+  'fuzz-testing': {
+    inPractice: [
+      'A fuzz test generates random sequences of instructions with random arguments and accounts, runs them against the program and checks invariants after each step, for example that a vault balance equals the sum of deposits.',
+      'When a run breaks an invariant, the tool saves the input so the team can replay it, fix the bug and keep the case as a regression test.',
+    ],
+    mistakes: [
+      'Writing fuzz tests with no invariants, so they only check that the program does not crash.',
+      'Running them once before the audit and never again after code changes.',
+      'Using inputs so narrow that the interesting paths are never reached.',
+    ],
+  },
+  devnet: {
+    inPractice: [
+      'Devnet uses test SOL from a faucet, which has rate limits. Teams deploy the program there, run the full client flow and rehearse upgrades with the same scripts planned for mainnet.',
+      'Because devnet has little real traffic, compute limits, priority fees and RPC behaviour under load show only on mainnet, so a small mainnet test with limited funds is a common next step.',
+    ],
+    mistakes: [
+      'Treating a clean devnet run as proof that the program will hold up under mainnet load.',
+      'Using different build settings or keys on devnet than the ones planned for mainnet.',
+      'Leaving devnet addresses or endpoints in the production client configuration.',
+    ],
+  },
+  'token-vesting': {
+    inPractice: [
+      'A typical schedule has a start time, a cliff, an end time and a total amount. The locked tokens sit in a vault controlled by the program, and the recipient can claim the part that has unlocked so far.',
+      'Teams decide in advance whether a schedule can be cancelled, for example when a team member leaves, and who may do that.',
+    ],
+    mistakes: [
+      'Giving one admin key the power to cancel or change schedules without a multisig or timelock.',
+      'Writing a schedule in the contract that differs from the one in the token documents.',
+      'Not testing claims at the cliff and at the end date, where off-by-one errors in time calculations appear.',
     ],
   },
 };
