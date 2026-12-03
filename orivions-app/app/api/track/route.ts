@@ -13,7 +13,8 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 // Any server-only secret works as the salt; it only has to be unknown to visitors.
 const SALT = process.env.TRACKING_SALT || process.env.TURNSTILE_SECRET_KEY || 'orivions';
-const BOT_RE = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|wget|python|node-fetch|axios|vercel/i;
+const BOT_RE =
+  /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|gtmetrix|facebookexternalhit|curl|wget|python|node-fetch|axios|vercel|scrapy|go-http|okhttp|libwww|httpclient|java\/|monitor|uptime|pingdom|\+https?:/i;
 const OWN_HOSTS = new Set(['orivions.com', 'www.orivions.com']);
 const EVENTS = new Set([
   'cta_click',
@@ -57,6 +58,8 @@ export async function POST(request: Request) {
   } catch {
     return new NextResponse(null, { status: 400 });
   }
+  // The browser reported automation (WebDriver, no languages, zero-size window).
+  if (body.auto === true) return new NextResponse(null, { status: 204 });
   const path = typeof body.path === 'string' ? (body.path.split('?')[0] ?? '').slice(0, 300) : '';
   if (!path.startsWith('/')) return new NextResponse(null, { status: 400 });
   const isEvent = body.type === 'event';
@@ -75,6 +78,9 @@ export async function POST(request: Request) {
   const source = sourceOf(body);
   const medium = text(body.medium, 60, true);
   const campaign = text(body.campaign, 100, true);
+  // Visits from China with no referrer, source or campaign: 107 such page views in two months, with
+  // zero clicks or conversions, in bursts of dozens within an hour (scrapers). Dropped, not counted.
+  if (country === 'CN' && !source && !campaign) return new NextResponse(null, { status: 204 });
 
   if (isEvent) {
     await supabase.rpc('track_event', {

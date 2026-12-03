@@ -45,7 +45,7 @@ export async function GET(request: Request) {
   const since = new Date(Date.now() - days * 86400000).toISOString();
 
   const [views, events] = await Promise.all([
-    db.from('page_views').select('visitor_hash, path, source, country, created_at').gte('created_at', since).limit(50000),
+    db.from('page_views').select('visitor_hash, path, source, country, created_at').or('medium.is.null,medium.neq.suspect').gte('created_at', since).limit(50000),
     db.from('events').select('visitor_hash, name, path, label, source, campaign, created_at').gte('created_at', since).limit(50000),
   ]);
   if (views.error || events.error) {

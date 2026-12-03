@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { getAttribution, isOwnTraffic, trackEvent } from '@/lib/analytics';
+import { getAttribution, isOwnTraffic, looksAutomated, trackEvent } from '@/lib/analytics';
 
 // Sends one page view to /api/track per route change and records clicks on
 // calls to action (see app/api/track/route.ts). Admin pages and our own browsers
@@ -31,7 +31,7 @@ export default function PageViewTracker() {
     fetch('/api/track', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ type: 'pageview', path: pathname, referrer: document.referrer, ...getAttribution() }),
+      body: JSON.stringify({ type: 'pageview', path: pathname, referrer: document.referrer, ...getAttribution(), auto: looksAutomated() }),
       keepalive: true,
     }).catch(() => {});
   }, [pathname]);

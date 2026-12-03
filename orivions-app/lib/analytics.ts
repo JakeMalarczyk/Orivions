@@ -97,6 +97,16 @@ export function setOwnTraffic(own: boolean) {
   }
 }
 
+/**
+ * True when the browser says it is automated (WebDriver, no language list, a zero-size window).
+ * Sent as `auto` so /api/track can drop the visit; real visitors never trip these.
+ */
+export function looksAutomated(): boolean {
+  if (typeof window === 'undefined') return false;
+  const nav = window.navigator;
+  return nav.webdriver === true || !nav.languages || nav.languages.length === 0 || (window.outerWidth === 0 && window.outerHeight === 0);
+}
+
 /** True when this browser is ours and must not be counted. */
 export function isOwnTraffic(): boolean {
   if (typeof window === 'undefined') return true;
@@ -119,7 +129,7 @@ export function trackEvent(name: EventName, opts: { label?: string; target?: str
   fetch('/api/track', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ type: 'event', name, path: window.location.pathname, ...opts, ...getAttribution() }),
+    body: JSON.stringify({ type: 'event', name, path: window.location.pathname, ...opts, ...getAttribution(), auto: looksAutomated() }),
     keepalive: true,
   }).catch(() => {});
 }
