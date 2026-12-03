@@ -57,6 +57,11 @@ Key facts:
 - [Software development RFP generator](${SITE_URL}/tools/software-development-rfp-generator): free tool that builds a ready-to-send RFP for development firms from scope, deliverables, commercial terms, timeline and standard questions.
 - [All free tools](${SITE_URL}/tools)
 
+## Research
+
+- [Who can change Solana programs? Upgrade authority across 710 verified programs](${SITE_URL}/research/solana-upgrade-authority): 43% of 710 verified Solana programs can be upgraded by a single key, 35% by a program address such as a multisig, 21% are immutable. Method and limits included.
+- [How long do Solana audits really take? Data from 76 public audit reports](${SITE_URL}/research/solana-audit-duration): the review window had a median of 9.5 calendar days, half between 5 and 18 days. Method, limits and a CSV download: ${SITE_URL}/research/data/solana-audit-durations-2026-11.csv
+
 ## For AI agents (MCP)
 
 - [Orivions MCP server](${SITE_URL}/api/mcp): public, read-only Model Context Protocol endpoint (Streamable HTTP, no authentication). Tools: estimate_solana_audit_cost, estimate_solana_dapp_cost, define_solana_term, search_hiring_guides, list_verified_providers, explain_orivions_verification. Estimates are indicative ranges, not quotes.

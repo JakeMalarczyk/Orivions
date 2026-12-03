@@ -43,6 +43,10 @@ export default function PostPage() {
         code will be tomorrow, which makes it one of the first things auditors, partners and
         informed users look at.
       </P>
+      <P>
+        Of 710 verified Solana programs, 43% can be upgraded by a single key; see{' '}
+        <Link href="/research/solana-upgrade-authority" className="text-blue-deep">our scan</Link>.
+      </P>
 
       <H2>What the upgrade authority is</H2>
       <P>
