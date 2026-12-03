@@ -28,10 +28,10 @@ export default function PostPage() {
           ['DeFi (lending, 2 programs, oracle)', '3,000 lines', '23', '3-5 weeks'],
           ['Large DeFi (perps DEX, native Rust, 3 programs)', '6,000 lines', '56.5', '6-12 weeks'],
         ],
-        note: 'From our audit cost calculator method: Anchor unless noted, fix review included, no rush. Short end: two engineers in parallel; long end: one engineer. Booking and waiting for a start date come on top.',
+        note: 'From our audit cost calculator method: Anchor unless noted, fix review included, no rush. Short end: two engineers in parallel; long end: one engineer. Booking and waiting for a start date come on top. These ranges are planning estimates by code size. In public reports, only 4 of 76 reviews took longer than six weeks.',
       }}
       summary={[
-        'The review itself usually takes one to four weeks; the whole process, from first call to final report, more often takes six to twelve.',
+        'The review itself usually takes one to three weeks; large or multi-program protocols can take more than a month. The whole process, from first call to final report, more often takes six to twelve.',
         'The longest wait is often the queue: established Solana auditors are commonly booked several weeks ahead.',
         'Code size and complexity set the review length; two engineers in parallel roughly halve the calendar time.',
         'Plan the fix review into the schedule. A report without re-checked fixes is not the end of the audit.',
@@ -49,6 +49,11 @@ export default function PostPage() {
         Solana auditors receive, and the honest answer is usually no. Not because the review takes
         three weeks, but because everything around it does: finding the right firm, waiting for a
         slot, fixing what they find and having the fixes checked.
+      </P>
+      <P>
+        In 76 public Solana audit reports we analysed, the review itself had a median of 9.5
+        calendar days (half between 5 and 18 days); see{' '}
+        <Link href="/research/solana-audit-duration" className="text-blue-deep">our data</Link>.
       </P>
 
       <H2>The short answer</H2>
