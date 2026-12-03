@@ -8,6 +8,8 @@ import type { ProgramCheck as Result } from '@/lib/solanaProgram';
 
 const VERDICT = {
   'single-key': {
+    label: 'Single key',
+    short: 'One wallet signature can replace this program’s code.',
     title: 'A single key can replace this program',
     tone: 'border-danger/40 bg-danger/5',
     text: 'The upgrade authority is an ordinary wallet address. Whoever holds that key can push new code to this program at any time, with no delay and no second signer. If the key leaks, the program can be replaced.',
@@ -18,6 +20,8 @@ const VERDICT = {
     ],
   },
   'program-controlled': {
+    label: 'Program address',
+    short: 'Upgrades need a program, typically a multisig or governance. Check its threshold and signers.',
     title: 'The authority is controlled by another program',
     tone: 'border-blue-light/50 bg-blue-light/5',
     text: 'The authority is a program derived address, not a wallet. This is how multisig vaults and governance programs hold authority. This check cannot tell which one it is, or how many signers it needs, so ask the team.',
@@ -28,6 +32,8 @@ const VERDICT = {
     ],
   },
   immutable: {
+    label: 'Immutable',
+    short: 'Nobody can change this program’s code.',
     title: 'The program cannot be upgraded',
     tone: 'border-ok/40 bg-ok/5',
     text: 'There is no upgrade authority, so the code is fixed. Nobody can replace it, and nobody can fix a bug in it either. That is safe only if the code was reviewed before it was frozen.',
@@ -55,7 +61,7 @@ export default function ProgramCheck() {
       const res = await fetch('/api/program-check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ address: address.trim() }),
+        body: JSON.stringify({ address: address.trim(), ref: new URLSearchParams(window.location.search).get('ref') ?? undefined }),
       });
       const data = (await res.json()) as Result & { error?: string };
       if (!res.ok) {
@@ -94,12 +100,19 @@ export default function ProgramCheck() {
           className="block w-full resize-none break-all rounded-xl border-none p-4 font-mono text-sm leading-snug outline-none"
         />
         <div className="flex flex-col gap-3 px-3 pb-2 pt-1 sm:flex-row sm:items-center sm:justify-between">
-          <span className="text-xs text-gray-soft">Reads public mainnet data only. Nothing is stored.</span>
+          <span className="text-xs text-gray-soft">Reads public mainnet data. We log only the program address and the result.</span>
           <button type="submit" disabled={loading} className="whitespace-nowrap rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white disabled:opacity-60 sm:py-2.5">
             {loading ? 'Checking…' : 'Check program'}
           </button>
         </div>
       </form>
+
+      <p className="mt-4 text-sm text-gray">
+        <Link href="/research/solana-upgrade-authority" className="text-blue-deep">
+          43% of 710 verified Solana programs can be upgraded by a single key
+        </Link>
+        .
+      </p>
 
       {error && <p className="mt-4 text-sm text-danger">{error}</p>}
 
@@ -110,7 +123,9 @@ export default function ProgramCheck() {
       {result && verdict && (
         <div className="mt-6 space-y-4">
           <div className={`rounded-2xl border p-6 ${verdict.tone}`}>
-            <h2 className="font-heading text-xl font-semibold">{verdict.title}</h2>
+            <p className="text-xs font-semibold uppercase tracking-wider text-gray-soft">Upgrade control: {verdict.label}</p>
+            <h2 className="mt-1 font-heading text-xl font-semibold">{verdict.title}</h2>
+            <p className="mt-2 text-[15px] font-medium leading-relaxed text-ink">{verdict.short}</p>
             <p className="mt-2 text-[15px] leading-relaxed text-ink/90">{verdict.text}</p>
             <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-[auto_1fr]">
               <dt className="font-semibold">Program</dt>
@@ -127,8 +142,73 @@ export default function ProgramCheck() {
                   <dd>{result.lastDeployTime}</dd>
                 </>
               )}
+              {result.securityTxt && (
+                <>
+                  <dt className="font-semibold">security.txt</dt>
+                  <dd>
+                    {!result.securityTxt.checked ? (
+                      'Could not be checked right now'
+                    ) : result.securityTxt.found ? (
+                      <>
+                        Yes{result.securityTxt.name ? `, ${result.securityTxt.name}` : ''}
+                        {result.securityTxt.contacts && (
+                          <span className="block break-all font-mono text-xs text-gray">{result.securityTxt.contacts.join(' · ')}</span>
+                        )}
+                        {result.securityTxt.policy && /^https:\/\//.test(result.securityTxt.policy) && (
+                          <a href={result.securityTxt.policy} target="_blank" rel="noopener nofollow" className="block break-all text-xs text-blue-deep">
+                            Security policy
+                          </a>
+                        )}
+                      </>
+                    ) : (
+                      <>
+                        No.{' '}
+                        <a
+                          href="https://github.com/neodyme-labs/solana-security-txt"
+                          target="_blank"
+                          rel="noopener"
+                          className="text-blue-deep"
+                        >
+                          How to add security.txt
+                        </a>
+                      </>
+                    )}
+                  </dd>
+                </>
+              )}
+              {result.verifiedBuild && (
+                <>
+                  <dt className="font-semibold">Verified build</dt>
+                  <dd>
+                    {!result.verifiedBuild.checked ? (
+                      'Could not be checked right now'
+                    ) : result.verifiedBuild.verified ? (
+                      <>
+                        Yes, listed in the public Solana verified builds registry
+                        {result.verifiedBuild.repoUrl && (
+                          <a href={result.verifiedBuild.repoUrl} target="_blank" rel="noopener nofollow" className="block break-all text-xs text-blue-deep">
+                            {result.verifiedBuild.repoUrl.replace(/^https:\/\//, '')}
+                          </a>
+                        )}
+                      </>
+                    ) : (
+                      'No, not listed in the public Solana verified builds registry'
+                    )}
+                  </dd>
+                </>
+              )}
             </dl>
           </div>
+
+          {result.authorityKind === 'single-key' && (
+            <p className="text-[15px] leading-relaxed text-ink/90">
+              To fix this, read{' '}
+              <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">
+                how to move the upgrade authority to a multisig
+              </Link>
+              .
+            </p>
+          )}
 
           <div className="rounded-2xl border border-line p-6">
             <h3 className="font-semibold">What to ask or do</h3>
@@ -140,13 +220,12 @@ export default function ProgramCheck() {
           </div>
 
           <div className="rounded-2xl bg-ink p-6 text-white">
-            <h3 className="font-heading text-lg font-semibold">Want a second pair of eyes on this?</h3>
+            <h3 className="font-heading text-lg font-semibold">Preparing an audit or a release?</h3>
             <p className="mt-2 text-sm text-white/75">
-              Describe your project and we suggest up to three providers we checked by hand for an audit, a review of the upgrade
-              setup or the launch. Free for teams.
+              Send a brief and get a shortlist of verified Solana auditors and dev shops. Free for teams.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
-              <Link href="/smart-match?ref=program-check" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink">
+              <Link href="/smart-match?ref=checker" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-ink">
                 Get a shortlist →
               </Link>
               <a href={TELEGRAM_URL} target="_blank" rel="noopener" className="rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white">

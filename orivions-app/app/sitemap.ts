@@ -51,7 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/tools/solana-dapp-cost-calculator', updated: '2026-10-23', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/tools/audit-rfp-generator', updated: '2026-11-22', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/tools/software-development-rfp-generator', updated: '2026-11-22', priority: 0.8, changeFrequency: 'monthly' as const },
-    { path: '/tools/solana-program-check', updated: '2026-11-22', priority: 0.8, changeFrequency: 'monthly' as const },
+    { path: '/tools/solana-program-check', updated: '2026-12-03', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/research', updated: '2026-12-03', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/research/solana-upgrade-authority', updated: '2026-12-03', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/research/solana-audit-duration', updated: '2026-12-03', priority: 0.9, changeFrequency: 'monthly' as const },

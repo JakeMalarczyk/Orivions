@@ -12,10 +12,10 @@ import ProgramCheck from './ProgramCheck';
 const PATH = '/tools/solana-program-check';
 const TITLE = 'Solana program upgrade authority checker';
 const DESCRIPTION =
-  'Free tool: paste a Solana program address and see who can upgrade it: a single key, a multisig-style program authority or nobody (immutable). Public data, no signup.';
+  'Free tool: paste a Solana program address and see who can upgrade it (single key, program address or nobody), plus security.txt and verified build status. Public data, no signup.';
 
 export const metadata: Metadata = {
-  title: 'Solana Program Upgrade Authority Check (free)',
+  title: 'Solana Program Upgrade Authority Checker',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
@@ -40,6 +40,10 @@ const FAQS = [
   {
     q: 'How do I check who can upgrade a Solana program?',
     a: 'Paste the program address into this checker. It reads the program’s data account from the public chain and shows the upgrade authority and whether it is a single key, a program-controlled address or removed.',
+  },
+  {
+    q: 'How do I check the upgrade authority with the Solana CLI?',
+    a: 'Run solana program show <PROGRAM_ID> --url mainnet-beta. The output lists the ProgramData address, the authority, the last deployed slot and the data length. An authority of "none" means the program is immutable.',
   },
   {
     q: 'Is a single-key upgrade authority a problem?',
@@ -74,6 +78,7 @@ export default function ProgramCheckPage() {
         operatingSystem: 'Any (web browser)',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: { '@id': `${SITE_URL}/#organization` },
         publisher: { '@id': `${SITE_URL}/#organization` },
       },
       {
@@ -104,7 +109,18 @@ export default function ProgramCheckPage() {
         lede="Paste the address of a Solana program and see who can replace its code. It takes a few seconds, reads public mainnet data only and needs no signup."
       />
       <div className="mx-auto max-w-3xl px-8 pb-20 pt-10">
+        <p className="mb-6 text-[15px] leading-relaxed text-ink/90">
+          This checker shows who can replace the code of a Solana program: one wallet key, a program address such as a multisig or governance program, or nobody. It matters because the upgrade authority decides how much your users and investors have to trust the team.
+        </p>
         <ProgramCheck />
+
+        <h2 className="mt-14 font-heading text-[22px] font-semibold">How it works</h2>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+          <li>Our server reads the program account from Solana mainnet and finds its ProgramData account. Only the upgradeable loader has an upgrade authority.</li>
+          <li>It reads the last deploy slot and the authority. A flag byte says whether an authority exists at all.</li>
+          <li>An authority that is a valid ed25519 point is a normal wallet key. One that is not on the curve is a program derived address, as used by multisig vaults and governance programs.</li>
+          <li>It looks for a security.txt in the program data and checks the public Solana verified builds registry for the source code.</li>
+        </ol>
 
         <h2 className="mt-14 font-heading text-[22px] font-semibold">Why the upgrade authority matters</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-ink/90">

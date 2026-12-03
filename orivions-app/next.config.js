@@ -59,6 +59,8 @@ const nextConfig = {
       // Provider catalog hidden on Kuba's request (28.11.2026); the page code stays.
       // Delete this entry to show /providers again (also restore its links, sitemap and llms entries).
       { source: '/providers', destination: '/', permanent: false },
+      // One checker page only: the upgrade authority checker lives at /tools/solana-program-check.
+      { source: '/tools/solana-upgrade-authority-checker', destination: '/tools/solana-program-check', permanent: true },
     ];
   },
   async rewrites() {

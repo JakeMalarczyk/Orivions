@@ -70,6 +70,20 @@ export function isOnCurve(bytes: Uint8Array): boolean {
 
 export type AuthorityKind = 'single-key' | 'program-controlled' | 'immutable';
 
+export interface SecurityTxt {
+  checked: boolean;
+  found: boolean;
+  name?: string;
+  contacts?: string[];
+  policy?: string;
+}
+
+export interface VerifiedBuild {
+  checked: boolean;
+  verified: boolean;
+  repoUrl?: string;
+}
+
 export interface ProgramCheck {
   status: 'ok' | 'not-found' | 'not-a-program' | 'not-upgradeable' | 'error';
   address: string;
@@ -77,6 +91,8 @@ export interface ProgramCheck {
   authorityKind?: AuthorityKind;
   lastDeploySlot?: number;
   lastDeployTime?: string;
+  securityTxt?: SecurityTxt;
+  verifiedBuild?: VerifiedBuild;
   message?: string;
 }
 
@@ -114,6 +130,69 @@ function bytesOf(v: AccountValue): Uint8Array {
   return new Uint8Array(Buffer.from(v.data[0], 'base64'));
 }
 
+// security.txt (solana-security-txt crate) is embedded in the program binary between two markers:
+// key\0value\0 pairs. It only exists in ProgramData, so the whole account is read. Failure is not fatal.
+const SEC_BEGIN = Buffer.from('=======BEGIN SECURITY.TXT V1=======\0');
+const SEC_END = Buffer.from('=======END SECURITY.TXT V1=======');
+
+export function parseSecurityTxt(buf: Buffer): SecurityTxt {
+  const start = buf.indexOf(SEC_BEGIN);
+  if (start < 0) return { checked: true, found: false };
+  const from = start + SEC_BEGIN.length;
+  const end = buf.indexOf(SEC_END, from);
+  if (end < 0) return { checked: true, found: false };
+  const parts = buf.subarray(from, end).toString('utf8').split('\0');
+  const fields: Record<string, string> = {};
+  for (let i = 0; i + 1 < parts.length; i += 2) {
+    const k = parts[i]!.trim();
+    if (k) fields[k] = parts[i + 1]!.trim();
+  }
+  const clip = (v: string | undefined, n: number) => (v ? v.slice(0, n) : undefined);
+  const contacts = (fields.contacts ?? '')
+    .split(',')
+    .map((c) => c.trim().slice(0, 120))
+    .filter(Boolean)
+    .slice(0, 6);
+  return { checked: true, found: true, name: clip(fields.name, 80), contacts: contacts.length ? contacts : undefined, policy: clip(fields.policy, 200) };
+}
+
+async function readSecurityTxt(programData: string): Promise<SecurityTxt> {
+  try {
+    const res = await fetch(RPC_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getAccountInfo', params: [programData, { encoding: 'base64' }] }),
+      signal: AbortSignal.timeout(15000),
+      cache: 'no-store',
+    });
+    if (!res.ok) return { checked: false, found: false };
+    const json = (await res.json()) as { result?: { value?: AccountValue | null } };
+    const v = json.result?.value;
+    if (!v) return { checked: false, found: false };
+    return parseSecurityTxt(Buffer.from(v.data[0], 'base64'));
+  } catch {
+    return { checked: false, found: false };
+  }
+}
+
+// Public Solana verified builds registry. A 404 means "not in the registry".
+async function readVerifiedBuild(address: string): Promise<VerifiedBuild> {
+  try {
+    const res = await fetch(`https://verify.osec.io/status/${address}`, {
+      signal: AbortSignal.timeout(6000),
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+    if (res.status === 404) return { checked: true, verified: false };
+    if (!res.ok) return { checked: false, verified: false };
+    const j = (await res.json()) as { is_verified?: boolean; repo_url?: string };
+    const repo = typeof j.repo_url === 'string' && /^https:\/\//.test(j.repo_url) ? j.repo_url.slice(0, 200) : undefined;
+    return { checked: true, verified: j.is_verified === true, repoUrl: j.is_verified === true ? repo : undefined };
+  } catch {
+    return { checked: false, verified: false };
+  }
+}
+
 export async function checkProgram(address: string): Promise<ProgramCheck> {
   const key = base58Decode(address);
   if (!key) return { status: 'error', address, message: 'That does not look like a Solana address.' };
@@ -138,14 +217,18 @@ export async function checkProgram(address: string): Promise<ProgramCheck> {
     const slot = Number(new DataView(d.buffer, d.byteOffset + 4, 8).getBigUint64(0, true));
     const hasAuthority = d[12] === 1;
     let lastDeployTime: string | undefined;
-    try {
-      const t = await rpc<number>('getBlockTime', [slot]);
-      if (typeof t === 'number') lastDeployTime = new Date(t * 1000).toISOString().slice(0, 10);
-    } catch {
-      // The block time is a nice extra, not required.
+    // The deploy slot can be a skipped slot with no block time, so try a few later ones.
+    for (let i = 0; i < 4 && !lastDeployTime; i++) {
+      try {
+        const t = await rpc<number>('getBlockTime', [slot + i]);
+        if (typeof t === 'number') lastDeployTime = new Date(t * 1000).toISOString().slice(0, 10);
+      } catch {
+        // The block time is a nice extra, not required.
+      }
     }
+    const [securityTxt, verifiedBuild] = await Promise.all([readSecurityTxt(pd), readVerifiedBuild(address)]);
     if (!hasAuthority) {
-      return { status: 'ok', address, authorityKind: 'immutable', lastDeploySlot: slot, lastDeployTime };
+      return { status: 'ok', address, authorityKind: 'immutable', lastDeploySlot: slot, lastDeployTime, securityTxt, verifiedBuild };
     }
     const authBytes = d.slice(13, 45);
     return {
@@ -155,6 +238,8 @@ export async function checkProgram(address: string): Promise<ProgramCheck> {
       authorityKind: isOnCurve(authBytes) ? 'single-key' : 'program-controlled',
       lastDeploySlot: slot,
       lastDeployTime,
+      securityTxt,
+      verifiedBuild,
     };
   } catch {
     return { status: 'error', address, message: 'The Solana network did not answer in time. Try again in a moment.' };
