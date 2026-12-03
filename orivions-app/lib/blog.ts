@@ -683,7 +683,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-17',
-    dateModified: '2026-11-01',
+    dateModified: '2026-12-03',
     tags: ['Guides', 'Development', 'Pricing'],
     faqs: [
       {
@@ -701,6 +701,10 @@ export const POSTS: Post[] = [
       {
         q: 'How much does it cost to maintain a Solana dApp?',
         a: 'Plan for 15-25% of the build cost per year as a rule of thumb, which is what our dApp cost calculator uses. It covers dependency upgrades, network changes, new wallets, bug fixes and support after launch. Re-audits of meaningful upgrades come on top.',
+      },
+      {
+        q: 'How much does it cost to build a Solana staking dApp?',
+        a: 'By our calculator method, a staking dApp with one standard program, a basic API or indexer and a production frontend is about 34 build days including testing and project management: roughly $12,000-24,000 with a freelancer or $24,000-47,500 with an agency of three, before the audit. The frontend is the largest block, about 43% of the build, ahead of the program at 36%.',
       },
       {
         q: 'Is a freelancer or an agency cheaper for a Solana dApp?',

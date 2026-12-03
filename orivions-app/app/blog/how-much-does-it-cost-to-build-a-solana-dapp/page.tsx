@@ -120,6 +120,47 @@ export default function PostPage() {
         you plan the build, not after.
       </P>
 
+      <H2>Example: where the money goes in a staking dApp</H2>
+      <P>
+        Take a standard staking dApp: one program, a basic API or indexer and a production
+        frontend. By our calculator method the frontend is the largest single block of work, bigger
+        than the on-chain program.
+      </P>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <caption className="sr-only">Build effort of a Solana staking dApp by component</caption>
+          <thead>
+            <tr className="border-b border-line bg-bg-soft text-left text-xs uppercase text-gray-soft">
+              <th className="px-4 py-3 font-semibold">Component</th>
+              <th className="px-4 py-3 font-semibold">Build days</th>
+              <th className="px-4 py-3 font-semibold">Share of build</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Staking program (standard)', '10', '36%'],
+              ['Basic API or indexer', '6', '21%'],
+              ['Production frontend', '12', '43%'],
+              ['Testing, QA, deployment and project management', '+20% on top', '-'],
+              ['Total', '34 days', '-'],
+            ].map(([c, d, s]) => (
+              <tr key={c} className="border-b border-line last:border-0">
+                <td className="px-4 py-3 font-semibold">{c}</td>
+                <td className="px-4 py-3 tabular-nums">{d}</td>
+                <td className="px-4 py-3 tabular-nums">{s}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <P>
+        At 34 days that is about $12,000-24,000 for a freelancer (7-10 weeks) or $24,000-47,500 for
+        an agency of three (3-4 weeks), before the audit, plus roughly $2,000-6,000 a year for
+        maintenance with a freelancer. Change any line in the{' '}
+        <Link href="/tools/solana-dapp-cost-calculator" className="text-blue-deep">dApp cost calculator</Link>{' '}
+        to see how the total moves.
+      </P>
+
       <H2>What moves the budget most</H2>
       <BulletList
         items={[
