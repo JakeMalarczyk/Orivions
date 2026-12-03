@@ -291,6 +291,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A follow-up check in which the auditor confirms that the fixes for reported findings work and add no new problems. The final report then shows the status of each finding and the commit that was checked.',
     link: { href: '/blog/how-to-read-a-smart-contract-audit-report', label: 'How to read an audit report' },
   },
+  {
+    term: 'Signer check',
+    id: 'signer-check',
+    definition:
+      'A check that an account which must authorize an action has actually signed the transaction. Without it, anyone can pass another person’s address as the authority and act in their name.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Arithmetic overflow',
+    id: 'arithmetic-overflow',
+    definition:
+      'A calculation whose result does not fit its integer type. In Rust release builds it wraps around silently unless overflow checks are on, so a balance or a price can end up wrong without any error.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Fuzz testing',
+    id: 'fuzz-testing',
+    definition:
+      'Automated testing that sends a program large numbers of random or generated inputs and instruction sequences to find crashes and broken invariants that hand-written tests miss.',
+    link: { href: '/blog/solana-pre-launch-security-checklist', label: 'Solana pre-launch security checklist' },
+  },
+  {
+    term: 'Devnet',
+    id: 'devnet',
+    definition:
+      'Solana’s public test cluster, where SOL has no value and a faucet hands out test tokens. Teams deploy and test there before mainnet, but its traffic and fee conditions differ from mainnet.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Token vesting',
+    id: 'token-vesting',
+    definition:
+      'A schedule that releases tokens to a recipient over time, often with a cliff before the first unlock and then linear releases. On Solana a program usually holds the locked tokens and pays out as the schedule allows.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {
