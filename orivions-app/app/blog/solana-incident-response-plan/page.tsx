@@ -105,7 +105,7 @@ export default function PostPage() {
         items={[
           ['Your auditor:', 'a direct contact and the terms for urgent work, ideally agreed before you need them.'],
           ['Infrastructure:', 'your RPC and node provider, because rate limits and failover matter during a spike.'],
-          ['Security researchers:', 'a published way to reach you, such as a security.txt in the program or a bug bounty page, so a report reaches a person and not a public thread.'],
+          ['Security researchers:', <>a published way to reach you, such as a security.txt in the program or a bug bounty page, so a report reaches a person and not a public thread. See <Link href="/blog/how-to-set-up-a-bug-bounty-for-a-solana-program" className="text-blue-deep">how to set up a bug bounty for a Solana program</Link>.</>],
           ['Exchanges and token issuers:', 'some can flag or freeze funds when they are contacted quickly. Know whom to reach and what evidence they need.'],
           ['Legal adviser:', 'disclosure duties and communication rules differ by country, so ask a lawyer who knows your setup. This is not legal advice.'],
         ]}
