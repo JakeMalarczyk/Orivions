@@ -354,7 +354,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 6,
     datePublished: '2026-10-19',
-    dateModified: '2026-10-19',
+    dateModified: '2026-12-04',
     tags: ['Guides', 'Security', 'Audits'],
     faqs: [
       {
@@ -1059,7 +1059,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 6,
     datePublished: '2026-11-20',
-    dateModified: '2026-11-20',
+    dateModified: '2026-12-04',
     tags: ['Guides', 'Operations', 'Infrastructure', 'Launch'],
     faqs: [
       {
@@ -1213,6 +1213,41 @@ export const POSTS: Post[] = [
       {
         q: 'What should happen when the oracle stops updating?',
         a: 'Decide before launch. Usually new borrowing, trading or liquidations that need a fresh price stop, while actions that reduce risk, such as repaying debt, keep working. Write it into the incident plan.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-set-up-a-bug-bounty-for-a-solana-program',
+    title: 'How to set up a bug bounty for a Solana program: eight steps',
+    description:
+      'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage and payment, and how to fix and disclose a report.',
+    excerpt:
+      'A bounty page that only says we pay for bugs does not work. Eight steps to define scope, severity, rewards, rules and a contact path, and to plan the fix before the first report.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+    tags: ['Guides', 'Security', 'Bug bounty', 'Launch'],
+    faqs: [
+      {
+        q: 'How do I set up a bug bounty for a Solana program?',
+        a: 'Fix the scope (program addresses and the matching commit), define severity levels, set rewards that grow with the value at risk, write the testing and reporting rules and a safe harbor, publish a contact path such as a security.txt, and name who triages and pays. Launch it after the audit and fix review.',
+      },
+      {
+        q: 'What is a security.txt on Solana?',
+        a: 'A small block of contact data embedded in a program binary, usually with the solana-security-txt crate. It can hold a contact, a policy link, the source code location and the auditors, and explorers show it on the program page when it is present.',
+      },
+      {
+        q: 'Where should researchers test a bug in a Solana program?',
+        a: 'On a local validator with cloned accounts or on devnet, not on mainnet. Say so in the rules and ask for steps to reproduce, ideally a test, so your team can verify the bug quickly.',
+      },
+      {
+        q: 'Who should receive bug bounty reports?',
+        a: 'A named person with a backup, reached through a monitored address that is published in the policy and the security.txt. State a response target and keep to it.',
+      },
+      {
+        q: 'What happens after a valid report?',
+        a: 'Reproduce the bug, patch it, have the patch reviewed, deploy it through your upgrade process, pay the researcher and publish a short note on the agreed date. Plan the emergency fix path in your incident response plan before the first report.',
       },
     ],
   },
