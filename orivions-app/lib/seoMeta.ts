@@ -148,6 +148,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'Solana oracle risks: 8 checks for protocol teams',
     description: 'Solana oracle risks: stale prices, wrong feed IDs, fake accounts, confidence intervals, exponents, thin sources and outages. Eight checks before mainnet.',
   },
+  'how-to-set-up-a-bug-bounty-for-a-solana-program': {
+    title: 'How to set up a Solana bug bounty: 8 steps',
+    description: 'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage and payment, and how to fix and disclose a report.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',
