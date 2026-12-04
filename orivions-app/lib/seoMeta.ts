@@ -152,6 +152,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'How to set up a Solana bug bounty: 8 steps',
     description: 'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage and payment, and how to fix and disclose a report.',
   },
+  'web3-service-agreement-clauses': {
+    title: 'Web3 service agreement clauses: what to check',
+    description: 'The clauses that matter in a contract with a Web3 auditor, developer or agency: scope, IP, keys, warranty, liability, confidentiality, termination and disputes.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',

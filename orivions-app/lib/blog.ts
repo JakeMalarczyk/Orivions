@@ -1252,6 +1252,41 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'web3-service-agreement-clauses',
+    title: 'Web3 service agreement clauses: 12 things to check before you sign',
+    description:
+      'The clauses that matter in a contract with a Web3 auditor, developer or agency: scope, IP, keys, warranty, liability, confidentiality, termination and disputes.',
+    excerpt:
+      'Twelve clauses to check before you sign with a Web3 auditor, developer or agency: scope, payment, ownership, keys, security, warranty, liability and exit. A checklist for your lawyer, not legal advice.',
+    category: 'Guides',
+    readingMinutes: 7,
+    datePublished: '2026-12-04',
+    dateModified: '2026-12-04',
+    tags: ['Guides', 'Contracts', 'Hiring'],
+    faqs: [
+      {
+        q: 'Do I need a written contract for a small job?',
+        a: 'Yes. A short agreement with scope, price, acceptance, ownership and who holds the keys is enough for a small job, and it protects both sides.',
+      },
+      {
+        q: 'Who should own the code in a Web3 service contract?',
+        a: 'You should, once you have paid for it. Exceptions such as open-source libraries and the provider\'s own tools should be listed in the contract with the licence that applies.',
+      },
+      {
+        q: 'Is an audit report a guarantee that the program is safe?',
+        a: 'No. It is a review of one commit by one team in a limited time. Code changed after the audit is unaudited, so freeze the commit and agree who handles the fix review.',
+      },
+      {
+        q: 'Can the provider keep the upgrade authority until I pay in full?',
+        a: 'It is better not to. Hand the authority to a wallet or multisig you control and tie the final payment to acceptance instead.',
+      },
+      {
+        q: 'Is Orivions a party to the agreement?',
+        a: 'No. Orivions helps teams find and compare providers. You agree scope, price and terms directly with the provider you choose, and this guide is general information, not legal advice.',
+      },
+    ],
+  },
+  {
     slug: 'why-we-are-building-orivions',
     title: "Why we're building Orivions, and why the Solana services market is broken",
     description:
