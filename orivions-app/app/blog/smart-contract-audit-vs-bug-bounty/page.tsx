@@ -92,6 +92,13 @@ export default function PostPage() {
       </Callout>
 
       <H2>Designing a bounty that works</H2>
+      <P>
+        Step by step, see{' '}
+        <Link href="/blog/how-to-set-up-a-bug-bounty-for-a-solana-program" className="text-blue-deep">
+          how to set up a bug bounty for a Solana program
+        </Link>
+        .
+      </P>
       <BulletList
         items={[
           ['Clear scope:', 'list the program addresses, repositories and what is out of scope.'],
