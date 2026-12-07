@@ -326,6 +326,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A schedule that releases tokens to a recipient over time, often with a cliff before the first unlock and then linear releases. On Solana a program usually holds the locked tokens and pays out as the schedule allows.',
     link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
   },
+  {
+    term: 'Owner check',
+    id: 'owner-check',
+    definition:
+      'A check that an account is owned by the program expected to have written it, done before its data is trusted. Without it, an attacker can create an account under their own program, fill it with fake values and pass it in.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Reinitialization attack',
+    id: 'reinitialization-attack',
+    definition:
+      'A bug where an instruction that sets up an account can be run again on an account that is already in use. The second run overwrites its data, for example replacing the admin with the attacker.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'security.txt',
+    id: 'security-txt',
+    definition:
+      'A block of contact details embedded in a Solana program binary, usually with the solana-security-txt crate. It tells researchers whom to contact and where the security policy is, and some explorers show it on the program page.',
+    link: { href: '/blog/how-to-set-up-a-bug-bounty-for-a-solana-program', label: 'How to set up a bug bounty' },
+  },
+  {
+    term: 'Finding severity',
+    id: 'finding-severity',
+    definition:
+      'The level an auditor gives each issue in a report, commonly critical, high, medium, low or informational. Each firm defines its own scale, usually from the impact of the issue and how likely it is to happen.',
+    link: { href: '/blog/how-to-read-a-smart-contract-audit-report', label: 'How to read an audit report' },
+  },
+  {
+    term: 'Slot',
+    id: 'slot',
+    definition:
+      'A short time window, under a second, in which one validator, the leader, can produce a block. Slots are numbered in order and some are skipped, so the slot number runs ahead of the block height.',
+    link: { href: '/blog/how-to-choose-a-solana-rpc-provider', label: 'How to choose an RPC provider' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

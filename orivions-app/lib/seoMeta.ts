@@ -156,6 +156,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'Web3 service agreement clauses: what to check',
     description: 'The clauses that matter in a contract with a Web3 auditor, developer or agency: scope, IP, keys, warranty, liability, confidentiality, termination and disputes.',
   },
+  'how-to-plan-a-solana-mainnet-launch-timeline': {
+    title: 'Solana mainnet launch timeline: how to plan it',
+    description: 'Plan a Solana mainnet launch backwards from the date: audit queue, review, fixes, buffer, and the legal, infrastructure and community work that runs in parallel.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',

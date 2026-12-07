@@ -373,6 +373,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['spl-token', 'multisig', 'timelock', 'audit'],
   },
+  'owner-check': {
+    why: 'A Solana program receives accounts chosen by the caller. If it reads balances, settings or prices from an account without checking who owns it, the caller can supply their own version of that data.',
+    check: [
+      'Ask how each instruction confirms the owner of every account whose data it reads.',
+      'Ask for the list of unchecked accounts in the code and the written reason for each one.',
+    ],
+    related: ['account', 'signer-check', 'discriminator', 'anchor'],
+  },
+  'reinitialization-attack': {
+    why: 'Setup instructions often write who is in charge: the admin, the vault, the fee receiver. If that can happen twice, control of the account can move to someone else without any other bug.',
+    check: [
+      'Ask whether every setup instruction fails when the account already exists or is already marked as initialized.',
+      'Ask for a test that calls setup a second time, and one that closes an account and creates it again.',
+    ],
+    related: ['account', 'pda', 'discriminator', 'anchor'],
+  },
+  'security-txt': {
+    why: 'A researcher who finds a bug in a deployed program has to reach the team quickly and privately. Contact details inside the program are tied to the code on chain, so they can be found from the program address alone.',
+    check: [
+      'Ask whether the deployed program carries a security.txt with a contact that someone actually monitors.',
+      'Ask who updates it when the team, the policy or the source repository changes.',
+    ],
+    related: ['bug-bounty', 'verifiable-build', 'upgrade-authority', 'audit'],
+  },
+  'finding-severity': {
+    why: 'Severity decides what has to be fixed before launch and how partners read the report. Two firms can label the same issue differently, so the definitions in the report matter more than the label alone.',
+    check: [
+      'Ask for the severity definitions before you sign the audit.',
+      'Check the status of every critical and high finding in the final report, and the reason for any that was not fixed.',
+    ],
+    related: ['audit', 'fix-review', 'audit-scope', 'bug-bounty'],
+  },
+  slot: {
+    why: 'Applications see time and ordering on Solana through slots. Delays, dropped transactions and lagging data providers are usually measured in slots, so a team needs the term to read its own monitoring.',
+    check: [
+      'Ask the RPC provider how far its nodes may fall behind the latest slot and whether you can monitor it.',
+      'Ask developers whether any program rule assumes that a slot always lasts the same time.',
+    ],
+    related: ['commitment-level', 'recent-blockhash', 'rpc', 'priority-fee'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.
@@ -913,6 +953,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Giving one admin key the power to cancel or change schedules without a multisig or timelock.',
       'Writing a schedule in the contract that differs from the one in the token documents.',
       'Not testing claims at the cliff and at the end date, where off-by-one errors in time calculations appear.',
+    ],
+  },
+  'owner-check': {
+    inPractice: [
+      'In Anchor, Account<T> checks that the account is owned by the expected program and carries the right type discriminator. UncheckedAccount and AccountInfo check nothing, so the check has to come from a constraint such as owner or address, or from code.',
+      'In native Rust the program compares the owner field of the account with the expected program ID before it deserializes the data.',
+    ],
+    mistakes: [
+      'Checking the data layout or the discriminator but not the owner.',
+      'Using UncheckedAccount to silence a build error and never adding the check.',
+      'Checking the owner of a token account but not its mint and its token authority.',
+    ],
+  },
+  'reinitialization-attack': {
+    inPractice: [
+      'The Anchor init constraint creates the account and fails if it already exists. init_if_needed has to be enabled on purpose, and the code behind it must handle an account that already holds data.',
+      'Native programs store a flag or a type discriminator and refuse to run setup when it is already set.',
+    ],
+    mistakes: [
+      'Using init_if_needed and then overwriting the authority on every call.',
+      'Writing a native initialize instruction with no check of the current account state.',
+      'Closing an account by hand so that stale data stays behind or the account can be revived.',
+    ],
+  },
+  'security-txt': {
+    inPractice: [
+      'The team adds the solana-security-txt crate and calls its security_txt macro with fields such as name, project URL, contacts and policy. Optional fields include source code and auditors. The text ships with the next deploy or upgrade.',
+      'The macro is usually placed behind a feature check so that another program using the crate as a library does not include a second copy.',
+    ],
+    mistakes: [
+      'Listing an inbox that nobody reads.',
+      'Adding it to the repository but never upgrading the deployed program.',
+      'Treating it as a bug bounty. It says how to report, not what is paid.',
+    ],
+  },
+  'finding-severity': {
+    inPractice: [
+      'Critical and high findings usually mean funds can be lost or locked, or control can be taken. Medium and low findings need specific conditions or cause limited harm, and informational notes cover code quality and good practice.',
+      'After the fix review each finding gets a status such as fixed, partially fixed or acknowledged. Acknowledged means the team accepted the risk without changing the code.',
+    ],
+    mistakes: [
+      'Counting findings to compare two audits with different scopes and scales.',
+      'Launching with acknowledged high findings and not telling users.',
+      'Skipping low findings that become serious when combined or after a later change.',
+    ],
+  },
+  slot: {
+    inPractice: [
+      'A leader schedule assigns validators to slots in advance, a few consecutive slots at a time. A fixed number of slots makes up an epoch.',
+      'Programs read the current slot and an estimated Unix time from the Clock sysvar. Because slot length varies, rules based on calendar time normally use the timestamp.',
+    ],
+    mistakes: [
+      'Converting slots to seconds with a fixed number for deadlines, vesting or interest.',
+      'Treating the slot number as the block height.',
+      'Reading from a node that is several slots behind and acting on old state.',
     ],
   },
 };

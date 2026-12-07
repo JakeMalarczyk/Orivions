@@ -144,7 +144,12 @@ export default function PostPage() {
         <Link href="/tools/solana-audit-timeline-planner" className="text-blue-deep">
           audit timeline planner
         </Link>{' '}
-        does this arithmetic from your launch date. For the
+        does this arithmetic from your launch date. To fit legal, infrastructure and community work
+        around the audit, see{' '}
+        <Link href="/blog/how-to-plan-a-solana-mainnet-launch-timeline" className="text-blue-deep">
+          how to plan a Solana mainnet launch timeline
+        </Link>
+        . For the
         rest of the launch, go through the{' '}
         <Link href="/blog/solana-pre-launch-security-checklist" className="text-blue-deep">
           Solana pre-launch security checklist

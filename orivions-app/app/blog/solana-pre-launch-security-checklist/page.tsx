@@ -168,6 +168,10 @@ export default function PostPage() {
       </P>
 
       <P>
+        Not sure these checks fit before your date? See <Link href="/blog/how-to-plan-a-solana-mainnet-launch-timeline" className="text-blue-deep">how to plan a Solana mainnet launch timeline</Link>.
+      </P>
+
+      <P>
         Also useful: <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">how to secure the upgrade authority with a multisig</Link>. If your program reads prices, run the eight checks in <Link href="/blog/solana-oracle-risks" className="text-blue-deep">Solana oracle risks for protocol teams</Link>.
       </P>
 

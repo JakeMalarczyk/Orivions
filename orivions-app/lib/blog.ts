@@ -241,7 +241,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 5,
     datePublished: '2026-10-20',
-    dateModified: '2026-12-03',
+    dateModified: '2026-12-07',
     tags: ['Guides', 'Audits', 'Security', 'Launch'],
     faqs: [
       {
@@ -617,7 +617,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 8,
     datePublished: '2026-10-17',
-    dateModified: '2026-11-30',
+    dateModified: '2026-12-07',
     tags: ['Guides', 'Security', 'Launch'],
     faqs: [
       {
@@ -1283,6 +1283,41 @@ export const POSTS: Post[] = [
       {
         q: 'Is Orivions a party to the agreement?',
         a: 'No. Orivions helps teams find and compare providers. You agree scope, price and terms directly with the provider you choose, and this guide is general information, not legal advice.',
+      },
+    ],
+  },
+  {
+    slug: 'how-to-plan-a-solana-mainnet-launch-timeline',
+    title: 'How to plan a Solana mainnet launch timeline, working backwards',
+    description:
+      'How to plan a Solana mainnet launch timeline: put the audit on the critical path, count back from launch day, run legal, infrastructure and community work in parallel.',
+    excerpt:
+      'Start from the launch date and count back. The audit and its queue set the earliest realistic day, and everything else fits around them. A ten-week example and a go or no-go list.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-07',
+    dateModified: '2026-12-07',
+    tags: ['Guides', 'Launch', 'Audits', 'Planning'],
+    faqs: [
+      {
+        q: 'How far in advance should I plan a Solana mainnet launch?',
+        a: 'Start at least as early as your audit needs. From the first auditor call to the final report most teams should plan six to twelve weeks, and keep at least one more week of buffer before launch day.',
+      },
+      {
+        q: 'What is on the critical path of a mainnet launch?',
+        a: 'Usually the audit chain: booking an auditor, waiting for the start date, the review, your fixes and the fix review. Each step waits for the one before it, so a delay moves the launch.',
+      },
+      {
+        q: 'Can I change code after the audit and keep the launch date?',
+        a: 'Changed code is unaudited code. A small fix can often be added to the fix review if you agree it with the auditor. A new feature should wait for a later release or move the date.',
+      },
+      {
+        q: 'What can run in parallel with the audit?',
+        a: 'Legal review, RPC and indexing setup, monitoring and alerts, the incident response plan, the deployment rehearsal on devnet and community work. Finish anything that can change the code before the code freeze.',
+      },
+      {
+        q: 'Should the bug bounty start on launch day?',
+        a: 'Have the contact path ready on launch day and open the bounty once the audit fixes are deployed and someone is assigned to answer reports.',
       },
     ],
   },
