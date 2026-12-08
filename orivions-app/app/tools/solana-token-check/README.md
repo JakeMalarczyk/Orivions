@@ -6,6 +6,10 @@ Paste a mint address and see who can still change a token, next to what that put
 - Track: Analytics, Data & Media
 - No signup, no wallet connection, no score and no "safe" verdict. Every finding names its source.
 
+![Findings: control facts next to the money at stake](../../../docs/token-check/findings.png)
+
+![30 day history, most traded pools and top holders](../../../docs/token-check/market.png)
+
 ## What was built from 1 December
 
 Orivions already had a checker for the upgrade authority of Solana programs. The token check is new,
