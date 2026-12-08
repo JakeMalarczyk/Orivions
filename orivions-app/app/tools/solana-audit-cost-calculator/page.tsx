@@ -236,6 +236,10 @@ export default function AuditCostCalculatorPage() {
             <Link href="/blog/how-to-compare-solana-audit-firms" className="text-blue-deep">
               how to compare audit firms
             </Link>
+            . Before you ask for quotes, run through the{' '}
+            <Link href="/blog/solana-audit-readiness-checklist" className="text-blue-deep">
+              Solana audit readiness checklist
+            </Link>
             .
           </p>
 

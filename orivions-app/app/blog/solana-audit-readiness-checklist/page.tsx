@@ -9,12 +9,49 @@ export const metadata = postMetadata(SLUG);
 
 const GROUPS = READINESS_GROUPS;
 
+const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink/90';
+
+const CLEAN_CHECKOUT = `git clone <REPO_URL> audit-check && cd audit-check
+git checkout <AUDIT_TAG>
+git rev-parse HEAD            # the commit hash you send to the auditor
+
+rustc --version && solana --version && anchor --version
+
+anchor build                  # native programs: cargo build-sbf
+anchor test                   # native programs: cargo test-sbf
+cargo clippy --all-targets
+cargo audit                   # install once: cargo install cargo-audit`;
+
+const HANDOVER = `Project:
+Repository and access:
+Commit or tag to review:
+Programs in scope (name, program ID if deployed):
+Out of scope:
+Build and test commands, with tool versions:
+Spec and invariants (links):
+Trust model (keys, who holds them, upgrade authority):
+Off-chain dependencies (oracles, keepers, indexers):
+Known issues:
+Previous audits:
+Developer on call (name, channel, time zone):
+Launch date and fix window:`;
+
 export default function PostPage() {
   return (
     <BlogPost
       slug={SLUG}
       breadcrumbLabel="Audit readiness checklist"
       answer="Before a Solana audit starts, freeze one tagged commit, finish the features in scope, write a short spec with your invariants, make the tests run in one command, agree the scope in writing and keep a developer on call. Teams that arrive prepared get more review time spent on real bugs and usually shorten the audit by days."
+      glance={{
+        caption: 'Solana audit readiness at a glance',
+        head: ['Group', 'Items', 'Done when'],
+        rows: [
+          ['Code', '3', 'One tagged commit with finished features builds from a clean checkout'],
+          ['Documentation', '3', 'Spec, invariants and trust model are written down'],
+          ['Tests', '3', 'One command runs the suite, including failure paths and the money math'],
+          ['Process', '3', 'Scope is in writing, a developer is on call and the fix window is booked'],
+        ],
+      }}
       summary={[
         'Prepare a frozen commit, a short spec, a list of invariants and tests that run in one command.',
         'Agree scope, exclusions and the fix review in writing before the start date.',
@@ -47,6 +84,39 @@ export default function PostPage() {
         anyone is paid to find it, and it is the single most useful document you can give an
         auditor.
       </Callout>
+
+      <H2>Check it from a clean checkout</H2>
+      <P>
+        Run this on a machine or container that has never built the project. If your tests are in
+        TypeScript, install the JavaScript dependencies first. Every manual fix, local file or
+        question to a colleague that you need along the way belongs in the README.
+      </P>
+      <pre className={PRE}>{CLEAN_CHECKOUT}</pre>
+      <P>
+        Read the clippy and cargo audit output before the auditor does. Fix what matters and write
+        one line for each warning you decide to keep.
+      </P>
+
+      <H2>Audit handover note you can copy</H2>
+      <P>
+        Put these lines in one document and send it with the repository invite. It also answers most
+        of what a firm needs for a quote; the{' '}
+        <Link href="/tools/audit-rfp-generator" className="text-blue-deep">
+          audit RFP generator
+        </Link>{' '}
+        builds that version for you.
+      </P>
+      <pre className={PRE}>{HANDOVER}</pre>
+
+      <H2>Readiness checklist or audit checklist?</H2>
+      <P>
+        This page is about what your team prepares. If you are looking for what to check in the code
+        itself, such as signers, account owners, PDA seeds and cross-program calls, use the{' '}
+        <Link href="/blog/anchor-security-checklist" className="text-blue-deep">
+          Solana Anchor security checklist
+        </Link>
+        . Run it before the audit starts, so the auditor spends time on harder problems.
+      </P>
 
       <H2>How preparation changes the timeline</H2>
       <P>

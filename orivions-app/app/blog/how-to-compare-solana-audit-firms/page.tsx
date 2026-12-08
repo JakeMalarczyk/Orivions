@@ -217,6 +217,10 @@ export default function PostPage() {
         </Link>
         .
       </P>
+
+      <P>
+        Firms can quote more precisely when your code is ready. See the <Link href="/blog/solana-audit-readiness-checklist" className="text-blue-deep">Solana audit readiness checklist</Link>.
+      </P>
     </BlogPost>
   );
 }

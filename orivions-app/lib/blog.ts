@@ -208,9 +208,9 @@ export const POSTS: Post[] = [
     excerpt:
       'Every hour an auditor spends on setup is an hour not spent finding bugs. Twelve things to hand over before the start date so the audit time counts.',
     category: 'Guides',
-    readingMinutes: 5,
+    readingMinutes: 6,
     datePublished: '2026-10-30',
-    dateModified: '2026-11-02',
+    dateModified: '2026-12-08',
     tags: ['Guides', 'Audits', 'Security', 'Launch'],
     faqs: [
       {
@@ -228,6 +228,10 @@ export const POSTS: Post[] = [
       {
         q: 'Should I fix known bugs before the audit?',
         a: 'Yes, and tell the auditors about the ones you know of. Paying for a review of issues you already knew about wastes engineer-days that should go to the problems you have not found.',
+      },
+      {
+        q: 'What is the difference between an audit readiness checklist and a Solana audit checklist?',
+        a: 'A readiness checklist is what your team prepares before the review: a frozen commit, a spec, invariants, tests and an agreed scope. A Solana audit checklist is what reviewers check in the code, such as signers, account owners, PDA seeds and cross-program calls.',
       },
     ],
   },
@@ -615,9 +619,9 @@ export const POSTS: Post[] = [
     excerpt:
       'Most incidents at launch are not clever exploits. They are a hot wallet holding the upgrade authority, a missing alert or an untested migration. Fifteen checks to run before you go live.',
     category: 'Guides',
-    readingMinutes: 8,
+    readingMinutes: 9,
     datePublished: '2026-10-17',
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-08',
     tags: ['Guides', 'Security', 'Launch'],
     faqs: [
       {

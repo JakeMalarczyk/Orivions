@@ -84,6 +84,27 @@ const GROUPS: { title: string; checks: { check: string; why: string }[] }[] = [
   },
 ];
 
+const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink/90';
+
+const COMMANDS = `# Who can upgrade the program: read the Authority line
+solana program show <PROGRAM_ID> --url mainnet-beta
+
+# Token mint and freeze authorities
+spl-token display <MINT_ADDRESS> --url mainnet-beta
+
+# Does the onchain program match your public commit (needs Docker)
+solana-verify get-program-hash -u https://api.mainnet-beta.solana.com <PROGRAM_ID>
+solana-verify verify-from-repo -u https://api.mainnet-beta.solana.com \\
+  --program-id <PROGRAM_ID> <REPO_URL> --commit-hash <AUDITED_COMMIT>`;
+
+const STOPS = [
+  'The upgrade authority is still one wallet.',
+  'The onchain program does not match the audited commit with its reviewed fixes.',
+  'A critical or high finding is open and nobody has accepted it in writing.',
+  'Nobody can say who pauses the protocol, or how to reach that person at night.',
+  'No alert fires when an admin instruction runs or an authority changes.',
+];
+
 // Running number of the first item in each group.
 const START = GROUPS.map((_, i) => GROUPS.slice(0, i).reduce((sum, g) => sum + g.checks.length, 0));
 
@@ -139,6 +160,28 @@ export default function PostPage() {
           })}
         </section>
       ))}
+
+      <H2>Check the keys and the build yourself</H2>
+      <P>
+        Four commands show what is really onchain. Run them after deployment, not from memory.
+      </P>
+      <pre className={PRE}>{COMMANDS}</pre>
+      <P>
+        It is worth doing: in our 30 November 2026 scan of 710 verified Solana programs, 43% could
+        still be upgraded by a single key. See the{' '}
+        <Link href="/research/solana-upgrade-authority" className="text-blue-deep">
+          upgrade authority data and method
+        </Link>
+        .
+      </P>
+
+      <H2>When to stop the launch</H2>
+      <P>Move the date if any of these is true on launch day:</P>
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-[17px] leading-[1.7] text-ink/90">
+        {STOPS.map((s) => (
+          <li key={s}>{s}</li>
+        ))}
+      </ul>
 
       <Callout>
         <b>Print this list</b> and assign a name to each line. A check without an owner is a
