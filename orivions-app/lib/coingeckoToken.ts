@@ -76,7 +76,7 @@ export async function readMarket(mint: string): Promise<MarketResult> {
   const [token, info, pools, holders, history] = await Promise.all([
     get(`/tokens/${mint}`, key),
     get(`/tokens/${mint}/info`, key),
-    get(`/tokens/${mint}/pools?include=dex`, key),
+    get(`/tokens/${mint}/pools?include=dex&sort=h24_volume_usd_desc`, key),
     get(`/tokens/${mint}/top_holders?holders=10`, key),
     get(`/tokens/${mint}/holders_chart?days=30`, key),
   ]);
@@ -88,6 +88,7 @@ export async function readMarket(mint: string): Promise<MarketResult> {
   const dexNames = new Map<string, string>(
     ((pools.body?.included ?? []) as Json[]).filter((x) => x.type === 'dex').map((x) => [x.id, x.attributes?.name ?? x.id]),
   );
+  // Ordered by 24h volume: ranking by reported depth puts pools with inflated, untraded reserves first.
   const poolList: Pool[] = ((pools.body?.data ?? []) as Json[])
     .map((p) => {
       const a: Json = p.attributes ?? {};
@@ -101,10 +102,9 @@ export async function readMarket(mint: string): Promise<MarketResult> {
         createdAt: text(a.pool_created_at),
       };
     })
-    .sort((a, b) => (b.liquidityUsd ?? 0) - (a.liquidityUsd ?? 0))
     .slice(0, 5);
 
-  // Price history comes from the deepest pool, priced for this token.
+  // Price history comes from the most traded pool, priced for this token.
   let priceHistory: [number, number][] = [];
   if (poolList[0]) {
     const ohlcv = await get(`/pools/${poolList[0].address}/ohlcv/day?limit=30&token=${mint}`, key);

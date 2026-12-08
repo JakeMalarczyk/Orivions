@@ -265,7 +265,7 @@ export default function TokenCheck() {
 
               {market.pools.length > 0 && (
                 <section>
-                  <h3 className="font-heading text-lg font-semibold">Largest pools</h3>
+                  <h3 className="font-heading text-lg font-semibold">Most traded pools (24h)</h3>
                   <div className="mt-3 overflow-x-auto rounded-2xl border border-line">
                     <table className="w-full text-sm">
                       <thead>

@@ -29,13 +29,13 @@ Server side only, base `https://pro-api.coingecko.com/api/v3`, header `x-cg-pro-
 | --- | --- |
 | `/onchain/networks/solana/tokens/{mint}` | Name, price, FDV, total liquidity, 24h volume |
 | `/onchain/networks/solana/tokens/{mint}/info` | Holder count, top 10 share, authority flags to compare with the chain |
-| `/onchain/networks/solana/tokens/{mint}/pools` | Largest pools, their DEX, depth, volume and age |
+| `/onchain/networks/solana/tokens/{mint}/pools` | Most traded pools, their DEX, depth, volume and age |
 | `/onchain/networks/solana/tokens/{mint}/top_holders` | Ten largest holders with labels |
 | `/onchain/networks/solana/tokens/{mint}/holders_chart` | Holder count over 30 days |
-| `/onchain/networks/solana/pools/{pool}/ohlcv/day` | 30 day price line from the deepest pool |
+| `/onchain/networks/solana/pools/{pool}/ohlcv/day` | 30 day price line from the most traded pool |
 
 The data drives the findings: an authority that is still active is shown together with the liquidity it can
-affect, liquidity is compared with fully diluted value, and concentration in holders or in one pool is flagged.
+affect, liquidity is compared with fully diluted value, and holder concentration is flagged.
 
 ## How Solana is used
 

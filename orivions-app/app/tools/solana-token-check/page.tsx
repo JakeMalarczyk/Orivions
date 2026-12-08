@@ -115,7 +115,7 @@ export default function TokenCheckPage() {
           <li>Our server reads the mint account from Solana mainnet: mint authority, freeze authority, token program and Token-2022 extensions.</li>
           <li>It reads the metadata account to see whether the name and image can still change.</li>
           <li>For each authority it checks what kind of account holds it: a single wallet, a token program multisig, or an address controlled by a program.</li>
-          <li>The CoinGecko API adds price, liquidity, the largest pools, holder distribution and 30 days of history.</li>
+          <li>The CoinGecko API adds price, liquidity, the most traded pools, holder distribution and 30 days of history.</li>
           <li>The findings combine both, and every one names its source. There is no score.</li>
         </ol>
 

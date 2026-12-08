@@ -71,16 +71,6 @@ export function buildFindings(facts: MintFacts, market: MarketResult): Finding[]
       source: 'CoinGecko',
     });
   }
-  const deepest = m.pools[0];
-  if (deepest?.liquidityUsd && m.liquidityUsd && deepest.liquidityUsd / m.liquidityUsd >= 0.8) {
-    out.push({
-      level: 'watch',
-      title: 'Most liquidity sits in one pool',
-      detail: `${deepest.name} on ${deepest.dex} holds at least 80% of it.`,
-      source: 'CoinGecko',
-    });
-  }
-
   const mismatch = [
     m.mintFlag && (m.mintFlag === 'yes') !== Boolean(facts.mintAuthority) ? 'mint authority' : null,
     m.freezeFlag && (m.freezeFlag === 'yes') !== Boolean(facts.freezeAuthority) ? 'freeze authority' : null,
