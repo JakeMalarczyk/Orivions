@@ -14,7 +14,7 @@ const EXAMPLES = [
 ];
 
 const LEVEL: Record<Finding['level'], { label: string; card: string; badge: string }> = {
-  risk: { label: 'Risk', card: 'border-danger/40 bg-danger/5', badge: 'bg-danger text-white' },
+  risk: { label: 'Strong power', card: 'border-danger/40 bg-danger/5', badge: 'bg-danger text-white' },
   watch: { label: 'Check', card: 'border-blue-light/50 bg-blue-light/5', badge: 'bg-blue-deep text-white' },
   ok: { label: 'Closed', card: 'border-ok/40 bg-ok/5', badge: 'bg-ok text-white' },
   info: { label: 'Note', card: 'border-line', badge: 'bg-bg-soft text-gray' },
@@ -164,6 +164,7 @@ export default function TokenCheck() {
               <button
                 key={x.address}
                 type="button"
+                disabled={loading}
                 onClick={() => {
                   setAddress(x.address);
                   void check(x.address);

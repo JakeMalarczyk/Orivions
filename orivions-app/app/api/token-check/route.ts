@@ -8,7 +8,7 @@ import { buildFindings, type Finding } from '@/lib/tokenFindings';
 
 // Free tool: who can still change a Solana token, next to its market and holder data.
 // Chain facts come from public RPC, market data from the CoinGecko API (server-side key).
-// Rate limited per IP and in total, so one visitor cannot use up the API quota.
+// Rate limited per IP, and market lookups are also limited in total to protect the API quota.
 
 export const maxDuration = 30;
 
@@ -16,7 +16,8 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const WINDOW_SECONDS = 3600;
 const MAX_PER_IP = 30;
-const MAX_TOTAL = 1500;
+// rate_limit_hit() accepts at most 100 per window. Each market lookup costs up to 6 API calls.
+const MAX_MARKET_LOOKUPS = 100;
 const CACHE_MS = 5 * 60 * 1000;
 
 export interface TokenCheck {
@@ -55,14 +56,13 @@ export async function POST(request: Request) {
   if (hit && Date.now() - hit.at < CACHE_MS) {
     return NextResponse.json(hit.result, { headers: noStore });
   }
-  if (supabase && !(await allowRequest(supabase, 'token-check:all', MAX_TOTAL, WINDOW_SECONDS))) {
-    return NextResponse.json({ error: 'The checker is very busy right now. Try again later.' }, { status: 429 });
-  }
   const mint = await readMint(address);
   if (mint.status !== 'ok') {
     return NextResponse.json({ error: mint.message }, { status: mint.status === 'error' ? 502 : 404, headers: noStore });
   }
-  const market = await readMarket(address);
+  // Only real token mints count here. Over the limit the chain facts are still returned.
+  const withinQuota = !supabase || (await allowRequest(supabase, 'token-check:market', MAX_MARKET_LOOKUPS, WINDOW_SECONDS));
+  const market: MarketResult = withinQuota ? await readMarket(address) : { status: 'unavailable' };
   const result: TokenCheck = {
     address,
     checkedAt: new Date().toISOString(),

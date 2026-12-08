@@ -1,6 +1,8 @@
 // Market, pool and holder data for a Solana token from the CoinGecko API (onchain endpoints).
 // Server only: the key is read from COINGECKO_API_KEY and never reaches the browser.
 
+import { base58Decode } from '@/lib/solanaProgram';
+
 const BASE = 'https://pro-api.coingecko.com/api/v3/onchain/networks/solana';
 
 export interface Pool {
@@ -106,7 +108,8 @@ export async function readMarket(mint: string): Promise<MarketResult> {
 
   // Price history comes from the most traded pool, priced for this token.
   let priceHistory: [number, number][] = [];
-  if (poolList[0]) {
+  // The pool address comes from the API response, so check it before it goes into a URL.
+  if (poolList[0] && base58Decode(poolList[0].address)) {
     const ohlcv = await get(`/pools/${poolList[0].address}/ohlcv/day?limit=30&token=${mint}`, key);
     priceHistory = ((ohlcv.body?.data?.attributes?.ohlcv_list ?? []) as number[][])
       .map((row): [number, number] => [row[0]!, row[4]!])

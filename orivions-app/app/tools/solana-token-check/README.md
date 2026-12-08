@@ -69,6 +69,8 @@ Solana. Supabase variables are not needed for this tool (they only enable the sh
 
 - An address "controlled by a program" can be a multisig vault, governance or a launchpad. The check does
   not tell them apart or read signer thresholds.
+- A "single wallet" is one key on chain. A custodian may split or guard it off chain, which the chain cannot show.
+- Market lookups are limited to 100 new tokens per hour to protect the API quota. Chain facts keep working.
 - Large holders can be exchanges, pools or treasuries.
 - It does not read or review any program code, and it is not investment advice.
 

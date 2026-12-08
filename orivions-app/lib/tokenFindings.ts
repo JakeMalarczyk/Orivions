@@ -30,7 +30,7 @@ function control(power: string, can: string, cannot: string, a: Authority | null
   return {
     level: a.kind === 'wallet' ? 'risk' : 'watch',
     title: `${power}: ${KIND_LABEL[a.kind]}`,
-    detail: `${can}${atStake}`,
+    detail: `${can}${atStake}${a.kind === 'wallet' ? ' One key signs on chain. Whether that key is split or guarded off chain cannot be seen here.' : ''}`,
     source: atStake ? 'Solana + CoinGecko' : 'Solana',
   };
 }
