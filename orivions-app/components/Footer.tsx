@@ -36,6 +36,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/tools/solana-launch-planner', label: 'Launch planner' },
       { href: '/tools/solana-dapp-cost-calculator', label: 'dApp cost calculator' },
       { href: '/tools/solana-program-check', label: 'Upgrade authority check' },
+      { href: '/tools/solana-token-check', label: 'Token check' },
       { href: '/solana-glossary', label: 'Glossary' },
     ],
   },

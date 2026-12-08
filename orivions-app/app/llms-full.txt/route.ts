@@ -73,6 +73,7 @@ Teams describe what they need in plain English and Smart Match (AI) suggests the
 - Solana audit timeline planner: ${SITE_URL}/tools/solana-audit-timeline-planner
 - Solana dApp development cost calculator: ${SITE_URL}/tools/solana-dapp-cost-calculator
 - Solana program upgrade authority checker: ${SITE_URL}/tools/solana-program-check
+- Solana token authority and liquidity checker: ${SITE_URL}/tools/solana-token-check
 - Smart contract audit RFP generator: ${SITE_URL}/tools/audit-rfp-generator
 - Software development RFP generator: ${SITE_URL}/tools/software-development-rfp-generator
 - All free tools: ${SITE_URL}/tools
