@@ -15,7 +15,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how every instruction validates the owner, signer and type of each account it receives.',
       'Ask whether account sizes and rent were planned for growth, since resizing accounts later is awkward.',
     ],
-    related: ['program', 'pda', 'rent', 'discriminator'],
+    related: ['program', 'pda', 'rent', 'discriminator', 'owner-check', 'reinitialization-attack'],
   },
   anchor: {
     why: 'Most Solana teams and auditors work in Anchor, so it is the default when hiring. It removes boilerplate and prevents many account validation mistakes, but its constraints still have to be written correctly, and auditors review them closely.',
@@ -39,7 +39,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Define the scope, severity levels, reward ranges and safe harbor before announcing it.',
       'Launch it after the audit, not instead of it.',
     ],
-    related: ['audit', 'upgrade-authority', 'multisig'],
+    related: ['audit', 'upgrade-authority', 'multisig', 'security-txt'],
   },
   'compute-units': {
     why: 'Programs that use too many compute units hit limits in complex transactions, cost users more in priority fees and compose badly with other protocols. Compute efficiency is a common reason teams write hot paths in native Rust.',
@@ -121,7 +121,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Revoke it after the final mint if the supply is meant to be fixed.',
       'If inflation is planned, put it behind a multisig or program logic.',
     ],
-    related: ['freeze-authority', 'spl-token', 'token-2022', 'multisig'],
+    related: ['freeze-authority', 'spl-token', 'token-2022', 'multisig', 'bonding-curve', 'token-vesting'],
   },
   multisig: {
     why: 'A single private key controlling upgrades or treasury funds is a single point of failure. A multisig spreads that control across people and devices, which is why auditors and investors look for one.',
@@ -145,12 +145,12 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how seeds are chosen and whether the canonical bump is stored and checked.',
       'Ask how PDAs are validated in every instruction that uses them.',
     ],
-    related: ['account', 'cpi', 'program'],
+    related: ['account', 'cpi', 'program', 'reinitialization-attack'],
   },
   'priority-fee': {
     why: 'During congestion, transactions without a sensible priority fee can fail or stall, which users experience as a broken app. Good frontends estimate fees dynamically instead of hard-coding them.',
     check: ['Ask how the frontend sets priority fees and compute unit limits.'],
-    related: ['compute-units', 'rpc', 'lamport'],
+    related: ['compute-units', 'rpc', 'lamport', 'jito-bundle'],
   },
   program: {
     why: 'Because Solana programs are stateless, a program’s security depends on how it validates the accounts passed to it. That is the main thing auditors check.',
@@ -179,7 +179,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
   'spl-token': {
     why: 'The choice between the original Token Program and Token-2022 decides which wallets, exchanges and DeFi protocols support your token on day one.',
     check: ['Confirm that your target exchanges and protocols support the token program and extensions you choose.'],
-    related: ['token-2022', 'mint-authority', 'freeze-authority'],
+    related: ['token-2022', 'mint-authority', 'freeze-authority', 'associated-token-account'],
   },
   'token-2022': {
     why: 'Extensions add features without custom programs, but each one changes how integrators must handle your token, and not every extension is supported everywhere. Transfer hooks in particular run code on every transfer, and that code needs an audit.',
@@ -258,7 +258,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask which commitment level the app uses for reads and for sending, and why.',
       'Ask how the backend reacts when a transaction seen at a lower level is later dropped.',
     ],
-    related: ['rpc', 'indexer', 'geyser-plugin', 'priority-fee'],
+    related: ['rpc', 'indexer', 'geyser-plugin', 'priority-fee', 'slot'],
   },
   'compressed-nft': {
     why: 'Compression makes very large mints affordable, for example for loyalty items or game assets. The trade-off is that the data is not in ordinary accounts, so wallets, marketplaces and your own app depend on indexers to show and transfer it.',
@@ -315,7 +315,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how the client fetches the blockhash and with which commitment level.',
       'Ask how retries work and how the app confirms that an earlier attempt did not land.',
     ],
-    related: ['durable-nonce', 'commitment-level', 'priority-fee', 'versioned-transaction'],
+    related: ['durable-nonce', 'commitment-level', 'priority-fee', 'versioned-transaction', 'slot'],
   },
   'audit-scope': {
     why: 'Price, timeline and the value of the report all follow from the scope. Teams often learn too late that the admin instructions, an off-chain keeper or a later commit were never reviewed.',
@@ -331,7 +331,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask whether the fix review is included in the quote and how long it takes.',
       'Ask the auditor to name the fix commit in the final report, and deploy exactly that commit.',
     ],
-    related: ['audit', 'audit-scope', 'verifiable-build', 'upgrade-authority'],
+    related: ['audit', 'audit-scope', 'verifiable-build', 'upgrade-authority', 'finding-severity'],
   },
   'signer-check': {
     why: 'A missing signer check is one of the oldest and most costly Solana bugs: an instruction that moves funds or changes settings but never confirms that the authority approved it. Auditors check every instruction for it first.',
@@ -339,7 +339,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask which account is the authority in each instruction and where the code requires its signature.',
       'Ask whether admin and withdraw instructions are tested with a transaction that is not signed by the authority.',
     ],
-    related: ['account', 'anchor', 'multisig', 'audit'],
+    related: ['account', 'anchor', 'multisig', 'audit', 'owner-check'],
   },
   'arithmetic-overflow': {
     why: 'Token amounts, fees, rewards and prices are all integer maths. An overflow or a rounding error can mint more than intended, zero out a fee or lock funds, and it often shows only with extreme inputs that normal tests never use.',

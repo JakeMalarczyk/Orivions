@@ -184,7 +184,7 @@ export default function PostPage() {
       </P>
 
       <P>
-        Related: see <Link href="/blog/how-to-compare-solana-audit-firms" className="text-blue-deep">how to compare audit firms and their quotes</Link> and <Link href="/blog/how-long-does-a-solana-audit-take" className="text-blue-deep">how long a Solana audit takes</Link>.
+        Related: see <Link href="/blog/how-to-compare-solana-audit-firms" className="text-blue-deep">how to compare audit firms and their quotes</Link> and <Link href="/blog/how-long-does-a-solana-audit-take" className="text-blue-deep">how long a Solana audit takes</Link>. For measured review windows, see our <Link href="/research/solana-audit-duration" className="text-blue-deep">data from 76 public Solana audit reports</Link>.
       </P>
     </BlogPost>
   );

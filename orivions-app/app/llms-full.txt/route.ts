@@ -1,6 +1,7 @@
 import { CONTACT_EMAIL } from '@/lib/contact';
 import { SITE_URL, postUrl, sortedPosts } from '@/lib/blog';
 import { GLOSSARY, termPath } from '@/lib/glossary';
+import { REPORTS, reportUrl } from '@/lib/research';
 
 // llms-full.txt: the long companion to llms.txt. Everything an LLM or AI answer
 // engine needs to answer questions about Orivions and our guides without
@@ -29,6 +30,8 @@ export function GET() {
     .sort((a, b) => a.term.localeCompare(b.term))
     .map((t) => `- **${t.term}**: ${t.definition} (${SITE_URL}${termPath(t.id)})`)
     .join('\n');
+
+  const reports = REPORTS.map((r) => `- **${r.seoTitle}**: ${r.description} (${reportUrl(r.slug)})`).join('\n');
 
   const body = `# Orivions: full reference for LLMs
 
@@ -61,6 +64,23 @@ Teams describe what they need in plain English and Smart Match (AI) suggests the
 - Insights (live provider counts and indicative pricing): ${SITE_URL}/insights
 - Solana glossary: ${SITE_URL}/solana-glossary
 - Blog: ${SITE_URL}/blog
+
+## Free tools
+
+- Solana smart contract audit cost calculator: ${SITE_URL}/tools/solana-audit-cost-calculator
+- Solana audit readiness check: ${SITE_URL}/tools/solana-audit-readiness-check
+- Solana launch planner: ${SITE_URL}/tools/solana-launch-planner
+- Solana audit timeline planner: ${SITE_URL}/tools/solana-audit-timeline-planner
+- Solana dApp development cost calculator: ${SITE_URL}/tools/solana-dapp-cost-calculator
+- Solana program upgrade authority checker: ${SITE_URL}/tools/solana-program-check
+- Smart contract audit RFP generator: ${SITE_URL}/tools/audit-rfp-generator
+- Software development RFP generator: ${SITE_URL}/tools/software-development-rfp-generator
+- All free tools: ${SITE_URL}/tools
+
+## Research
+
+- All reports: ${SITE_URL}/research
+${reports}
 
 ## Guides and blog posts
 

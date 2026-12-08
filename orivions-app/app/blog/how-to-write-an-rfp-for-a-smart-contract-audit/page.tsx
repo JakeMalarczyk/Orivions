@@ -125,6 +125,10 @@ export default function PostPage() {
         <Link href="/blog/how-to-choose-a-solana-smart-contract-auditor" className="text-blue-deep">
           choosing a Solana auditor
         </Link>
+        . To sanity check the proposed dates, compare them with the review windows in our{' '}
+        <Link href="/research/solana-audit-duration" className="text-blue-deep">
+          study of 76 public Solana audit reports
+        </Link>
         .
       </P>
 

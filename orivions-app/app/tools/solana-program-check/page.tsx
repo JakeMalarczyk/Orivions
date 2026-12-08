@@ -12,7 +12,7 @@ import ProgramCheck from './ProgramCheck';
 const PATH = '/tools/solana-program-check';
 const TITLE = 'Solana program upgrade authority checker';
 const DESCRIPTION =
-  'Free tool: paste a Solana program address and see who can upgrade it (single key, program address or nobody), plus security.txt and verified build status. Public data, no signup.';
+  'Free tool: paste a Solana program address to see who can upgrade it, plus its security.txt and verified build status. Public data, no signup.';
 
 export const metadata: Metadata = {
   title: 'Solana Program Upgrade Authority Checker',

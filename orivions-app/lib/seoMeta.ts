@@ -150,7 +150,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
   },
   'how-to-set-up-a-bug-bounty-for-a-solana-program': {
     title: 'How to set up a Solana bug bounty: 8 steps',
-    description: 'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage and payment, and how to fix and disclose a report.',
+    description: 'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage, payment and disclosure.',
   },
   'web3-service-agreement-clauses': {
     title: 'Web3 service agreement clauses: what to check',

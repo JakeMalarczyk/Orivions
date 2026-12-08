@@ -1220,7 +1220,7 @@ export const POSTS: Post[] = [
     slug: 'how-to-set-up-a-bug-bounty-for-a-solana-program',
     title: 'How to set up a bug bounty for a Solana program: eight steps',
     description:
-      'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage and payment, and how to fix and disclose a report.',
+      'How to set up a bug bounty for a Solana program: scope, severity levels, rewards, rules, safe harbor, security.txt, triage, payment and disclosure.',
     excerpt:
       'A bounty page that only says we pay for bugs does not work. Eight steps to define scope, severity, rewards, rules and a contact path, and to plan the fix before the first report.',
     category: 'Guides',
