@@ -5,6 +5,19 @@ const SLUG = 'how-long-does-a-solana-audit-take';
 
 export const metadata = postMetadata(SLUG);
 
+const REVIEW_WINDOWS: [string, string, string][] = [
+  ['Up to 7 days', '29', '38%'],
+  ['8 to 14 days', '21', '28%'],
+  ['15 to 28 days', '17', '22%'],
+  ['More than 28 days', '9', '12%'],
+];
+
+const EFFORT_WINDOWS: [string, string, string][] = [
+  ['Up to 1.25 person-weeks', '8', '4 days'],
+  ['1.25 to 2.5 person-weeks', '6', '8.5 days'],
+  ['More than 2.5 person-weeks', '8', '22.5 days'],
+];
+
 const PHASES: [string, string, string][] = [
   ['Finding and booking an auditor', '1 to 2 weeks', 'Shortlist, scoping calls, quotes, contract'],
   ['Waiting for the start date', '2 to 8 weeks', 'Good firms are booked ahead, more so before big launches'],
@@ -62,6 +75,67 @@ export default function PostPage() {
         three weeks with two engineers. Large DeFi protocols with several programs, custom math and
         integrations can take a month or more. Counting booking, waiting and the fix review, most
         teams should plan six to twelve weeks from the first call to a published report.
+      </P>
+
+      <H2>What 76 public audit reports show</H2>
+      <P>
+        We read the review window (calendar days from the stated start to the stated end) in 76
+        public Solana audit reports dated April 2022 to September 2026. The median was 9.5 days, and
+        half of the reviews fell between 5 and 18 days. Booking, waiting for a slot and the fix
+        review are not part of these numbers.
+      </P>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line bg-bg-soft text-left text-xs uppercase text-gray-soft">
+              <th className="px-4 py-3 font-semibold">Review window</th>
+              <th className="px-4 py-3 font-semibold">Audits</th>
+              <th className="px-4 py-3 font-semibold">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {REVIEW_WINDOWS.map(([window, audits, share]) => (
+              <tr key={window} className="border-b border-line last:border-0">
+                <td className="px-4 py-3 font-semibold">{window}</td>
+                <td className="px-4 py-3 tabular-nums">{audits}</td>
+                <td className="px-4 py-3 tabular-nums">{share}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <P>
+        Effort explains the spread. In the 22 reports that state person-weeks, the median review window
+        grew from 4 days to 22.5 days as the effort grew:
+      </P>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line bg-bg-soft text-left text-xs uppercase text-gray-soft">
+              <th className="px-4 py-3 font-semibold">Effort stated in the report</th>
+              <th className="px-4 py-3 font-semibold">Reports</th>
+              <th className="px-4 py-3 font-semibold">Median review window</th>
+            </tr>
+          </thead>
+          <tbody>
+            {EFFORT_WINDOWS.map(([effort, reports, median]) => (
+              <tr key={effort} className="border-b border-line last:border-0">
+                <td className="px-4 py-3 font-semibold">{effort}</td>
+                <td className="px-4 py-3 tabular-nums">{reports}</td>
+                <td className="px-4 py-3 tabular-nums">{median}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <P>
+        A re-audit is shorter: incremental reviews of code the same firm had audited before (20
+        reports) had a median of 5 days. Limits: published reports only, and 55% of the sample comes
+        from one firm. Method and the CSV are on the{' '}
+        <Link href="/research/solana-audit-duration" className="text-blue-deep">
+          research page
+        </Link>
+        .
       </P>
 
       <H2>Where the time goes</H2>

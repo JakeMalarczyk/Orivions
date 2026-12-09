@@ -245,9 +245,17 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 5,
     datePublished: '2026-10-20',
-    dateModified: '2026-12-07',
+    dateModified: '2026-12-09',
     tags: ['Guides', 'Audits', 'Security', 'Launch'],
     faqs: [
+      {
+        q: 'Does a re-audit take as long as the first audit?',
+        a: 'No. In 20 public reports of incremental reviews of previously audited code, the median review window was 5 days, against 9.5 days across all 76 reports we analysed.',
+      },
+      {
+        q: 'Why does my audit take months if the review is two weeks?',
+        a: 'Most of the time sits around the review: finding and booking a firm, waiting for a start date, fixing the findings and the fix review. In public reports the review itself had a median of 9.5 calendar days.',
+      },
       {
         q: 'How long does a Solana smart contract audit take?',
         a: 'The review of a single Anchor program of a few thousand lines typically takes one to three weeks with two engineers; large DeFi protocols can take a month or more. Including booking, waiting for a slot and the fix review, plan six to twelve weeks from first call to final report.',
