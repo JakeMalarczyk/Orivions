@@ -1326,6 +1326,41 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'in-house-solana-team-or-outsourcing',
+    title: 'In-house Solana team or outsourcing? How to decide',
+    description:
+      'In-house Solana team or outsourcing: when each fits, the hybrid most teams use, five questions to decide, and what to keep control of whoever writes the program.',
+    excerpt:
+      'Build a team when the program is your product and will change for years. Outsource a defined build with a deadline. A comparison table, five deciding questions and what to own either way.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-09',
+    dateModified: '2026-12-09',
+    tags: ['Guides', 'Development', 'Hiring', 'Team'],
+    faqs: [
+      {
+        q: 'Should a Solana startup hire developers or outsource?',
+        a: 'Hire when the program is your core product and will change for years. Outsource when the scope is defined, the deadline is fixed and nobody on the team has shipped a Solana program. Many teams keep one or two engineers in-house and outsource a defined part.',
+      },
+      {
+        q: 'Can I outsource Solana development without a technical founder?',
+        a: 'It is possible but risky. Without someone who can read the code and judge the tests, you cannot tell progress from activity. Add an independent reviewer or a technical advisor, and tie payments to accepted milestones.',
+      },
+      {
+        q: 'Who should own the code and the upgrade authority?',
+        a: 'You should. The repository belongs in your organisation, the contract should assign the code to you, and the program upgrade authority should sit in a wallet or multisig you control.',
+      },
+      {
+        q: 'Do I still need an audit if my own team wrote the program?',
+        a: 'Yes. A team shares its own assumptions, so an independent review catches problems it misses. This applies equally to an in-house and an outsourced team.',
+      },
+      {
+        q: 'What is the safest way to start with an outside team?',
+        a: 'Begin with a small, paid and well-defined task, such as one feature or a code review. It shows how the team communicates and tests before you rely on it for the whole program.',
+      },
+    ],
+  },
+  {
     slug: 'why-we-are-building-orivions',
     title: "Why we're building Orivions, and why the Solana services market is broken",
     description:
