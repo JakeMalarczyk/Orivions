@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { trackEvent } from '@/lib/analytics';
 import { TELEGRAM_HANDLE, TELEGRAM_URL } from '@/lib/contact';
@@ -51,17 +51,21 @@ export default function ProgramCheck() {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState('');
 
-  async function submit(e: FormEvent) {
+  function submit(e: FormEvent) {
     e.preventDefault();
+    void run(address.trim());
+  }
+
+  async function run(target: string) {
     setError('');
     setResult(null);
-    if (!address.trim()) return setError('Paste a program address first.');
+    if (!target) return setError('Paste a program address first.');
     setLoading(true);
     try {
       const res = await fetch('/api/program-check', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ address: address.trim(), ref: new URLSearchParams(window.location.search).get('ref') ?? undefined }),
+        body: JSON.stringify({ address: target, ref: new URLSearchParams(window.location.search).get('ref') ?? undefined }),
       });
       const data = (await res.json()) as Result & { error?: string };
       if (!res.ok) {
@@ -76,6 +80,17 @@ export default function ProgramCheck() {
       setLoading(false);
     }
   }
+
+  // A shared link (?program=<address>) opens with the check already run.
+  useEffect(() => {
+    const program = new URLSearchParams(window.location.search).get('program')?.trim();
+    if (!program) return;
+    const timer = setTimeout(() => {
+      setAddress(program);
+      void run(program);
+    }, 0);
+    return () => clearTimeout(timer);
+  }, []);
 
   const verdict = result?.status === 'ok' || result?.status === 'not-upgradeable' ? VERDICT[result.authorityKind ?? 'immutable'] : null;
 
