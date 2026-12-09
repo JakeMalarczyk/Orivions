@@ -160,6 +160,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'Solana mainnet launch timeline: how to plan it',
     description: 'Plan a Solana mainnet launch backwards from the date: audit queue, review, fixes, buffer, and the legal, infrastructure and community work that runs in parallel.',
   },
+  'in-house-solana-team-or-outsourcing': {
+    title: 'In-house Solana team or outsourcing: how to decide',
+    description: 'In-house Solana team or outsourcing: when each fits, the hybrid most teams use, five questions to decide, and what to keep control of.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',
