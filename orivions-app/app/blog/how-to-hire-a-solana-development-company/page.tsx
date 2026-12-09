@@ -119,6 +119,14 @@ export default function PostPage() {
       </P>
 
       <P>
+        Weighing an in-house team instead? See{' '}
+        <Link href="/blog/in-house-solana-team-or-outsourcing" className="text-blue-deep">
+          in-house Solana team or outsourcing
+        </Link>
+        .
+      </P>
+
+      <P>
         Ready to brief firms? Build the document with the free{' '}
         <Link href="/tools/software-development-rfp-generator" className="text-blue-deep">
           software development RFP generator
