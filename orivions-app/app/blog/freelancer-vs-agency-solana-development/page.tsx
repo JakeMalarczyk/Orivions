@@ -114,6 +114,13 @@ export default function PostPage() {
       <P>
         Related: see <Link href="/blog/how-much-does-it-cost-to-build-a-solana-dapp" className="text-blue-deep">what a Solana dApp costs to build</Link>.
       </P>
+      <P>
+        Not sure you need outside people at all? Read{' '}
+        <Link href="/blog/in-house-solana-team-or-outsourcing" className="text-blue-deep">
+          in-house Solana team or outsourcing
+        </Link>
+        .
+      </P>
     </BlogPost>
   );
 }
