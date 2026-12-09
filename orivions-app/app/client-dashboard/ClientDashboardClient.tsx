@@ -5,64 +5,29 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
 import { HERO_GLOW } from '@/components/PageHero';
-import { supabase, type Lead, type Company, type LeadStatus } from '@/lib/supabase';
+import { supabase } from '@/lib/supabase';
 
-interface EnrichedLead extends Lead {
-  providerName: string;
-}
-
+// No message history here on purpose: it was matched by email address only, and signup does not
+// confirm the address (supabase/migrations/24_drop_client_lead_view.sql).
 export default function ClientDashboardClient() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
-  const [email, setEmail] = useState('');
-  const [leads, setLeads] = useState<EnrichedLead[]>([]);
 
   useEffect(() => {
-    let cancelled = false;
     async function load() {
-      const { data: session } = await supabase.auth.getSession();
-      const user = session.session?.user;
-      if (!user) {
+      const { data } = await supabase.auth.getSession();
+      if (!data.session) {
         router.push('/login');
         return;
       }
-      if (cancelled) return;
-      setEmail(user.email ?? '');
-
-      const { data: rawLeadsData } = await supabase
-        .from('leads')
-        .select('*')
-        .eq('client_email', user.email ?? '')
-        .order('created_at', { ascending: false });
-      const rawLeads = (rawLeadsData ?? []) as Lead[];
-
-      if (!rawLeads.length) {
-        setLoading(false);
-        return;
-      }
-
-      const companyIds = [...new Set(rawLeads.map((l) => l.company_id))];
-      const { data: companiesData } = await supabase.from('companies').select('id, name').in('id', companyIds);
-      const companies = (companiesData ?? []) as Pick<Company, 'id' | 'name'>[];
-      const nameById = new Map(companies.map((c) => [c.id, c.name]));
-
-      if (!cancelled) {
-        setLeads(rawLeads.map((l) => ({ ...l, providerName: nameById.get(l.company_id) ?? 'Unknown provider' })));
-        setLoading(false);
-      }
+      setLoading(false);
     }
     load();
-    return () => {
-      cancelled = true;
-    };
   }, [router]);
 
   if (loading) {
     return <div className="flex h-screen items-center justify-center text-gray-soft">Loading…</div>;
   }
-
-  const newCount = leads.filter((l) => l.status === 'new').length;
-  const contactedCount = leads.filter((l) => l.status === 'contacted').length;
 
   return (
     <div className="min-h-screen bg-bg-soft">
@@ -85,91 +50,16 @@ export default function ClientDashboardClient() {
       </header>
 
       <div className="mx-auto max-w-4xl px-8 py-10">
-        <div className="mb-7 flex items-center justify-between">
-          <div>
-            <h1 className="font-heading text-2xl font-semibold">Your inquiries</h1>
-            <p className="mt-1 text-sm text-gray">Every message you&apos;ve sent to a provider through Orivions.</p>
-          </div>
-          <Link href="/smart-match" className="rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white">
-            Find providers
+        <div className="rounded-2xl border border-line bg-white p-10 text-center">
+          <h1 className="font-heading text-2xl font-semibold">Find providers for your project</h1>
+          <p className="mx-auto mt-2 max-w-md text-sm text-gray">
+            Providers reply to your messages by email. Message history is not shown here for now.
+          </p>
+          <Link href="/smart-match" className="mt-5 inline-block rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-white">
+            Get a shortlist
           </Link>
         </div>
-
-        <div className="mb-6 grid gap-3.5 sm:grid-cols-3">
-          <StatCard label="Total sent" value={leads.length} />
-          <StatCard label="Awaiting reply" value={newCount} />
-          <StatCard label="In conversation" value={contactedCount} />
-        </div>
-
-        <div className="rounded-2xl border border-line bg-white">
-          <div className="border-b border-line p-5">
-            <h3 className="font-semibold">Message history</h3>
-            <p className="mt-0.5 text-xs text-gray-soft">Status is updated by the provider as they respond.</p>
-          </div>
-          {!leads.length ? (
-            <div className="p-10 text-center text-sm text-gray-soft">
-              You haven&apos;t contacted any providers yet.
-              <div className="mt-2">
-                <Link href="/smart-match" className="text-blue-deep">
-                  Get a shortlist →
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-line text-left text-xs uppercase text-gray-soft">
-                  <th className="px-5 py-3 font-semibold">Provider</th>
-                  <th className="px-5 py-3 font-semibold">Your message</th>
-                  <th className="px-5 py-3 font-semibold">Sent</th>
-                  <th className="px-5 py-3 font-semibold">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {leads.map((l) => (
-                  <tr key={l.id} className="border-b border-line last:border-0">
-                    <td className="px-5 py-3.5 text-sm font-semibold">{l.providerName}</td>
-                    <td className="max-w-xs truncate px-5 py-3.5 text-sm text-gray">{l.message}</td>
-                    <td className="px-5 py-3.5 text-xs text-gray-soft">
-                      {new Date(l.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-                    </td>
-                    <td className="px-5 py-3.5">
-                      <StatusBadge status={l.status} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
-        </div>
-
-        <p className="mt-5 rounded-xl bg-blue-deep/5 p-4 text-xs text-gray">
-          Showing inquiries sent using <b>{email}</b>. If you contacted a provider using a
-          different email, it won&apos;t appear here yet: this view matches by email, not by
-          account.
-        </p>
       </div>
     </div>
-  );
-}
-
-function StatCard({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-2xl border border-line bg-white p-5">
-      <div className="text-xs font-semibold uppercase tracking-wide text-gray-soft">{label}</div>
-      <div className="mt-2 font-heading text-2xl font-semibold">{value}</div>
-    </div>
-  );
-}
-
-function StatusBadge({ status }: { status: LeadStatus }) {
-  const colors: Record<LeadStatus, string> = {
-    new: 'bg-blue-deep/10 text-blue-deep',
-    contacted: 'bg-warn/15 text-warn',
-    won: 'bg-ok/10 text-ok',
-    lost: 'bg-danger/10 text-danger',
-  };
-  return (
-    <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase ${colors[status]}`}>{status}</span>
   );
 }
