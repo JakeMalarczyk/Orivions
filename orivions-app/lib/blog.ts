@@ -1369,6 +1369,37 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'raise-closed-first-30-days-solana',
+    title: 'Your raise closed: treasury multisig, signers, spending policy, audit and legal in the first 30 days',
+    description:
+      'A day-by-day plan for Solana teams after a raise: multisig and signers, spending policy, upgrade authority, audit scope and budget, legal questions and investor updates.',
+    excerpt:
+      'Secure the money before you spend it. A 30-day plan in four blocks: treasury and signers, spending rules and program keys, audit scope and budget, then legal questions and investor updates.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-12-10',
+    dateModified: '2026-12-10',
+    tags: ['Guides', 'Security', 'Legal', 'Launch'],
+    faqs: [
+      {
+        q: 'How many signers should a treasury multisig have?',
+        a: 'Three of five is a common starting point, and two of three works for a very small team. What matters is that the signers are different people on different devices and that losing one key does not lock the funds.',
+      },
+      {
+        q: 'Should the treasury and the program upgrade authority use the same multisig?',
+        a: 'They can use the same tool, but treat them as separate decisions. Separate vaults let you require more signatures, or different signers, for a program upgrade than for a monthly payment.',
+      },
+      {
+        q: 'When should we contact an auditor after a raise?',
+        a: 'As soon as you can describe the scope, even if the code is not finished. Start dates depend on the auditor queue, and fixes and the fix review come after the review itself.',
+      },
+      {
+        q: 'Do launchpad rules replace our own spending policy?',
+        a: 'No. A platform may cap monthly spending or require proposals for large payments, but it does not decide who in your team approves a payment, how it is recorded or how keys are stored.',
+      },
+    ],
+  },
+  {
     slug: 'why-we-are-building-orivions',
     title: "Why we're building Orivions, and why the Solana services market is broken",
     description:

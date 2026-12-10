@@ -164,6 +164,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'In-house Solana team or outsourcing: how to decide',
     description: 'In-house Solana team or outsourcing: when each fits, the hybrid most teams use, five questions to decide, and what to keep control of.',
   },
+  'raise-closed-first-30-days-solana': {
+    title: 'Your raise closed: the first 30 days on Solana',
+    description: 'Your raise closed: a 30-day plan for Solana teams. Treasury multisig, signers, spending rules, upgrade authority, audit budget and legal questions.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',
