@@ -361,6 +361,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A short time window, under a second, in which one validator, the leader, can produce a block. Slots are numbered in order and some are skipped, so the slot number runs ahead of the block height.',
     link: { href: '/blog/how-to-choose-a-solana-rpc-provider', label: 'How to choose an RPC provider' },
   },
+  {
+    term: 'Arbitrary CPI',
+    id: 'arbitrary-cpi',
+    definition:
+      'A bug where a program calls another program whose address was supplied by the caller and never checked. An attacker passes in their own program, which then runs with whatever accounts and signer privileges the call hands over.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Canonical bump',
+    id: 'canonical-bump',
+    definition:
+      'The first bump value, counting down from 255, that gives a valid program derived address for a set of seeds. Programs should use only this one, because other bumps can give further valid addresses for the same seeds.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Account revival attack',
+    id: 'account-revival',
+    definition:
+      'A bug where an account that a program meant to close is kept alive and used again. It happens when only the lamports are removed, so someone can send them back before the transaction ends and the old data is still there.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Threat model',
+    id: 'threat-model',
+    definition:
+      'A short written description of what a system protects, who could attack it and which parts it has to trust. It gives developers and auditors a shared list of risks to check.',
+    link: { href: '/blog/how-to-write-an-rfp-for-a-smart-contract-audit', label: 'How to write an audit RFP' },
+  },
+  {
+    term: 'Formal verification',
+    id: 'formal-verification',
+    definition:
+      'A method that uses mathematical tools to check that code satisfies precisely written properties. It covers only the properties and assumptions that were specified, so it does not prove a program free of bugs.',
+    link: { href: '/blog/how-to-read-a-smart-contract-audit-report', label: 'How to read an audit report' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

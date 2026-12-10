@@ -55,7 +55,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how program IDs passed into CPIs are verified.',
       'Ask how PDA signer seeds are scoped so they cannot be reused elsewhere.',
     ],
-    related: ['program', 'pda', 'compute-units', 'account'],
+    related: ['program', 'pda', 'compute-units', 'account', 'arbitrary-cpi'],
   },
   discriminator: {
     why: 'Without a type check, an attacker can pass an account of one type where another is expected, a bug known as type cosplay. Anchor handles this by default; native programs must implement it themselves.',
@@ -145,7 +145,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how seeds are chosen and whether the canonical bump is stored and checked.',
       'Ask how PDAs are validated in every instruction that uses them.',
     ],
-    related: ['account', 'cpi', 'program', 'reinitialization-attack'],
+    related: ['account', 'cpi', 'program', 'reinitialization-attack', 'canonical-bump'],
   },
   'priority-fee': {
     why: 'During congestion, transactions without a sensible priority fee can fail or stall, which users experience as a broken app. Good frontends estimate fees dynamically instead of hard-coding them.',
@@ -323,7 +323,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask the auditor to confirm the repository, commit and every program in writing before the start.',
       'List what is out of scope and decide whether it needs its own review.',
     ],
-    related: ['audit', 'fix-review', 'verifiable-build', 'bug-bounty'],
+    related: ['audit', 'fix-review', 'verifiable-build', 'bug-bounty', 'threat-model'],
   },
   'fix-review': {
     why: 'Fixes are new code written under time pressure, and some of them introduce new bugs. Without a fix review the report shows problems found, not problems solved, and partners reading it will notice.',
@@ -355,7 +355,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask which invariants the fuzz tests check, for example that total supply or vault balances stay consistent.',
       'Ask how often the fuzz tests run and whether they run on every change.',
     ],
-    related: ['audit', 'anchor', 'arithmetic-overflow', 'bug-bounty'],
+    related: ['audit', 'anchor', 'arithmetic-overflow', 'bug-bounty', 'formal-verification'],
   },
   devnet: {
     why: 'Devnet is where a team proves that deployment, upgrade and client flows work before real funds are at stake. It does not show how a program behaves under mainnet load, so it supports a launch plan but cannot replace one.',
@@ -387,7 +387,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask whether every setup instruction fails when the account already exists or is already marked as initialized.',
       'Ask for a test that calls setup a second time, and one that closes an account and creates it again.',
     ],
-    related: ['account', 'pda', 'discriminator', 'anchor'],
+    related: ['account', 'pda', 'discriminator', 'anchor', 'account-revival'],
   },
   'security-txt': {
     why: 'A researcher who finds a bug in a deployed program has to reach the team quickly and privately. Contact details inside the program are tied to the code on chain, so they can be found from the program address alone.',
@@ -412,6 +412,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask developers whether any program rule assumes that a slot always lasts the same time.',
     ],
     related: ['commitment-level', 'recent-blockhash', 'rpc', 'priority-fee'],
+  },
+  'arbitrary-cpi': {
+    why: 'A swap, transfer or oracle call is only as safe as the check on which program receives it. If the call also carries a PDA signature, a fake program can act with the authority your program meant to lend to a trusted one.',
+    check: [
+      'List every cross-program invocation and how the target program ID is verified.',
+      'Ask for a test that passes a fake program and expects the instruction to fail.',
+    ],
+    related: ['cpi', 'pda', 'owner-check', 'signer-check'],
+  },
+  'canonical-bump': {
+    why: 'Programs often assume there is exactly one account per user or per market. If any bump is accepted, someone can create a second account for the same seeds and, for example, claim something twice.',
+    check: [
+      'Ask whether any instruction takes the bump as an argument from the client without verifying it.',
+      'Check that the bump is saved in the account and reused, not trusted from input.',
+    ],
+    related: ['pda', 'account', 'reinitialization-attack', 'cpi'],
+  },
+  'account-revival': {
+    why: 'Closed accounts often represent something already spent, such as a claim receipt, an order or an escrow. Bringing one back can let the same action run twice.',
+    check: [
+      'List every instruction that closes an account and what it does to the data and the owner.',
+      'Ask for a test that closes an account, funds it again in the same transaction and tries to reuse it.',
+    ],
+    related: ['account', 'rent', 'reinitialization-attack', 'owner-check'],
+  },
+  'threat-model': {
+    why: 'Auditors can only judge behaviour against what the system is supposed to guarantee. Without a stated model, trust in an admin key or an oracle may go unquestioned.',
+    check: [
+      'Ask for the list of privileged roles and what each can do if its key is stolen.',
+      'Send the threat model with the audit request, so quotes cover the same risks.',
+    ],
+    related: ['audit-scope', 'upgrade-authority', 'oracle', 'audit'],
+  },
+  'formal-verification': {
+    why: 'For programs that hold large amounts, a proof of a key property, such as balances always adding up, can cover cases that tests miss. Buyers should know what exactly was proved before relying on the claim.',
+    check: [
+      'Ask for the list of verified properties and the assumptions behind them.',
+      'Check which commit was verified and whether the deployed build matches it.',
+    ],
+    related: ['fuzz-testing', 'audit', 'threat-model', 'verifiable-build'],
   },
 };
 
@@ -1008,6 +1048,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Converting slots to seconds with a fixed number for deadlines, vesting or interest.',
       'Treating the slot number as the block height.',
       'Reading from a node that is several slots behind and acting on old state.',
+    ],
+  },
+  'arbitrary-cpi': {
+    inPractice: [
+      'In Anchor, declaring the account as Program<T> or Interface<T> checks the program ID before the instruction runs. UncheckedAccount does not, so the code has to compare the key itself.',
+      'In native Rust, compare the key of the program account with the expected program ID before calling invoke or invoke_signed.',
+    ],
+    mistakes: [
+      'Accepting the token program as an unchecked account.',
+      'Checking the program in one instruction and forgetting it in another that makes the same call.',
+      'Letting users choose the target program with no allowlist.',
+    ],
+  },
+  'canonical-bump': {
+    inPractice: [
+      'find_program_address returns the address together with its canonical bump, while create_program_address accepts any bump it is given that produces a valid address.',
+      'In Anchor, the bare bump constraint derives the canonical value. Storing it in the account and writing bump = account.bump on later calls saves compute units.',
+    ],
+    mistakes: [
+      'Calling create_program_address with a bump sent by the user.',
+      'Storing a bump at creation without checking that it is the canonical one.',
+      'Assuming the seeds alone guarantee a single account.',
+    ],
+  },
+  'account-revival': {
+    inPractice: [
+      'A safe close moves all lamports out, sets the data length to zero and assigns the account back to the System Program. The close constraint in recent versions of Anchor does this.',
+      'The runtime removes an account with no lamports only after the transaction finishes, so later instructions in the same transaction can still see it.',
+    ],
+    mistakes: [
+      'Draining lamports and leaving the data and owner unchanged.',
+      'Writing a manual close instead of using the framework constraint, without covering all three steps.',
+      'Not checking in other instructions that the account still has the expected owner and type.',
+    ],
+  },
+  'threat-model': {
+    inPractice: [
+      'A useful first version fits on one or two pages: the funds and permissions at stake, the actors, the external programs and data sources, and the statements that must always hold.',
+      'Statements such as "only the depositor can withdraw their funds" can be turned directly into tests.',
+    ],
+    mistakes: [
+      'Writing it after the audit instead of before.',
+      'Leaving out insiders and compromised keys.',
+      'Not updating it when a new instruction or dependency is added.',
+    ],
+  },
+  'formal-verification': {
+    inPractice: [
+      'Teams first write the properties, for example that no instruction lets the vault pay out more than was deposited. A tool then either proves them within its limits or returns a counterexample.',
+      'It is usually added to an audit and tests for the most critical logic, not used in their place.',
+    ],
+    mistakes: [
+      'Saying a program is verified without saying which properties.',
+      'Writing a property so weak that it holds even for broken code.',
+      'Changing the code and still citing the old result.',
     ],
   },
 };
