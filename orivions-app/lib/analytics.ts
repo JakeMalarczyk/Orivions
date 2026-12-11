@@ -26,6 +26,9 @@ const SEARCH = ['google.', 'bing.com', 'duckduckgo.com', 'yahoo.', 'ecosia.org',
 const AI = ['chatgpt.com', 'chat.openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com', 'copilot.microsoft.com', 'you.com', 'phind.com'];
 const SOCIAL = ['t.co', 'x.com', 'twitter.com', 'linkedin.com', 'lnkd.in', 'reddit.com', 't.me', 'telegram.org', 'discord.com', 'facebook.com', 'youtube.com'];
 
+// Links in outreach mails carry ?ref=m<lead id>, so a visit can be matched to the mail it came from.
+const MAIL_REF = /^m\d+$/;
+
 function clean(value: string | null, max = 60): string | null {
   const v = value?.trim().toLowerCase().slice(0, max);
   return v || null;
@@ -57,7 +60,7 @@ export function getAttribution(): Attribution {
   const params = new URLSearchParams(window.location.search);
   const utm = clean(params.get('utm_source') ?? params.get('ref'), 100);
   const fresh: Attribution | null = utm
-    ? { source: utm, medium: clean(params.get('utm_medium')) ?? mediumFor(utm), campaign: clean(params.get('utm_campaign'), 100) }
+    ? { source: utm, medium: clean(params.get('utm_medium')) ?? (MAIL_REF.test(utm) ? 'email' : mediumFor(utm)), campaign: clean(params.get('utm_campaign'), 100) }
     : null;
 
   try {
