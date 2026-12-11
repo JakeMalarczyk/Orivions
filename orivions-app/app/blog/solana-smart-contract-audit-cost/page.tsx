@@ -190,6 +190,10 @@ export default function PostPage() {
       <P>
         Days lost on setup are days you pay for. Prepare with the <Link href="/blog/solana-audit-readiness-checklist" className="text-blue-deep">Solana audit readiness checklist</Link>.
       </P>
+
+      <P>
+        Announcing a raise? See how to write the <Link href="/blog/use-of-proceeds-audits-raise-announcement" className="text-blue-deep">audit budget line in your announcement</Link>.
+      </P>
     </BlogPost>
   );
 }
