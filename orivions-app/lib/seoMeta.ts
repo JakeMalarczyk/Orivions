@@ -168,6 +168,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'Your raise closed: the first 30 days on Solana',
     description: 'Your raise closed: a 30-day plan for Solana teams. Treasury multisig, signers, spending rules, upgrade authority, audit budget and legal questions.',
   },
+  'use-of-proceeds-audits-raise-announcement': {
+    title: 'Use of proceeds: audits. A realistic budget line',
+    description: 'Audit budget line for a Solana raise announcement: realistic ranges, example wording and how to state timing without promising a date.',
+  },
   'why-we-are-building-orivions': {
     title: 'Why we are building Orivions',
     description: 'Why Orivions exists: finding a trustworthy Solana auditor, developer or agency is slow and risky, so we are building a verified marketplace for onchain teams.',

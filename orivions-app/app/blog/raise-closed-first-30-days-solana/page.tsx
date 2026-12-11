@@ -149,6 +149,11 @@ export default function PostPage() {
                 Solana audit cost calculator
               </Link>{' '}
               gives a range to plan with. Add room for fixes and the fix review.
+              If the announcement mentions audits, see{' '}
+              <Link href="/blog/use-of-proceeds-audits-raise-announcement" className="text-blue-deep">
+                how to write the audit budget line
+              </Link>
+              .
             </>,
           ],
           [

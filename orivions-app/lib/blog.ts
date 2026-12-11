@@ -1369,6 +1369,37 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'use-of-proceeds-audits-raise-announcement',
+    title: "Writing 'use of proceeds: audits' in a raise announcement: what a realistic audit budget line looks like",
+    description:
+      'What an audit budget line in a raise announcement should cover on Solana: realistic ranges, example wording, and how to state timing without promising a date.',
+    excerpt:
+      'A 1,500-line staking program: $17,500-31,000 for the launch audit and one later review, by our calculator. The four budget parts, three example sentences and what readers want to see.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-11',
+    dateModified: '2026-12-11',
+    tags: ['Guides', 'Audit', 'Budget', 'Fundraising'],
+    faqs: [
+      {
+        q: 'How much of a raise should a Solana team set aside for audits?',
+        a: 'Work it out from the code, not from a share of the round. By our calculator, the launch audit plus one later review is about $11,000-20,000 for a 500-line vesting program, $17,500-31,000 for a 1,500-line staking program and $42,500-74,500 for a 3,000-line lending protocol with two programs. Bug bounty and monitoring come on top.',
+      },
+      {
+        q: 'Should we name the audit firm in the announcement?',
+        a: 'Only if the contract is signed and the firm agrees to be named. Until then, say that you are scoping or booking the audit.',
+      },
+      {
+        q: 'Can we announce the date the audit will be finished?',
+        a: 'It is safer not to. Announce when you expect the review to start and what it depends on, such as a code freeze. Findings and fixes can move the end date.',
+      },
+      {
+        q: 'Do we need to publish the audit report?',
+        a: 'No rule here makes it mandatory, but investors and users will usually ask. Agree publication with the auditor before signing, and say in the announcement what you plan to publish.',
+      },
+    ],
+  },
+  {
     slug: 'raise-closed-first-30-days-solana',
     title: 'Your raise closed: treasury multisig, signers, spending policy, audit and legal in the first 30 days',
     description:
