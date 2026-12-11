@@ -193,6 +193,29 @@ async function readVerifiedBuild(address: string): Promise<VerifiedBuild> {
   }
 }
 
+// The extras (deploy date, security.txt, verified build) must never hold back the main answer:
+// the public RPC can be slow for them, and the API route is cut off after 30 seconds.
+function within<T>(ms: number, work: Promise<T>, fallback: T): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<T>((resolve) => {
+    timer = setTimeout(() => resolve(fallback), ms);
+  });
+  return Promise.race([work.catch(() => fallback), limit]).finally(() => clearTimeout(timer));
+}
+
+async function deployDate(slot: number): Promise<string | undefined> {
+  // The deploy slot can be a skipped slot with no block time, so try a few later ones.
+  for (let i = 0; i < 4; i++) {
+    try {
+      const t = await rpc<number>('getBlockTime', [slot + i]);
+      if (typeof t === 'number') return new Date(t * 1000).toISOString().slice(0, 10);
+    } catch {
+      // The block time is a nice extra, not required.
+    }
+  }
+  return undefined;
+}
+
 export async function checkProgram(address: string): Promise<ProgramCheck> {
   const key = base58Decode(address);
   if (!key) return { status: 'error', address, message: 'That does not look like a Solana address.' };
@@ -216,17 +239,11 @@ export async function checkProgram(address: string): Promise<ProgramCheck> {
     const d = bytesOf(data);
     const slot = Number(new DataView(d.buffer, d.byteOffset + 4, 8).getBigUint64(0, true));
     const hasAuthority = d[12] === 1;
-    let lastDeployTime: string | undefined;
-    // The deploy slot can be a skipped slot with no block time, so try a few later ones.
-    for (let i = 0; i < 4 && !lastDeployTime; i++) {
-      try {
-        const t = await rpc<number>('getBlockTime', [slot + i]);
-        if (typeof t === 'number') lastDeployTime = new Date(t * 1000).toISOString().slice(0, 10);
-      } catch {
-        // The block time is a nice extra, not required.
-      }
-    }
-    const [securityTxt, verifiedBuild] = await Promise.all([readSecurityTxt(pd), readVerifiedBuild(address)]);
+    const [lastDeployTime, securityTxt, verifiedBuild] = await Promise.all([
+      within<string | undefined>(4000, deployDate(slot), undefined),
+      within<SecurityTxt>(8000, readSecurityTxt(pd), { checked: false, found: false }),
+      within<VerifiedBuild>(6000, readVerifiedBuild(address), { checked: false, verified: false }),
+    ]);
     if (!hasAuthority) {
       return { status: 'ok', address, authorityKind: 'immutable', lastDeploySlot: slot, lastDeployTime, securityTxt, verifiedBuild };
     }
