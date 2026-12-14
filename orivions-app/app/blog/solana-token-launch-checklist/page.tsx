@@ -92,7 +92,11 @@ export default function PostPage() {
         price, and what happens to the LP position afterwards. Locking or burning LP tokens, or
         holding them in a multisig with a published policy, tells buyers that liquidity cannot be
         pulled overnight. Plan for price volatility in the first hours, and avoid launching with
-        very thin liquidity.
+        very thin liquidity. If a market maker will quote the token, first read{' '}
+        <Link href="/blog/how-to-evaluate-a-crypto-market-maker" className="text-blue-deep">
+          how to evaluate a crypto market maker
+        </Link>
+        .
       </P>
 
       <H2>6. Audits and security</H2>

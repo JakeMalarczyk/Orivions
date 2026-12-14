@@ -85,7 +85,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-22',
-    dateModified: '2026-11-28',
+    dateModified: '2026-12-14',
     tags: ['Guides', 'Market making', 'Launch', 'Hiring'],
     faqs: [
       {
@@ -183,7 +183,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 5,
     datePublished: '2026-10-22',
-    dateModified: '2026-11-02',
+    dateModified: '2026-12-14',
     tags: ['Guides', 'Launch', 'Security', 'Audits'],
     faqs: [
       {
@@ -339,7 +339,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-19',
-    dateModified: '2026-11-02',
+    dateModified: '2026-12-14',
     tags: ['Guides', 'Launch', 'Security', 'Marketing'],
     faqs: [
       {

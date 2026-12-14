@@ -31,6 +31,16 @@ const KPIS: [string, string][] = [
   ['Reporting', 'How often you get reports, in what format, and whether you can check them against exchange data yourself.'],
 ];
 
+const SCORECARD: [string, string][] = [
+  ['Deal model', 'Fee, loan and option terms in one written document'],
+  ['Commitments', 'Maximum spread, minimum depth and uptime per venue and pair'],
+  ['Missed targets', 'A fee reduction or a right to terminate, in the contract'],
+  ['End of the loan', 'A written answer for a price above and below every strike'],
+  ['Reporting', 'Raw data plus read-only access or position addresses'],
+  ['Legal entity', 'Named entity that signs, with its place of registration'],
+  ['References', 'Current clients you picked and contacted yourself'],
+];
+
 const DOJ_URL =
   'https://www.justice.gov/usao-ma/pr/eighteen-individuals-and-entities-charged-international-operation-targeting-widespread';
 
@@ -198,6 +208,36 @@ export default function PostPage() {
           ['What do you do when a commitment is missed?', 'fee reduction, notice, termination: ask for it in the contract.'],
         ]}
       />
+
+      <H2>How to choose between market makers: a simple scorecard</H2>
+      <P>
+        When you have two or three offers, score each one from 0 to 2 on the same seven points: 0 for
+        no answer, 1 for a verbal or vague answer, 2 for a clear answer in writing. The scorecard is
+        our suggestion, not an industry standard.
+      </P>
+      <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line bg-bg-soft text-left text-xs uppercase text-gray-soft">
+              <th className="px-4 py-3 font-semibold">What to score</th>
+              <th className="px-4 py-3 font-semibold">2 points looks like</th>
+            </tr>
+          </thead>
+          <tbody>
+            {SCORECARD.map(([what, good]) => (
+              <tr key={what} className="border-b border-line last:border-0">
+                <td className="px-4 py-3 font-semibold">{what}</td>
+                <td className="px-4 py-3 text-gray">{good}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <P>
+        Do not let a high total hide a zero. A zero on the end of the loan, reporting or the legal
+        entity is a reason to pause, whatever the rest of the score says. A promise of price, volume
+        or a listing ends the process.
+      </P>
 
       <H2>How to spot wash trading in the data</H2>
       <P>

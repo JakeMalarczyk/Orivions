@@ -70,7 +70,11 @@ export default function PostPage() {
         </Link>
         : authorities, metadata, Token-2022 extensions, supply and vesting, liquidity, legal review
         and launch-day communication. Market making and exchange conversations take time; if you need
-        a market maker, start now and read the contract terms carefully.
+        a market maker, start now,{' '}
+        <Link href="/blog/how-to-evaluate-a-crypto-market-maker" className="text-blue-deep">
+          evaluate a market maker
+        </Link>{' '}
+        before you choose and read the contract terms carefully.
       </P>
 
       <H2>4. Legal and contracts</H2>
