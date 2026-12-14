@@ -396,6 +396,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A method that uses mathematical tools to check that code satisfies precisely written properties. It covers only the properties and assumptions that were specified, so it does not prove a program free of bugs.',
     link: { href: '/blog/how-to-read-a-smart-contract-audit-report', label: 'How to read an audit report' },
   },
+  {
+    term: 'Liquidity pool',
+    id: 'liquidity-pool',
+    definition:
+      'Token reserves held by a program that traders swap against, usually a pair such as a project token and a stablecoin. The price follows from a formula over the reserves, so thin pools move sharply on small trades.',
+    link: { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'How to evaluate a market maker' },
+  },
+  {
+    term: 'Wash trading',
+    id: 'wash-trading',
+    definition:
+      'Trading in which the same party, or parties acting together, is on both sides, so volume appears without any real change of ownership. It is used to fake demand and many jurisdictions treat it as market manipulation.',
+    link: { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'How to evaluate a market maker' },
+  },
+  {
+    term: 'Token generation event (TGE)',
+    id: 'token-generation-event',
+    definition:
+      'The moment a token is created and first distributed to its holders. Teams use it as the reference date for vesting schedules, claims and the start of trading, which may not all happen at once.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Statement of work (SOW)',
+    id: 'statement-of-work',
+    definition:
+      'A document that describes one piece of work: deliverables, dates, acceptance criteria and payment. It is usually attached to a broader service agreement that holds the general terms.',
+    link: { href: '/blog/web3-service-agreement-clauses', label: 'Web3 service agreement clauses' },
+  },
+  {
+    term: 'Transfer hook',
+    id: 'transfer-hook',
+    definition:
+      'A Token-2022 extension that makes the token program call a program chosen for the mint on every transfer. Projects use it to add their own rules or records to transfers.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

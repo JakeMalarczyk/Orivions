@@ -91,7 +91,11 @@ export default function PostPage() {
         <Link href="/solana-marketing-growth-agencies" className="text-blue-deep">
           Solana marketing and growth agencies
         </Link>{' '}
-        page. If you are still building the product itself, see{' '}
+        page. For the person who runs your channels, see{' '}
+        <Link href="/blog/how-to-hire-a-crypto-community-manager" className="text-blue-deep">
+          how to hire a crypto community manager
+        </Link>
+        . If you are still building the product itself, see{' '}
         <Link href="/blog/how-much-does-it-cost-to-build-a-solana-dapp" className="text-blue-deep">
           how much it costs to build a Solana dApp
         </Link>

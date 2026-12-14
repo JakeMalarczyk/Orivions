@@ -123,6 +123,10 @@ export default function PostPage() {
         <Link href="/blog/how-to-choose-a-solana-marketing-agency" className="text-blue-deep">
           how to choose a Solana marketing agency
         </Link>
+        . For day-to-day channels, see{' '}
+        <Link href="/blog/how-to-hire-a-crypto-community-manager" className="text-blue-deep">
+          how to hire a crypto community manager
+        </Link>
         . The glossary entry for <Link href="/solana-glossary/kol" className="text-blue-deep">KOL</Link>{' '}
         has the short definition, and the{' '}
         <Link href="/solana-marketing-growth-agencies" className="text-blue-deep">

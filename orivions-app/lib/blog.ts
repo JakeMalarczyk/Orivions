@@ -1000,6 +1000,37 @@ export const POSTS: Post[] = [
     ],
   },
   {
+    slug: 'how-to-hire-a-crypto-community-manager',
+    title: 'How to hire a crypto community manager: tasks, test and access',
+    description:
+      'How to hire a crypto community manager: define the tasks, choose in-house, freelancer or agency, run a paid test, limit access to accounts and agree how results are measured.',
+    excerpt:
+      'A community manager speaks for your project every day and holds moderator rights. How to define the role, test a candidate and keep control of your accounts.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    tags: ['Guides', 'Marketing', 'Community', 'Hiring'],
+    faqs: [
+      {
+        q: 'What does a crypto community manager do?',
+        a: 'Answers questions in your channels, moderates and removes scams, runs announcements and calls, collects feedback for the team and escalates incidents. Growth campaigns and paid creators are usually a separate job.',
+      },
+      {
+        q: 'Should I hire in-house, a freelancer or an agency?',
+        a: 'Hire in-house when the product changes often and the community is a core channel. Use a freelancer for a defined set of hours, and an agency when you need coverage across time zones or several languages.',
+      },
+      {
+        q: 'What access should a community manager get?',
+        a: 'Only moderator and posting roles they need, with their own login and two-factor authentication. Ownership of accounts, servers and domains stays with the project, and no one in this role needs wallet keys.',
+      },
+      {
+        q: 'How do I measure community management?',
+        a: 'Track response time, unanswered questions, removed scam messages, returning participants and feedback that reached the team. Member count alone is easy to inflate.',
+      },
+    ],
+  },
+  {
     slug: 'how-to-run-a-crypto-kol-campaign',
     title: 'How to run a crypto KOL campaign: brief, contract and tracking',
     description:

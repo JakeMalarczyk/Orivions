@@ -453,6 +453,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['fuzz-testing', 'audit', 'threat-model', 'verifiable-build'],
   },
+  'liquidity-pool': {
+    why: 'For a new token the pool is often where the first buyers trade. Its depth, who supplies it and who can withdraw it affect price swings and how much users trust the launch.',
+    check: [
+      'Ask who provides the liquidity, who controls the position and whether it can be withdrawn without notice.',
+      'Ask what trade size moves the price by a few percent, before and after launch.',
+    ],
+    related: ['bonding-curve', 'wash-trading', 'token-generation-event'],
+  },
+  'wash-trading': {
+    why: 'A service that promises volume may be selling this. The project can carry the legal and reputation damage, not only the vendor.',
+    check: [
+      'Refuse any offer that guarantees a volume number.',
+      'Ask a market maker to state in the contract that it does not trade with itself, and how you can check that in the reports.',
+    ],
+    related: ['liquidity-pool', 'kol', 'statement-of-work'],
+  },
+  'token-generation-event': {
+    why: 'Contracts, vesting terms and marketing plans often count from the TGE. If it is not defined precisely, parties can disagree about when something is due.',
+    check: [
+      'Write down what counts as the TGE: mint, first claim or first trading.',
+      'Settle legal review, authorities and the distribution list before the date is announced.',
+    ],
+    related: ['token-vesting', 'mint-authority', 'freeze-authority', 'liquidity-pool'],
+  },
+  'statement-of-work': {
+    why: 'Disputes with developers and agencies often start with unclear scope. A short statement of work gives both sides one place that says what done means.',
+    check: [
+      'Check that each deliverable has a date and a way to accept or reject it.',
+      'Check how changes of scope are requested, priced and approved.',
+    ],
+    related: ['milestone-payment', 'escrow', 'audit-scope'],
+  },
+  'transfer-hook': {
+    why: 'It changes how a token behaves in wallets and apps, and the hook program is code that can block transfers. It belongs in the audit scope.',
+    check: [
+      'Ask who can change the hook program and whether that authority is held by a multisig.',
+      'Test the token in every wallet, exchange and protocol you plan to support.',
+    ],
+    related: ['token-2022', 'spl-token', 'cpi', 'upgrade-authority'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.
@@ -1103,6 +1143,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Saying a program is verified without saying which properties.',
       'Writing a property so weak that it holds even for broken code.',
       'Changing the code and still citing the old result.',
+    ],
+  },
+  'liquidity-pool': {
+    inPractice: [
+      'In the simplest pools the product of the two reserves stays constant through a swap, apart from fees. Concentrated liquidity pools let providers choose the price range their tokens work in.',
+      'Whoever supplies liquidity earns a share of swap fees and can end up with less value than by holding the two tokens, known as impermanent loss.',
+    ],
+    mistakes: [
+      'Seeding a very shallow pool and announcing the price as if it were stable.',
+      'Creating the pool with the wrong starting ratio, which arbitrage traders correct at your cost.',
+      'Telling users that liquidity is locked without saying for how long and who can unlock it.',
+    ],
+  },
+  'wash-trading': {
+    inPractice: [
+      'Typical signs are many trades of similar size, the same wallets buying and selling to each other, and high volume with few holders or a flat price.',
+      'Set market maker goals in spread, depth and uptime, which describe whether real users can trade, and not in raw volume.',
+    ],
+    mistakes: [
+      'Paying a vendor based on trading volume.',
+      'Assuming that on-chain trades are real because they are visible.',
+      'Leaving market conduct out of the agreement with a market maker.',
+    ],
+  },
+  'token-generation-event': {
+    inPractice: [
+      'On Solana the mint can exist well before holders receive anything, so schedules should name the event they count from.',
+      'Before the date, decide what happens to the mint authority, test the claim on devnet and publish the official mint address in one place.',
+    ],
+    mistakes: [
+      'Announcing a date before legal review is done.',
+      'Writing vesting as months after TGE with no definition of TGE.',
+      'Sharing the mint address late or in several places, which helps impersonators.',
+    ],
+  },
+  'statement-of-work': {
+    inPractice: [
+      'List what is excluded as well as what is included, and what your team has to provide and by when.',
+      'Tie each payment to the acceptance of a named deliverable, not to hours or to the calendar alone.',
+    ],
+    mistakes: [
+      'Describing outcomes as ongoing support or growth with nothing that can be checked.',
+      'Changing scope in chat without updating the document.',
+      'Not saying which document wins if it conflicts with the service agreement.',
+    ],
+  },
+  'transfer-hook': {
+    inPractice: [
+      'The extension is added when the mint is created. A client sending the token has to include the extra accounts the hook needs, which are listed in an account derived from the hook program.',
+      'Accounts from the original transfer reach the hook as read-only and without the sender signature, so the hook cannot spend with it.',
+    ],
+    mistakes: [
+      'Not checking in the hook that it is being called during a real transfer.',
+      'Assuming every protocol accepts tokens with a hook.',
+      'Leaving the hook authority or upgrade authority on a single key.',
     ],
   },
 };
