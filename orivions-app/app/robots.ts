@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
 
 // Private, transactional and API routes stay out of every index.
-const DISALLOW = ['/admin', '/api/', '/provider-dashboard', '/client-dashboard', '/login'];
+// /login is crawlable on purpose: its noindex tag only works if crawlers can read the page.
+const DISALLOW = ['/admin', '/api/', '/provider-dashboard', '/client-dashboard'];
 
 // Search and AI answer-engine crawlers are explicitly welcome (GEO). Each named
 // group repeats the disallow list, because a crawler that matches a named group

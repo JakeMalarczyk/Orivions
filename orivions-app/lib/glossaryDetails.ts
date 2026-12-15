@@ -187,7 +187,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'List the extensions you need and confirm support with your key integrations.',
       'Audit transfer hook programs like any other program.',
     ],
-    related: ['spl-token', 'mint-authority', 'freeze-authority'],
+    related: ['spl-token', 'transfer-hook', 'mint-authority', 'freeze-authority'],
   },
   'success-fee': {
     why: 'A success fee aligns a marketplace with completed work rather than with signups or listings. For clients it means there is no fee to search for or contact providers.',
