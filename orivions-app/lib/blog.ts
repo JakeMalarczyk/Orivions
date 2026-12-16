@@ -331,9 +331,13 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-20',
-    dateModified: '2026-11-02',
+    dateModified: '2026-12-16',
     tags: ['Guides', 'Security', 'Audits', 'Development', 'Anchor'],
     faqs: [
+      {
+        q: 'What is in a Solana Anchor security checklist?',
+        a: 'Sixteen code checks in four groups. Accounts and signers: Signer and has_one on every authority, a reason for every UncheckedAccount, no account passed twice. PDAs and initialization: seeds and bump, seeds that cannot collide, careful init_if_needed, the close constraint. Tokens and CPIs: mint and authority constraints, typed program accounts, a Token-2022 decision, narrow PDA signer seeds. Math, upgrades and testing: checked arithmetic, hand-validated remaining_accounts, planned account layout changes, failure-path tests and fuzzing.',
+      },
       {
         q: 'Is Anchor secure by default?',
         a: 'Anchor removes whole classes of bugs, such as missing owner checks on typed accounts and type confusion through discriminators, but only for what you declare. Missing signer, authority and token constraints are still the most common critical findings in Anchor programs.',
@@ -660,9 +664,13 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 9,
     datePublished: '2026-10-17',
-    dateModified: '2026-12-08',
+    dateModified: '2026-12-16',
     tags: ['Guides', 'Security', 'Launch'],
     faqs: [
+      {
+        q: 'What is in a Solana security checklist?',
+        a: 'It depends on the stage. While writing an Anchor program, check signers, PDAs, token accounts, CPIs and math. Before the audit, freeze the commit, write a short spec, make the tests run in one command and agree the scope. Before mainnet, run the 15 checks on this page: upgrade authority in a multisig, a verifiable build of the audited commit, token authorities set on purpose, monitoring, a second RPC provider and an incident response plan.',
+      },
       {
         q: 'Who should hold the upgrade authority of a Solana program?',
         a: 'A multisig controlled by several people from your team, not a single hot wallet and never the development agency. When the program is stable, many teams make it immutable or put upgrades behind a timelock.',
