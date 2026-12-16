@@ -31,6 +31,24 @@ const EXAMPLES = [
   { label: 'Legal / DAO structuring', text: 'Need a legal advisor to help structure our DAO and token launch, based in the EU.' },
 ];
 
+// 22-second company film. preload="none": only the poster loads until someone presses play.
+function Film() {
+  return (
+    <video
+      controls
+      playsInline
+      preload="none"
+      width={1920}
+      height={1080}
+      poster="/films/one-form-poster.jpg"
+      aria-label="22-second video: one form instead of 20 emails"
+      className="mx-auto mb-8 h-auto w-full max-w-md rounded-2xl border border-line"
+    >
+      <source src="/films/one-form.mp4" type="video/mp4" />
+    </video>
+  );
+}
+
 export default function SmartMatchClient({ autoMatch }: { autoMatch: boolean }) {
   // Tools such as the audit cost calculator link here with ?need= prefilled.
   const searchParams = useSearchParams();
@@ -54,7 +72,8 @@ export default function SmartMatchClient({ autoMatch }: { autoMatch: boolean }) 
         lede="During early access, every shortlist is hand-picked by our team: up to three verified Solana providers that fit your scope, budget and timeline, with a reason for each."
       />
       <div className="mx-auto max-w-2xl px-8 pb-20 pt-12 text-center">
-        <div className="mt-8">
+        <Film />
+        <div>
           <ConciergeForm
             need={need.trim()}
             source="smart-match"
@@ -139,6 +158,7 @@ export default function SmartMatchClient({ autoMatch }: { autoMatch: boolean }) 
       lede="No browsing categories. Tell us about your project in plain English and AI recommends the right verified providers."
     />
     <div className="mx-auto max-w-2xl px-8 pb-20 pt-12 text-center">
+      <Film />
       <div className="rounded-xl border border-line bg-white p-2 text-left shadow-[0_20px_50px_-24px_rgb(var(--c-blue-deep)/0.35)]">
         <textarea
           value={need}
