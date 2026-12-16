@@ -116,6 +116,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'How to write an RFP for a smart contract audit',
     description: 'Write an audit RFP: scope and commit, out-of-scope items, materials, dates, deliverables, fix review and questions to ask every firm.',
   },
+  'how-to-test-a-solana-program': {
+    title: 'How to test a Solana program before the audit',
+    description: 'Test a Solana program in layers: instruction tests, failure cases, real-state integration, fuzzing and a devnet rehearsal before mainnet.',
+  },
   'how-to-hire-a-crypto-community-manager': {
     title: 'How to hire a crypto community manager',
     description: 'Hire a crypto community manager: define tasks, pick in-house, freelancer or agency, run a paid test, limit access and measure the work.',

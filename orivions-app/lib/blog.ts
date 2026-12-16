@@ -45,6 +45,37 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-test-a-solana-program',
+    title: 'How to test a Solana program: unit tests, forks and fuzzing',
+    description:
+      'How to test a Solana program before mainnet: in-process tests with LiteSVM or Mollusk, failure cases, integration tests with real state, fuzzing invariants and a devnet rehearsal.',
+    excerpt:
+      'Most of the risk is in calls you did not expect. A layered test plan: instruction tests, failure paths, integration with real accounts, fuzzing and a devnet rehearsal.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-16',
+    dateModified: '2026-12-16',
+    tags: ['Guides', 'Audits', 'Development', 'Testing'],
+    faqs: [
+      {
+        q: 'How do I test a Solana program locally?',
+        a: 'Use an in-process library such as LiteSVM or Mollusk for fast instruction tests, and a local network such as Surfpool or solana-test-validator for full flows through your client code.',
+      },
+      {
+        q: 'What should Solana program tests cover?',
+        a: 'The normal flow and every way an instruction must fail: wrong signer, wrong account owner or type, unrelated token accounts, repeated calls, extreme amounts and the same account passed twice.',
+      },
+      {
+        q: 'Do I need fuzz testing before an audit?',
+        a: 'It is strongly worth doing for programs that hold funds. Fuzzing runs many sequences of instructions and inputs against your invariants and finds combinations that hand-written tests miss.',
+      },
+      {
+        q: 'Are tests enough to skip an audit?',
+        a: 'No. Tests check the cases the team thought of. An independent review looks for wrong assumptions and attack paths the tests do not include.',
+      },
+    ],
+  },
+  {
     slug: 'where-to-find-solana-service-providers',
     title: 'Where to find Solana auditors, developers and agencies',
     description:

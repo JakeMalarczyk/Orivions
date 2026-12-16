@@ -158,7 +158,12 @@ export default function PostPage() {
       <P>
         Fix what you find, then write down the invariants your program must always keep, and send
         both to your auditor with a frozen commit. A team that arrives with this work done gets more
-        of the audit spent on deep issues instead of missing checks. Before mainnet, go through the{' '}
+        of the audit spent on deep issues instead of missing checks. To build the test layers behind
+        this, see{' '}
+        <Link href="/blog/how-to-test-a-solana-program" className="text-blue-deep">
+          how to test a Solana program
+        </Link>
+        . Before mainnet, go through the{' '}
         <Link href="/blog/solana-pre-launch-security-checklist" className="text-blue-deep">
           Solana pre-launch security checklist
         </Link>{' '}

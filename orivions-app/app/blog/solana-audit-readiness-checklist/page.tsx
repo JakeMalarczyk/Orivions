@@ -88,7 +88,11 @@ export default function PostPage() {
       <H2>Check it from a clean checkout</H2>
       <P>
         Run this on a machine or container that has never built the project. If your tests are in
-        TypeScript, install the JavaScript dependencies first. Every manual fix, local file or
+        TypeScript, install the JavaScript dependencies first. If the suite itself is thin, start with{' '}
+        <Link href="/blog/how-to-test-a-solana-program" className="text-blue-deep">
+          how to test a Solana program
+        </Link>
+        . Every manual fix, local file or
         question to a colleague that you need along the way belongs in the README.
       </P>
       <pre className={PRE}>{CLEAN_CHECKOUT}</pre>
