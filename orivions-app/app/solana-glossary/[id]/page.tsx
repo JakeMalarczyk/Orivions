@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 type CtaLink = { href: string; label: string; text: string };
 
-const SECURITY_TERMS = new Set(['audit', 'bug-bounty', 'cpi', 'pda', 'discriminator', 'upgrade-authority', 'verifiable-build', 'multisig', 'native-rust', 'account', 'program']);
+const SECURITY_TERMS = new Set(['audit', 'bug-bounty', 'cpi', 'pda', 'discriminator', 'upgrade-authority', 'verifiable-build', 'multisig', 'native-rust', 'account', 'program', 'reentrancy']);
 const TOKEN_TERMS = new Set(['mint-authority', 'freeze-authority', 'spl-token', 'token-2022']);
 
 function ctaFor(id: string): CtaLink {

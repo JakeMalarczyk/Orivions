@@ -431,6 +431,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A Token-2022 extension that makes the token program call a program chosen for the mint on every transfer. Projects use it to add their own rules or records to transfers.',
     link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
   },
+  {
+    term: 'Bid-ask spread',
+    id: 'bid-ask-spread',
+    definition:
+      'The gap between the highest price a buyer is offering and the lowest price a seller is asking. It is usually written as a percentage of the middle price, and a narrower spread makes trading cheaper.',
+    link: { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'How to evaluate a market maker' },
+  },
+  {
+    term: 'Market depth',
+    id: 'market-depth',
+    definition:
+      'The amount of a token that can be bought or sold close to the current price, for example within 2% of it. Deeper markets absorb large orders with a smaller price move.',
+    link: { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'How to evaluate a market maker' },
+  },
+  {
+    term: 'Slippage',
+    id: 'slippage',
+    definition:
+      'The difference between the price you expected when you sent a trade and the price you actually got. It comes from the price moving before the trade lands and, with large orders, from the trade itself moving the price.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Reentrancy',
+    id: 'reentrancy',
+    definition:
+      'A bug where a program is called again before its first execution has finished, while its state is only partly updated. Solana limits this: a program can call itself directly, but a chain such as A to B back to A is rejected by the runtime.',
+    link: { href: '/blog/anchor-security-checklist', label: 'Anchor security checklist' },
+  },
+  {
+    term: 'Sybil attack',
+    id: 'sybil-attack',
+    definition:
+      'One person or group creating many identities, such as wallets, to look like many independent users. In crypto it is often used to claim a larger share of an airdrop or to inflate community numbers.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

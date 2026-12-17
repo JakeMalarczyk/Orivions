@@ -55,7 +55,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how program IDs passed into CPIs are verified.',
       'Ask how PDA signer seeds are scoped so they cannot be reused elsewhere.',
     ],
-    related: ['program', 'pda', 'compute-units', 'account', 'arbitrary-cpi'],
+    related: ['program', 'pda', 'compute-units', 'account', 'arbitrary-cpi', 'reentrancy'],
   },
   discriminator: {
     why: 'Without a type check, an attacker can pass an account of one type where another is expected, a bug known as type cosplay. Anchor handles this by default; native programs must implement it themselves.',
@@ -283,7 +283,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how the program records claims, so one allocation cannot be claimed twice.',
       'Ask what happens to unclaimed tokens and who can withdraw them.',
     ],
-    related: ['spl-token', 'compressed-nft', 'upgrade-authority', 'audit'],
+    related: ['spl-token', 'compressed-nft', 'upgrade-authority', 'audit', 'sybil-attack'],
   },
   timelock: {
     why: 'A timelock limits what a compromised or careless admin key can do, because every sensitive change becomes visible before it takes effect. Users and partners treat it as a sign of mature operations.',
@@ -459,7 +459,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask who provides the liquidity, who controls the position and whether it can be withdrawn without notice.',
       'Ask what trade size moves the price by a few percent, before and after launch.',
     ],
-    related: ['bonding-curve', 'wash-trading', 'token-generation-event'],
+    related: ['bonding-curve', 'wash-trading', 'token-generation-event', 'slippage', 'market-depth'],
   },
   'wash-trading': {
     why: 'A service that promises volume may be selling this. The project can carry the legal and reputation damage, not only the vendor.',
@@ -467,7 +467,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Refuse any offer that guarantees a volume number.',
       'Ask a market maker to state in the contract that it does not trade with itself, and how you can check that in the reports.',
     ],
-    related: ['liquidity-pool', 'kol', 'statement-of-work'],
+    related: ['liquidity-pool', 'kol', 'statement-of-work', 'bid-ask-spread', 'sybil-attack'],
   },
   'token-generation-event': {
     why: 'Contracts, vesting terms and marketing plans often count from the TGE. If it is not defined precisely, parties can disagree about when something is due.',
@@ -492,6 +492,46 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Test the token in every wallet, exchange and protocol you plan to support.',
     ],
     related: ['token-2022', 'spl-token', 'cpi', 'upgrade-authority'],
+  },
+  'bid-ask-spread': {
+    why: 'Spread is one of the clearest measures of what a market maker delivers. A team can write it into the agreement and check it on the order book, which is far more useful than a volume target.',
+    check: [
+      'Ask for a maximum spread per venue and trading pair, together with the order size it applies to.',
+      'Ask how often you get the data that shows whether the target was met.',
+    ],
+    related: ['market-depth', 'slippage', 'liquidity-pool', 'wash-trading'],
+  },
+  'market-depth': {
+    why: 'Depth shows whether holders can actually enter or leave. High reported volume with little depth means a single larger order can move the price sharply.',
+    check: [
+      'Ask for a minimum depth on both the buy and the sell side, at a stated distance from the middle price.',
+      'Ask which venues count toward the target and how depth is measured.',
+    ],
+    related: ['bid-ask-spread', 'slippage', 'liquidity-pool', 'wash-trading'],
+  },
+  slippage: {
+    why: 'If your product swaps tokens for users, slippage settings decide how much worse than quoted a trade may execute. A loose setting exposes users to sandwich attacks, a tight one makes transactions fail.',
+    check: [
+      'Ask how your app sets the minimum amount out for every swap, including swaps made by the program itself.',
+      'Ask what a user sees when a trade fails because the limit was reached.',
+    ],
+    related: ['liquidity-pool', 'market-depth', 'bid-ask-spread', 'bonding-curve'],
+  },
+  reentrancy: {
+    why: 'Developers who come from other chains often expect the same reentrancy risk on Solana. The runtime rule removes most of it, but state can still change during a cross-program invocation, so code must not rely on values read before the call.',
+    check: [
+      'Ask the team which values they read again after a cross-program invocation.',
+      'Ask whether any instruction calls its own program, and why.',
+    ],
+    related: ['cpi', 'arbitrary-cpi', 'account-revival', 'transfer-hook'],
+  },
+  'sybil-attack': {
+    why: 'Any reward given per wallet invites it. Unfiltered sybils take tokens meant for real users and make activity and campaign reports look better than they are.',
+    check: [
+      'Ask how eligibility is checked before rewards are sent, and who reviews disputed wallets.',
+      'Ask an agency or KOL what they measure besides wallet and follower counts.',
+    ],
+    related: ['token-generation-event', 'merkle-distributor', 'kol', 'wash-trading'],
   },
 };
 
@@ -1198,6 +1238,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Not checking in the hook that it is being called during a real transfer.',
       'Assuming every protocol accepts tokens with a hook.',
       'Leaving the hook authority or upgrade authority on a single key.',
+    ],
+  },
+  'bid-ask-spread': {
+    inPractice: [
+      'On an order book, the spread is the distance between the best bid and the best ask. A narrow spread on a tiny order size says little, so read it together with market depth.',
+      'Spreads tend to widen when the price moves fast or when few participants are quoting, so agree what happens in those periods.',
+    ],
+    mistakes: [
+      'Setting a spread target without a minimum size and uptime.',
+      'Looking at one calm snapshot instead of data over weeks.',
+      'Treating a tight spread as proof that large orders can be filled.',
+    ],
+  },
+  'market-depth': {
+    inPractice: [
+      'Depth is measured separately for bids and asks, at a stated distance from the middle price. In a liquidity pool it follows from the size of the reserves and how they are placed around the price.',
+      'Compare depth with the trade sizes you expect from real users and holders.',
+    ],
+    mistakes: [
+      'Counting both sides as one number, which can hide a thin side.',
+      'Adding up liquidity far from the current price as if it were usable.',
+      'Judging a market by volume alone.',
+    ],
+  },
+  slippage: {
+    inPractice: [
+      'A swap usually carries a minimum output amount. If the trade would return less, the transaction fails instead of filling at a worse price.',
+      'Price impact is the part caused by your own order size against the available liquidity. It can be estimated before sending, while movement by other trades cannot.',
+    ],
+    mistakes: [
+      'Setting the minimum output to zero in a program or script.',
+      'Using a very wide default tolerance so that transactions never fail.',
+      'Testing swaps only against deep pools.',
+    ],
+  },
+  reentrancy: {
+    inPractice: [
+      'After a cross-program invocation, account data that your program deserialized earlier may be out of date. In Anchor, call reload on the account before using it again.',
+      'Updating your own state before making an external call is still a sensible habit, because it keeps the logic easy to review.',
+    ],
+    mistakes: [
+      'Using a token balance cached before a CPI to calculate what arrived.',
+      'Assuming the runtime rule makes every external call safe.',
+      'Porting a design from another chain without checking how its guards apply on Solana.',
+    ],
+  },
+  'sybil-attack': {
+    inPractice: [
+      'Common signals are wallets funded from the same source, identical transaction patterns and activity only around snapshot dates. No single signal is proof.',
+      'Filtering is easier when eligibility rewards something that costs time or money to fake.',
+    ],
+    mistakes: [
+      'Publishing exact eligibility rules before the snapshot, which tells farmers what to copy.',
+      'Paying campaign fees per wallet or per follower.',
+      'Removing wallets on one weak signal with no way to appeal.',
     ],
   },
 };
