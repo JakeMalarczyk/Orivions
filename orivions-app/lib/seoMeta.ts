@@ -116,6 +116,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     title: 'How to write an RFP for a smart contract audit',
     description: 'Write an audit RFP: scope and commit, out-of-scope items, materials, dates, deliverables, fix review and questions to ask every firm.',
   },
+  'what-to-do-after-a-solana-audit': {
+    title: 'What to do after a Solana audit: fixes and review',
+    description: 'What to do after a Solana audit report: triage findings, fix them in separate commits, get a fix review, deploy the reported commit and publish the report.',
+  },
   'how-to-test-a-solana-program': {
     title: 'How to test a Solana program before the audit',
     description: 'Test a Solana program in layers: instruction tests, failure cases, real-state integration, fuzzing and a devnet rehearsal before mainnet.',

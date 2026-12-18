@@ -207,7 +207,11 @@ export default function PostPage() {
         <Link href="/blog/how-to-read-a-smart-contract-audit-report" className="text-blue-deep">
           guide to reading an audit report
         </Link>{' '}
-        explains what to check before you call it done.
+        explains what to check before you call it done. For how to handle the findings and the
+        launch that follows, read{' '}
+        <Link href="/blog/what-to-do-after-a-solana-audit" className="text-blue-deep">
+          what to do after a Solana audit
+        </Link>.
       </P>
 
       <H2>A realistic plan for a mainnet launch</H2>

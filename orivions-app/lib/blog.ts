@@ -45,6 +45,37 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'what-to-do-after-a-solana-audit',
+    title: 'What to do after a Solana audit: fixes, fix review and launch',
+    description:
+      'What to do after a Solana audit report: triage findings, fix them in separate commits, get a fix review, deploy the reported commit, publish the report and keep monitoring.',
+    excerpt:
+      'The first report is not the end of the audit. How to triage findings, fix them safely, get the fix review, deploy the reviewed commit and publish the report.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-18',
+    dateModified: '2026-12-18',
+    tags: ['Guides', 'Audits', 'Security'],
+    faqs: [
+      {
+        q: 'What should I do after receiving a Solana audit report?',
+        a: 'Triage every finding with the auditor, fix each one in its own commit on the audited code, send the fixes for a fix review, then deploy the commit named in the final report.',
+      },
+      {
+        q: 'What is a fix review?',
+        a: 'The auditor checks each fix at a later commit and updates the status of the finding in the report. Without it the report describes code that has since changed.',
+      },
+      {
+        q: 'Can I add new features after the audit?',
+        a: 'Not before the fix review is done. New code is code nobody has reviewed. If you change the program after the fix review, ask the auditor to review the difference before you ship it.',
+      },
+      {
+        q: 'Should I publish the audit report with open findings?',
+        a: 'Yes. Publish the full final report and put a plain explanation next to every finding that is open or acknowledged. Readers who know audit reports look for exactly these items.',
+      },
+    ],
+  },
+  {
     slug: 'how-to-test-a-solana-program',
     title: 'How to test a Solana program: unit tests, forks and fuzzing',
     description:

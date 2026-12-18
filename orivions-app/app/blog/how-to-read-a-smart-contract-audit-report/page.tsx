@@ -80,7 +80,8 @@ export default function PostPage() {
         Findings are fixed after the main review, so a good report includes a fix review: the
         auditor checks the fixes at a later commit and updates the statuses. A report without one
         describes code that has since changed. Ask which commit the final version of the report
-        covers.
+        covers. For the steps your team takes once the report is in, see{' '}
+        <Link href="/blog/what-to-do-after-a-solana-audit" className="text-blue-deep">what to do after a Solana audit</Link>.
       </P>
 
       <H2>5. Does it match what is deployed?</H2>
