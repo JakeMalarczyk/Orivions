@@ -45,6 +45,37 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-run-a-solana-airdrop',
+    title: 'How to run a Solana airdrop without paying sybil farmers',
+    description:
+      'How to run a Solana airdrop: set the goal, write rules that are costly to fake, take a snapshot, filter sybil wallets, choose a claim program or direct sends and review it.',
+    excerpt:
+      'A Solana airdrop is a marketing decision, a distribution design and a smart contract in one. How to pick the rules, filter sybil wallets, distribute safely and close it properly.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-12-21',
+    dateModified: '2026-12-21',
+    tags: ['Guides', 'Marketing', 'Launch'],
+    faqs: [
+      {
+        q: 'How do I run a Solana airdrop?',
+        a: 'Decide who it is for, write eligibility rules that are costly to fake, take a snapshot, filter linked wallets, then distribute through a claim program or direct transfers. Publish the rules and the claim window first.',
+      },
+      {
+        q: 'How do I stop sybil wallets from taking my airdrop?',
+        a: 'No filter is perfect. Reward effort over time instead of a single action, combine several signals, remove clearly linked wallets and let people appeal. Do not reward per wallet.',
+      },
+      {
+        q: 'Should I send tokens directly or let people claim them?',
+        a: 'Direct sends cost fees for many transactions and need a token account for every recipient. A claim program, usually based on a Merkle root, moves part of the work to the recipient but needs a review because it holds the funds.',
+      },
+      {
+        q: 'Does an airdrop need a smart contract audit?',
+        a: 'A claim program holds the whole allocation, so it should be reviewed before launch. Direct transfers with standard programs do not need a custom program, but the allocation and the keys still need care.',
+      },
+    ],
+  },
+  {
     slug: 'what-to-do-after-a-solana-audit',
     title: 'What to do after a Solana audit: fixes, fix review and launch',
     description:

@@ -4,6 +4,10 @@
 // The on-page h1 and the OpenGraph title keep the full wording.
 
 export const POST_SEO: Record<string, { title: string; description: string }> = {
+  'how-to-run-a-solana-airdrop': {
+    title: 'How to run a Solana airdrop without sybil farmers',
+    description: 'Run a Solana airdrop: set the goal, write rules that are costly to fake, filter sybil wallets, choose a claim program or direct sends and review it.',
+  },
   'where-to-find-solana-service-providers': {
     title: 'Where to find Solana service providers',
     description: 'Is there a marketplace for Solana service providers? Ecosystem directories, bounty boards, audit contests, freelance sites and vetted marketplaces explained.',

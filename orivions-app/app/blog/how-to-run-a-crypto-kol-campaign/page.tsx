@@ -49,7 +49,8 @@ export default function PostPage() {
         waitlist, making a first deposit, minting. Write it as a sentence a creator can repeat, and
         set a target before you contact anyone. Brand awareness is a fine goal, but then say how you
         will recognise it, for example growth in branded search or direct visits during the
-        campaign.
+        campaign. If the campaign announces an airdrop, see{' '}
+        <Link href="/blog/how-to-run-a-solana-airdrop" className="text-blue-deep">how to run a Solana airdrop</Link>.
       </P>
 
       <H2>2. Choose creators who fit your users</H2>

@@ -250,7 +250,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask whether the protocol or its keepers rely on bundles, and what happens when a bundle does not land.',
       'Ask how tips are budgeted and who pays them.',
     ],
-    related: ['priority-fee', 'compute-units', 'rpc', 'program'],
+    related: ['priority-fee', 'compute-units', 'rpc', 'program', 'mev'],
   },
   'commitment-level': {
     why: 'Reading or acting on data that is not yet final is a common source of wrong balances and double actions. The right level depends on the action: a fast UI preview can use a lower level, a payout or a withdrawal should wait for a higher one.',
@@ -283,7 +283,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how the program records claims, so one allocation cannot be claimed twice.',
       'Ask what happens to unclaimed tokens and who can withdraw them.',
     ],
-    related: ['spl-token', 'compressed-nft', 'upgrade-authority', 'audit', 'sybil-attack'],
+    related: ['spl-token', 'compressed-nft', 'upgrade-authority', 'audit', 'sybil-attack', 'airdrop'],
   },
   timelock: {
     why: 'A timelock limits what a compromised or careless admin key can do, because every sensitive change becomes visible before it takes effect. Users and partners treat it as a sign of mature operations.',
@@ -371,7 +371,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask who can create, change or cancel a schedule, and whether that right sits behind a multisig or timelock.',
       'Ask how the program handles a recipient wallet that is lost or replaced.',
     ],
-    related: ['spl-token', 'multisig', 'timelock', 'audit'],
+    related: ['spl-token', 'multisig', 'timelock', 'audit', 'tokenomics'],
   },
   'owner-check': {
     why: 'A Solana program receives accounts chosen by the caller. If it reads balances, settings or prices from an account without checking who owns it, the caller can supply their own version of that data.',
@@ -467,7 +467,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Refuse any offer that guarantees a volume number.',
       'Ask a market maker to state in the contract that it does not trade with itself, and how you can check that in the reports.',
     ],
-    related: ['liquidity-pool', 'kol', 'statement-of-work', 'bid-ask-spread', 'sybil-attack'],
+    related: ['liquidity-pool', 'kol', 'statement-of-work', 'bid-ask-spread', 'sybil-attack', 'market-maker'],
   },
   'token-generation-event': {
     why: 'Contracts, vesting terms and marketing plans often count from the TGE. If it is not defined precisely, parties can disagree about when something is due.',
@@ -515,7 +515,7 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how your app sets the minimum amount out for every swap, including swaps made by the program itself.',
       'Ask what a user sees when a trade fails because the limit was reached.',
     ],
-    related: ['liquidity-pool', 'market-depth', 'bid-ask-spread', 'bonding-curve'],
+    related: ['liquidity-pool', 'market-depth', 'bid-ask-spread', 'bonding-curve', 'sandwich-attack'],
   },
   reentrancy: {
     why: 'Developers who come from other chains often expect the same reentrancy risk on Solana. The runtime rule removes most of it, but state can still change during a cross-program invocation, so code must not rely on values read before the call.',
@@ -531,7 +531,50 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
       'Ask how eligibility is checked before rewards are sent, and who reviews disputed wallets.',
       'Ask an agency or KOL what they measure besides wallet and follower counts.',
     ],
-    related: ['token-generation-event', 'merkle-distributor', 'kol', 'wash-trading'],
+    related: ['token-generation-event', 'merkle-distributor', 'kol', 'wash-trading', 'airdrop'],
+  },
+  'market-maker': {
+    why: 'A market maker is one of the larger agreements a token team signs after launch. Volume is easy to fake, while spread, depth and uptime are what traders actually feel, so the contract should be written around those.',
+    check: [
+      'Ask for targets in spread, depth and uptime per venue, not in volume.',
+      'Ask who owns the tokens and accounts the firm trades with, and what happens to them when the agreement ends.',
+      'Ask how the firm reports, and whether you can see the trading data yourself.',
+    ],
+    related: ['bid-ask-spread', 'market-depth', 'wash-trading', 'liquidity-pool', 'slippage'],
+  },
+  tokenomics: {
+    why: 'Holders, exchanges and partners read the allocation and the unlock schedule first. A clear plan that is kept earns more trust than a generous plan that is vague or changes after launch.',
+    check: [
+      'Ask for one document that shows supply, allocation, vesting and any future issuance.',
+      'Ask who can change supply or unlock terms after launch, and how that is announced.',
+      'Ask whether the plan was checked against what is set up on-chain.',
+    ],
+    related: ['token-vesting', 'token-generation-event', 'mint-authority', 'merkle-distributor', 'airdrop'],
+  },
+  airdrop: {
+    why: 'An airdrop is a marketing decision with a security side. The eligibility rules decide who benefits, the distribution method decides cost and risk, and a weak filter sends the allocation to farmers instead of users.',
+    check: [
+      'Ask how eligibility is defined and what is done with wallets that look linked.',
+      'Ask whether recipients claim or tokens are sent, and who controls tokens nobody claims.',
+      'Ask whether a lawyer has looked at the airdrop for the countries it reaches.',
+    ],
+    related: ['sybil-attack', 'merkle-distributor', 'token-generation-event', 'tokenomics', 'associated-token-account'],
+  },
+  mev: {
+    why: 'If your program lets users swap, borrow or liquidate, someone can profit by placing transactions around theirs, and users pay for it through worse prices. Minimum output amounts and sound price checks limit the damage.',
+    check: [
+      'Ask which instructions pay out based on a price and how they limit what a reordered transaction can take.',
+      'Ask how the interface sets slippage limits and priority fees for users.',
+    ],
+    related: ['sandwich-attack', 'slippage', 'jito-bundle', 'priority-fee', 'oracle'],
+  },
+  'sandwich-attack': {
+    why: 'Users of a swap feature lose money to it without any visible error: the loss shows up as a worse price than quoted. Teams that build a swap interface, or a program that swaps tokens, decide how exposed their users are.',
+    check: [
+      'Ask how the app or program sets the minimum amount out, and how wide the default tolerance is.',
+      'Ask whether users see the expected price impact before they confirm.',
+    ],
+    related: ['slippage', 'mev', 'jito-bundle', 'liquidity-pool', 'market-depth'],
   },
 };
 
@@ -1293,6 +1336,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Publishing exact eligibility rules before the snapshot, which tells farmers what to copy.',
       'Paying campaign fees per wallet or per follower.',
       'Removing wallets on one weak signal with no way to appeal.',
+    ],
+  },
+  'market-maker': {
+    inPractice: [
+      'The firm keeps buy and sell orders on the venues you agree on and earns when trades fill across them. The project pays for the service in one form or another, so agree the model in writing.',
+      'A common setup is that the project lends tokens to the firm. The agreement should say when and how they come back, and what the firm may do with them in the meantime.',
+    ],
+    mistakes: [
+      'Setting targets for volume instead of spread and depth.',
+      'Handing over tokens with no written return terms.',
+      'Having no way to check the firm’s reports against the order book.',
+    ],
+  },
+  tokenomics: {
+    inPractice: [
+      'Write the allocation as shares of the total supply, with a cliff and an unlock period for each group, and publish it before the launch.',
+      'Compare the plan with the on-chain setup. The mint authority, vesting accounts and distribution programs should match what the document says.',
+    ],
+    mistakes: [
+      'Leaving the mint authority active while promising a fixed supply.',
+      'Unlocking a large team or investor allocation all at once.',
+      'Changing the published plan after launch without announcing it.',
+    ],
+  },
+  airdrop: {
+    inPractice: [
+      'Sending directly to every wallet means paying fees for many transactions, and each recipient needs a token account. A claim program moves part of that step to the recipient, who does it when they claim.',
+      'Publish the snapshot date, the rules and the claim window. Decide in advance what happens to tokens that nobody claims.',
+    ],
+    mistakes: [
+      'Rewarding activity that is cheap to fake, such as one small transaction.',
+      'Keeping the claim open forever with the admin in control of the leftovers.',
+      'Skipping a review of the claim program.',
+    ],
+  },
+  mev: {
+    inPractice: [
+      'MEV is not always harmful. Arbitrage and liquidations keep prices aligned and positions healthy. The harmful forms take value from the trades of ordinary users.',
+      'A program cannot control ordering, but it can make profitable reordering smaller by checking minimum outputs and by using fresh prices from a sound source.',
+    ],
+    mistakes: [
+      'Treating slippage settings as only a user interface matter.',
+      'Testing only on a quiet network with no adversarial transactions.',
+      'Using the spot price of a thin pool as an oracle.',
+    ],
+  },
+  'sandwich-attack': {
+    inPractice: [
+      'The attack needs a pool where a trade moves the price noticeably and a victim trade with loose limits. A tight minimum output makes the attack unprofitable, or makes the victim’s trade fail instead of filling badly.',
+      'Routing transactions so they are harder to see before they land can reduce exposure, but no setup removes the risk completely.',
+    ],
+    mistakes: [
+      'Defaulting to a very wide slippage tolerance.',
+      'Swapping a large amount in a thin pool in a single trade.',
+      'Having a program swap with a minimum output of zero.',
     ],
   },
 };

@@ -466,6 +466,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'One person or group creating many identities, such as wallets, to look like many independent users. In crypto it is often used to claim a larger share of an airdrop or to inflate community numbers.',
     link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
   },
+  {
+    term: 'Market maker',
+    id: 'market-maker',
+    definition:
+      'A firm or trading program that keeps buy and sell orders in a market so others can trade at any time. Projects hire one to keep the spread narrow and the market deep.',
+    link: { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'How to evaluate a market maker' },
+  },
+  {
+    term: 'Tokenomics',
+    id: 'tokenomics',
+    definition:
+      'The design of a token’s economy: total supply, who receives which share, when tokens unlock, how new tokens are issued and what the token is used for.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Airdrop',
+    id: 'airdrop',
+    definition:
+      'A free distribution of tokens to a chosen set of wallets, usually to reward early users or to seed a community. On Solana the tokens are either sent directly or claimed by recipients through a distributor program.',
+    link: { href: '/blog/how-to-run-a-solana-airdrop', label: 'How to run a Solana airdrop' },
+  },
+  {
+    term: 'MEV (maximal extractable value)',
+    id: 'mev',
+    definition:
+      'The profit that can be made by choosing which transactions go into a block and in what order, for example by trading around a large swap. On Solana, searchers often send bundles with a tip to get their transactions placed where they want.',
+    link: { href: '/blog/solana-pre-launch-security-checklist', label: 'Solana pre-launch security checklist' },
+  },
+  {
+    term: 'Sandwich attack',
+    id: 'sandwich-attack',
+    definition:
+      'A trade placed just before and another just after a victim’s swap. The first trade moves the price against the victim, and the second sells into the worse price the victim accepted, so the attacker keeps the difference minus fees.',
+    link: { href: '/blog/solana-pre-launch-security-checklist', label: 'Solana pre-launch security checklist' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

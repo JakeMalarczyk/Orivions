@@ -85,6 +85,13 @@ export default function PostPage() {
           ['Label the wallets:', 'list the addresses that hold large allocations so holders can follow them.'],
         ]}
       />
+      <P>
+        If part of the supply goes to users as an airdrop, read{' '}
+        <Link href="/blog/how-to-run-a-solana-airdrop" className="text-blue-deep">
+          how to run a Solana airdrop
+        </Link>{' '}
+        before you set the rules.
+      </P>
 
       <H2>5. Liquidity</H2>
       <P>
