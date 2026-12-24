@@ -79,7 +79,7 @@ export default function PostPage() {
       <BulletList
         items={[
           ['Legal:', <>book it together with the auditor. For a token, start from the <Link href="/blog/solana-token-launch-checklist" className="text-blue-deep">token launch checklist</Link>.</>],
-          ['Infrastructure:', <>choose production RPC and indexing early, then set up <Link href="/blog/solana-program-monitoring-and-alerts" className="text-blue-deep">monitoring and alerts</Link> and see them fire in a test.</>],
+          ['Infrastructure:', <>choose production RPC and indexing early, then set up <Link href="/blog/solana-program-monitoring-and-alerts" className="text-blue-deep">monitoring and alerts</Link> and see them fire in a test. Set <Link href="/blog/how-to-set-solana-priority-fees" className="text-blue-deep">priority fees</Link> so launch-day transactions land.</>],
           ['Keys and upgrades:', <>move the upgrade authority to a <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">multisig</Link> and rehearse an upgrade on <Link href="/solana-glossary/devnet" className="text-blue-deep">devnet</Link>.</>],
           ['Proof of the code:', <>plan a <Link href="/blog/solana-verifiable-builds-explained" className="text-blue-deep">verifiable build</Link> so anyone can match the deployed program to the reviewed source.</>],
           ['When things go wrong:', <>write the <Link href="/blog/solana-incident-response-plan" className="text-blue-deep">incident response plan</Link> and prepare the <Link href="/blog/how-to-set-up-a-bug-bounty-for-a-solana-program" className="text-blue-deep">bug bounty</Link>.</>],

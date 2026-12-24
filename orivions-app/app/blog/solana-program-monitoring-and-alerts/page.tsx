@@ -106,7 +106,11 @@ export default function PostPage() {
         <Link href="/blog/how-to-choose-a-solana-rpc-provider" className="text-blue-deep">
           how to choose an RPC provider
         </Link>{' '}
-        for what to ask about uptime and failover.
+        for what to ask about uptime and failover. If you send transactions yourself, track how many
+        land and what you pay, and tune them with{' '}
+        <Link href="/blog/how-to-set-solana-priority-fees" className="text-blue-deep">
+          Solana priority fees
+        </Link>.
       </P>
 
       <Callout>

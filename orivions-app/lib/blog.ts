@@ -45,6 +45,37 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-set-solana-priority-fees',
+    title: 'How to set Solana priority fees so your transactions land',
+    description:
+      'How to set Solana priority fees: choose a compute unit limit, read recent fees for your writable accounts, cap the price, and resend with a fresh blockhash when a transaction expires.',
+    excerpt:
+      'The priority fee is the compute unit price times the limit. How to pick both, read recent fees, cap the cost and retry dropped transactions without paying twice.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-23',
+    dateModified: '2026-12-23',
+    tags: ['Guides', 'Infrastructure', 'Development'],
+    faqs: [
+      {
+        q: 'How is a Solana priority fee calculated?',
+        a: 'It is the compute unit price, set in micro-lamports, multiplied by the compute unit limit of the transaction. It is paid on top of the base fee of 5,000 lamports per signature.',
+      },
+      {
+        q: 'What compute unit limit should I set?',
+        a: 'Simulate the transaction, read the compute units it consumed and set the limit a little above that number. Without a limit, each instruction gets 200,000 units by default, up to 1,400,000 per transaction.',
+      },
+      {
+        q: 'How do I find the right priority fee price?',
+        a: 'Call getRecentPrioritizationFees with the accounts your transaction writes to, pick a percentile of the result instead of the maximum, and cap the final price in code.',
+      },
+      {
+        q: 'Does a higher priority fee guarantee my transaction lands?',
+        a: 'No. It raises the chance of inclusion, but a transaction can still be dropped or expire. Resend while the blockhash is valid, then rebuild with a fresh blockhash and sign again.',
+      },
+    ],
+  },
+  {
     slug: 'how-to-run-a-solana-airdrop',
     title: 'How to run a Solana airdrop without paying sybil farmers',
     description:

@@ -98,7 +98,9 @@ export default function PostPage() {
       <P>
         For terms and fees around priority transactions see the glossary entries for{' '}
         <Link href="/solana-glossary/rpc" className="text-blue-deep">RPC</Link> and{' '}
-        <Link href="/solana-glossary/priority-fee" className="text-blue-deep">priority fee</Link>. To
+        <Link href="/solana-glossary/priority-fee" className="text-blue-deep">priority fee</Link>, and
+        read{' '}
+        <Link href="/blog/how-to-set-solana-priority-fees" className="text-blue-deep">how to set Solana priority fees</Link>. To
         compare providers that Orivions has verified, see{' '}
         <Link href="/solana-infrastructure-providers" className="text-blue-deep">
           Solana infrastructure providers
