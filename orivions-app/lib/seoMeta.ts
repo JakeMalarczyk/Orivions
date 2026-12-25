@@ -4,6 +4,10 @@
 // The on-page h1 and the OpenGraph title keep the full wording.
 
 export const POST_SEO: Record<string, { title: string; description: string }> = {
+  'how-to-upgrade-a-solana-program-safely': {
+    title: 'How to upgrade a Solana program safely: 6 steps',
+    description: 'Upgrade a Solana program safely: keep old accounts readable, review the diff, build verifiably, rehearse with a buffer, apply with a multisig, keep a rollback.',
+  },
   'how-to-set-solana-priority-fees': {
     title: 'How to set Solana priority fees so transactions land',
     description: 'Set Solana priority fees: pick a compute unit limit, read recent fees for your accounts, cap the price and resend with a fresh blockhash.',

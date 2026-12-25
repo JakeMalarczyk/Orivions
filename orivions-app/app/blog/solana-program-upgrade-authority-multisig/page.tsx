@@ -140,6 +140,10 @@ export default function PostPage() {
         <Link href="/blog/solana-incident-response-plan" className="text-blue-deep">
           how to write an incident response plan
         </Link>
+        {' '}and{' '}
+        <Link href="/blog/how-to-upgrade-a-solana-program-safely" className="text-blue-deep">
+          how to upgrade a Solana program safely
+        </Link>
         .
       </P>
 

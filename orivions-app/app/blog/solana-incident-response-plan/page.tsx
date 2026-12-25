@@ -88,6 +88,10 @@ export default function PostPage() {
           securing the upgrade authority
         </Link>{' '}
         covers the setup.
+        For shipping the fix itself, see{' '}
+        <Link href="/blog/how-to-upgrade-a-solana-program-safely" className="text-blue-deep">
+          how to upgrade a Solana program safely
+        </Link>.
       </P>
 
       <H2>4. Plan the fix path</H2>

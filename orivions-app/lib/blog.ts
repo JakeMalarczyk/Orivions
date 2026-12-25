@@ -45,6 +45,41 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'how-to-upgrade-a-solana-program-safely',
+    title: 'How to upgrade a Solana program safely: 6 steps',
+    description:
+      'How to upgrade a Solana program safely: check old accounts still work, review the diff, build verifiably, rehearse with a buffer on devnet, apply with a multisig and keep a rollback.',
+    excerpt:
+      'An upgrade keeps the program address and changes the code, while every existing account stays as it is. Six steps to ship a new version without breaking users.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-12-25',
+    dateModified: '2026-12-25',
+    tags: ['Guides', 'Development', 'Launch'],
+    faqs: [
+      {
+        q: 'Can you upgrade a Solana program?',
+        a: 'Yes, if it was deployed as upgradeable and you still hold the upgrade authority. The program keeps its address and the new code replaces the old. If the authority was removed, the program is immutable and cannot be changed.',
+      },
+      {
+        q: 'Do existing accounts change when a program is upgraded?',
+        a: 'No. The data accounts keep the bytes the old code wrote. The new code must read them correctly, so do not reorder fields or rename Anchor account types without a migration plan.',
+      },
+      {
+        q: 'What is a buffer account in a Solana upgrade?',
+        a: 'It is an account that holds the new binary before it goes live. The upgrade authority then applies it to the program. Writing to a buffer first lets you check the upload and let multisig signers inspect it.',
+      },
+      {
+        q: 'How do I roll back a Solana program upgrade?',
+        a: 'Upgrade the program again with the previous binary. Save a copy of the deployed code before each upgrade, and keep the keys needed to apply it available at release time.',
+      },
+      {
+        q: 'Should every upgrade be audited?',
+        a: 'Any change to code that handles funds, authorities or account validation should be reviewed by someone other than the author. Larger changes, such as new instructions, usually need an audit or a scoped re-review.',
+      },
+    ],
+  },
+  {
     slug: 'how-to-set-solana-priority-fees',
     title: 'How to set Solana priority fees so your transactions land',
     description:

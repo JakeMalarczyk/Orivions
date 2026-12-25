@@ -91,7 +91,8 @@ export default function PostPage() {
       <P>
         An instruction gets 200,000 compute units by default and a transaction can request at most
         1.4 million, so measure the worst case, with full lists and the largest accounts. Then deploy
-        to devnet with the same commands and keys setup you plan to use later, run an upgrade, and
+        to devnet with the same commands and keys setup you plan to use later, run an upgrade (see{' '}
+        <Link href="/blog/how-to-upgrade-a-solana-program-safely" className="text-blue-deep">how to upgrade a Solana program safely</Link>), and
         confirm that{' '}
         <Link href="/blog/solana-verifiable-builds-explained" className="text-blue-deep">the build can be verified</Link>.
       </P>
