@@ -2,8 +2,8 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { bearerMatches } from '@/lib/apiSecret';
 
-// Read-only aggregated traffic report for the local agent workspace (same bearer secret as
-// /api/crm-sync). Returns counts only: no visitor hashes, no emails, no message text.
+// Read-only aggregated traffic report for the local agent workspace (bearer secret REPORT_SECRET (read-only, separate from
+// the CRM sync secret)). Returns counts only: no visitor hashes, no emails, no message text.
 //
 // GET /api/stats-report?days=7 -> { ok, days, totals, by_day, top_paths, sources, countries,
 //                                   events: [{ name, label, source, campaign, count }], tables }
@@ -13,9 +13,8 @@ export const dynamic = 'force-dynamic';
 type Row = Record<string, unknown>;
 
 function authorized(request: Request): boolean {
-  // Read-only export secret. REPORT_SECRET is the dedicated one; until it is set everywhere,
-  // CRM_SYNC_SECRET (which can also write the CRM) is accepted as before.
-  return bearerMatches(request, [process.env.REPORT_SECRET, process.env.CRM_SYNC_SECRET]);
+  // Read-only export secret (REPORT_SECRET). The CRM sync secret, which can also write, is not accepted here.
+  return bearerMatches(request, [process.env.REPORT_SECRET]);
 }
 
 function top(rows: Row[], key: string, n: number): { value: string; count: number }[] {

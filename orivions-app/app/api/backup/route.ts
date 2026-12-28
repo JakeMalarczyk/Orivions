@@ -3,7 +3,7 @@ import { bearerMatches } from '@/lib/apiSecret';
 
 // Weekly data export (the Supabase Free plan has no backups).
 //
-// GET /api/backup with "Authorization: Bearer <CRM_SYNC_SECRET>" returns every table and
+// GET /api/backup with "Authorization: Bearer <REPORT_SECRET>" returns every table and
 // view the API exposes in the public schema as JSON: { exported_at, tables: { name: rows[] } }.
 // It reads with the service role key, so it must never be callable without the secret.
 // Auth users (logins, passwords) live in the auth schema and are not part of this export.
@@ -14,9 +14,8 @@ export const maxDuration = 60;
 const PAGE = 1000;
 
 function authorized(request: Request): boolean {
-  // Read-only export secret. REPORT_SECRET is the dedicated one; until it is set everywhere,
-  // CRM_SYNC_SECRET (which can also write the CRM) is accepted as before.
-  return bearerMatches(request, [process.env.REPORT_SECRET, process.env.CRM_SYNC_SECRET]);
+  // Read-only export secret (REPORT_SECRET). The CRM sync secret, which can also write, is not accepted here.
+  return bearerMatches(request, [process.env.REPORT_SECRET]);
 }
 
 export async function GET(request: Request) {
