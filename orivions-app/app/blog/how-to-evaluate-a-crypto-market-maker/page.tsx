@@ -92,6 +92,17 @@ export default function PostPage() {
         listing.
       </P>
 
+      <H2>How do I audit what my market maker is actually doing?</H2>
+      <P>
+        Audit a market maker with data you can see yourself, not with their dashboard. Keep exchange
+        accounts in your name with read-only API keys. For onchain pools, get the position addresses
+        and watch them directly. Ask for trade-level or order-level data on a fixed schedule and
+        compare it with what the exchange shows. Then spot-check spread and depth on each venue at
+        random times against the maximum spread and minimum depth written in the contract. Volume far
+        above what real users trade, or trades that net to nothing, are wash trading signs: stop
+        and get advice. Section 4 below covers each check.
+      </P>
+
       <H2>What a market maker should and should not do</H2>
       <P>
         A legitimate market maker quotes buy and sell orders continuously so that people can trade

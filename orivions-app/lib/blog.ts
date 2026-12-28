@@ -279,7 +279,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-22',
-    dateModified: '2026-12-14',
+    dateModified: '2026-12-28',
     tags: ['Guides', 'Market making', 'Launch', 'Hiring'],
     faqs: [
       {

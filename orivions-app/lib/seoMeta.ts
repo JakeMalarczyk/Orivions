@@ -25,8 +25,8 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'Is there a marketplace for Solana service providers? Ecosystem directories, bounty boards, audit contests, freelance sites and vetted marketplaces explained.',
   },
   'how-to-evaluate-a-crypto-market-maker': {
-    title: 'How to evaluate a crypto market maker: red flags',
-    description: 'How to choose and evaluate a crypto market maker: deal models, spread, depth and uptime terms, reporting you can verify, a scorecard and red flags.',
+    title: 'Evaluate a crypto market maker: 7-point scorecard',
+    description: 'Evaluate a crypto market maker and check what they actually do: deal models, spread, depth and uptime terms, reporting you verify yourself, red flags.',
   },
   'how-to-compare-solana-audit-firms': {
     title: 'How to compare Solana audit firms',

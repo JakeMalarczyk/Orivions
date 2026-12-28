@@ -47,6 +47,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
       { href: '/blog/how-to-hire-a-solana-development-company', label: 'Hire a dev team' },
       { href: '/blog/how-long-does-a-solana-audit-take', label: 'How long an audit takes' },
       { href: '/blog/solana-smart-contract-audit-cost', label: 'What an audit costs' },
+      { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'Evaluate a market maker' },
       { href: '/research', label: 'Research and data' },
       { href: '/blog', label: 'All guides' },
     ],
