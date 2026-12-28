@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { timingSafeEqual } from 'crypto';
+import { bearerMatches } from '@/lib/apiSecret';
 
 // Weekly data export (the Supabase Free plan has no backups).
 //
@@ -14,11 +14,9 @@ export const maxDuration = 60;
 const PAGE = 1000;
 
 function authorized(request: Request): boolean {
-  const secret = process.env.CRM_SYNC_SECRET;
-  if (!secret || secret.length < 24) return false;
-  const given = Buffer.from(request.headers.get('authorization') ?? '');
-  const expected = Buffer.from(`Bearer ${secret}`);
-  return given.length === expected.length && timingSafeEqual(given, expected);
+  // Read-only export secret. REPORT_SECRET is the dedicated one; until it is set everywhere,
+  // CRM_SYNC_SECRET (which can also write the CRM) is accepted as before.
+  return bearerMatches(request, [process.env.REPORT_SECRET, process.env.CRM_SYNC_SECRET]);
 }
 
 export async function GET(request: Request) {

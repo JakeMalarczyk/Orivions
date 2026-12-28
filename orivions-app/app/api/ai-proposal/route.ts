@@ -43,6 +43,15 @@ export async function POST(request: Request) {
   if (!(await allowRequest(supabase, `ai-proposal:${userData.user.id}`, MAX_REQUESTS_PER_WINDOW, WINDOW_SECONDS))) {
     return NextResponse.json({ error: 'Too many requests. Try again in a minute.' }, { status: 429 });
   }
+  // Accounts are created without email confirmation, so many accounts could add up to real
+  // cost: also cap each user per hour and the whole route per hour (the limiter allows at most
+  // 100 hits per window of at most one hour).
+  if (
+    !(await allowRequest(supabase, `ai-proposal-hour:${userData.user.id}`, 20, 3600)) ||
+    !(await allowRequest(supabase, 'ai-proposal-all', 60, 3600))
+  ) {
+    return NextResponse.json({ error: 'The proposal draft limit is reached for now. Try again in an hour.' }, { status: 429 });
+  }
 
   let body: { brief?: unknown; services?: unknown; tone?: unknown };
   try {

@@ -10,6 +10,7 @@ const ContentSecurityPolicy = `
   font-src 'self' https://fonts.gstatic.com;
   img-src 'self' data: https:;
   connect-src 'self' https://*.supabase.co https://plausible.io https://challenges.cloudflare.com;
+  object-src 'none';
   frame-ancestors 'none';
   base-uri 'self';
   form-action 'self';
