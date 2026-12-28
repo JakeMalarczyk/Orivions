@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
@@ -49,20 +48,7 @@ export default async function SmartMatchPage() {
   return (
     <>
       <Header />
-      {/* The form reads the URL on the client, so the Suspense fallback is what crawlers
-          receive. Keep the h1 and intro here, in the server HTML. */}
-      <Suspense
-        fallback={
-          <PageHero
-            align="center"
-            eyebrow="Smart Match"
-            title="Describe what you need. We'll find your match."
-            lede="Smart Match turns a plain-English project brief into a shortlist of verified Solana providers: auditors, developers, marketing and growth agencies."
-          />
-        }
-      >
-        <SmartMatchClient autoMatch={autoMatch} />
-      </Suspense>
+      <SmartMatchClient autoMatch={autoMatch} />
 
       <p className="mx-auto max-w-3xl px-8 pb-10 text-center text-sm text-gray">
         Prefer to talk? Message{' '}

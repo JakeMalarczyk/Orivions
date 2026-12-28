@@ -1,8 +1,7 @@
 'use client';
 
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import Turnstile, { TURNSTILE_ENABLED, type TurnstileHandle } from '@/components/Turnstile';
 import ConciergeForm from '@/components/ConciergeForm';
 import { trackEvent } from '@/lib/analytics';
@@ -51,8 +50,13 @@ function Film() {
 
 export default function SmartMatchClient({ autoMatch }: { autoMatch: boolean }) {
   // Tools such as the audit cost calculator link here with ?need= prefilled.
-  const searchParams = useSearchParams();
-  const [need, setNeed] = useState(() => (searchParams.get('need') ?? '').slice(0, 1000));
+  // Read on the client after mount (not via useSearchParams) so the page stays fully
+  // server-rendered and nothing shifts when the form hydrates.
+  const [need, setNeed] = useState('');
+  useEffect(() => {
+    const prefill = new URLSearchParams(window.location.search).get('need');
+    if (prefill) setNeed(prefill.slice(0, 1000));
+  }, []);
   const [loading, setLoading] = useState(false);
   const [matches, setMatches] = useState<Match[] | null>(null);
   const [errorMsg, setErrorMsg] = useState('');

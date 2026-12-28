@@ -36,7 +36,10 @@ export async function GET(request: Request) {
     const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if (!supabaseUrl || !anonKey) return NextResponse.json({ ok: false }, { status: 500 });
     const supabase = createClient(supabaseUrl, anonKey, { auth: { persistSession: false } });
-    if (!(await allowRequest(supabase, 'indexnow', 12, 3600))) {
+    // Separate buckets, so spamming the bulk call cannot block the admin's
+    // one-provider ping after a verification.
+    const bucket = url.searchParams.get('provider') !== null ? 'indexnow-provider' : 'indexnow';
+    if (!(await allowRequest(supabase, bucket, bucket === 'indexnow' ? 12 : 30, 3600))) {
       return NextResponse.json({ ok: false, error: 'rate_limited' }, { status: 429 });
     }
   }
@@ -48,7 +51,7 @@ export async function GET(request: Request) {
     if (!provider) return NextResponse.json({ ok: false, error: 'not_verified' }, { status: 404 });
     const urls = [`${SITE_URL}/providers/${slug}`, `${SITE_URL}/sitemap.xml`, `${SITE_URL}/llms.txt`];
     const result = await submitToIndexNow(urls);
-    return NextResponse.json({ ok: result.status < 300, ...result, urls });
+    return NextResponse.json(trusted ? { ok: result.status < 300, ...result, urls } : { ok: result.status < 300 });
   }
 
   const days = Math.min(Math.max(Number(url.searchParams.get('days')) || 3, 1), 30);
@@ -59,5 +62,6 @@ export async function GET(request: Request) {
     .map((e) => e.url);
   const urls = [...ALWAYS.map((p) => `${SITE_URL}${p}`), ...changed];
   const result = await submitToIndexNow(urls);
-  return NextResponse.json({ ok: result.status < 300, ...result, days, urls });
+  // Untrusted callers only learn whether the ping worked, not the URL list.
+  return NextResponse.json(trusted ? { ok: result.status < 300, ...result, days, urls } : { ok: result.status < 300 });
 }

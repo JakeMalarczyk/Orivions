@@ -45,7 +45,7 @@ const FOR_PROVIDERS: [string, string][] = [
   ['Verified badge', 'Four checks, decided within 48 hours of receiving what we need. Free, and it cannot be bought.'],
   ['Briefs that match', 'Teams describe their project and we route it to the providers who fit, instead of a cold-DM lottery.'],
   ['Pay only on completed work', 'A flat 10% success fee. No subscription, no listing fee, no placement fee.'],
-  ['Founding Provider status', 'The first twenty verified companies get a permanent Founding badge and first access to incoming briefs.'],
+  ['Direct line to clients', 'Teams message you directly. You agree scope, milestones and price with them in writing.'],
 ];
 
 const CHECKS: [string, string][] = [
@@ -99,7 +99,7 @@ export default function HomePage() {
           <div>
             <h1 className="font-heading text-[40px] font-medium leading-[1.05] tracking-tight md:text-[56px]">
               The{' '}
-              <span className="underline decoration-blue-light decoration-[3px] underline-offset-[10px]">
+              <span className="underline decoration-blue-light decoration-[3px] underline-offset-[6px]">
                 verified
               </span>{' '}
               B2B marketplace for onchain teams.
@@ -121,7 +121,7 @@ export default function HomePage() {
                     <Link href="/solana-audit-quotes" className="rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white">
                       Get 3 audit quotes in 72 h
                     </Link>
-                    <Link href="/founding-providers" className="px-2 py-3 text-sm font-medium text-white/70">
+                    <Link href="/login?signup=provider" className="px-2 py-3 text-sm font-medium text-white/70">
                       Join as a provider
                     </Link>
                   </div>
@@ -257,10 +257,10 @@ export default function HomePage() {
               Free to list. You pay 10% only when an engagement is completed.
             </p>
             <Link
-              href="/founding-providers"
+              href="/login?signup=provider"
               className="mt-7 inline-block rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-deep"
             >
-              Become a Founding Provider
+              List your company
             </Link>
           </div>
           <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

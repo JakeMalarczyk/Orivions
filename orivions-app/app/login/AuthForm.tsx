@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState, type FormEvent, type ReactNode, type ChangeEvent } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode, type ChangeEvent } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Logo from '@/components/Logo';
 import { HERO_GLOW, HeroBackdrop } from '@/components/PageHero';
@@ -15,12 +15,19 @@ type Mode = 'login' | 'signup';
 
 export default function AuthForm() {
   const router = useRouter();
-  const searchParams = useSearchParams();
 
   // /login?signup=provider (or =client) opens the signup form for that account type.
-  const signupParam = searchParams.get('signup');
-  const [mode, setMode] = useState<Mode>(signupParam ? 'signup' : 'login');
-  const [accountType, setAccountType] = useState<AccountType>(signupParam === 'provider' ? 'provider' : 'client');
+  // Read on the client after mount (not via useSearchParams) so the page is fully
+  // server-rendered and does not jump when the form hydrates.
+  const [mode, setMode] = useState<Mode>('login');
+  const [accountType, setAccountType] = useState<AccountType>('client');
+  useEffect(() => {
+    const signupParam = new URLSearchParams(window.location.search).get('signup');
+    if (signupParam) {
+      setMode('signup');
+      if (signupParam === 'provider') setAccountType('provider');
+    }
+  }, []);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -84,8 +91,8 @@ export default function AuthForm() {
         setMessage('Logged in, redirecting to your dashboard…');
         const userType = data.user?.user_metadata?.account_type as AccountType | undefined;
         // Only same-site paths ("/admin"), never "//evil.com" or absolute URLs.
-        const redirectTo = searchParams.get('redirectTo');
-        const safeRedirect = redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//') ? redirectTo : null;
+        const redirectTo = new URLSearchParams(window.location.search).get('redirectTo');
+        const safeRedirect = redirectTo && redirectTo.startsWith('/') && !redirectTo.startsWith('//') && !redirectTo.startsWith('/\\') ? redirectTo : null;
         setTimeout(() => {
           router.push(safeRedirect ?? (userType === 'provider' ? '/provider-dashboard' : '/client-dashboard'));
         }, 500);

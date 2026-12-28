@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import AuthForm from './AuthForm';
 
@@ -9,8 +8,6 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={null}>
-      <AuthForm />
-    </Suspense>
+    <AuthForm />
   );
 }

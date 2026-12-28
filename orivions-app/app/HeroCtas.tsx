@@ -47,7 +47,7 @@ export default function HeroCtas() {
           Get 3 audit quotes in 72 h
         </button>
         <button
-          onClick={() => trackAndGo('Hero CTA: Join as provider', '/founding-providers')}
+          onClick={() => trackAndGo('Hero CTA: Join as provider', '/login?signup=provider')}
           className="px-2 py-3 text-sm font-medium text-white/70 underline-offset-4 transition hover:text-white hover:underline"
         >
           Join as a provider
