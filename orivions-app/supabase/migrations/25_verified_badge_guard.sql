@@ -13,7 +13,7 @@ $$;
 create or replace function public.prevent_privileged_column_changes()
 returns trigger as $$
 declare
-  privileged boolean := auth.role() = 'service_role' or public.is_admin();
+  privileged boolean := coalesce(auth.role() = 'service_role', false) or coalesce(public.is_admin(), false);
 begin
   if (new.verified is distinct from old.verified)
      or (new.featured is distinct from old.featured)
