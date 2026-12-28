@@ -52,7 +52,9 @@ export default function PostPage() {
         <Link href="/solana-glossary/tokenomics" className="text-blue-deep">tokenomics</Link>{' '}
         and the unlock terms, and read the{' '}
         <Link href="/blog/solana-token-launch-checklist" className="text-blue-deep">token launch checklist</Link>{' '}
-        before you fix the numbers.
+        before you fix the numbers. If the token does not exist yet, decide between the original token
+        program and Token-2022 first, as explained in{' '}
+        <Link href="/blog/token-2022-vs-spl-token-solana" className="text-blue-deep">Token-2022 vs SPL Token</Link>.
       </P>
 
       <H2>2. Write rules that are costly to fake</H2>

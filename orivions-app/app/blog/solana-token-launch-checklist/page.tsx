@@ -52,7 +52,8 @@ export default function PostPage() {
         and on-mint metadata. Extensions are powerful, but some wallets, exchanges and DeFi
         protocols support them only partly, so check that the venues you need accept the
         extensions you choose. If you do not need an extension, the simpler option is usually the
-        safer one.
+        safer one. The comparison is in{' '}
+        <Link href="/blog/token-2022-vs-spl-token-solana" className="text-blue-deep">Token-2022 vs SPL Token</Link>.
       </P>
 
       <H2>2. Authorities</H2>

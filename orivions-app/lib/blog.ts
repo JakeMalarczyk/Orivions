@@ -45,6 +45,41 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'token-2022-vs-spl-token-solana',
+    title: 'Token-2022 vs SPL Token: which should your Solana token use?',
+    description:
+      'Token-2022 or the original SPL Token program for your Solana token: what extensions add, where support can break, how to choose before you mint and what to review.',
+    excerpt:
+      'Both programs make fungible tokens. Token-2022 adds optional extensions, the original has the widest support, and a token cannot switch later. How to choose.',
+    category: 'Guides',
+    readingMinutes: 5,
+    datePublished: '2026-12-28',
+    dateModified: '2026-12-28',
+    tags: ['Guides', 'Development', 'Launch'],
+    faqs: [
+      {
+        q: 'What is the difference between Token-2022 and SPL Token?',
+        a: 'Both create fungible tokens with mints, token accounts and authorities. Token-2022 is a second token program that adds optional extensions, such as transfer fees, transfer hooks and metadata on the mint. The original SPL Token program has no extensions.',
+      },
+      {
+        q: 'Can I convert an existing SPL token to Token-2022?',
+        a: 'No. A mint belongs to the program that created it. Moving to Token-2022 means creating a new mint and migrating holders to it, which needs a plan and clear communication.',
+      },
+      {
+        q: 'Do all wallets and exchanges support Token-2022?',
+        a: 'Not uniformly. Support depends on the app and on the extension, and some extensions need extra work from the apps that handle the token. Check each wallet, exchange and program you rely on before you mint.',
+      },
+      {
+        q: 'Which Token-2022 extensions are risky for holders?',
+        a: 'Extensions that give an authority power over holders, such as a permanent delegate, and extensions that run code on every transfer, such as a transfer hook. Disclose them and include them in your audit scope.',
+      },
+      {
+        q: 'Should a new Solana token use Token-2022?',
+        a: 'Use it when you need a specific feature that it provides and the apps you depend on support it. For a plain token with no special behaviour, the original SPL Token program has the widest support.',
+      },
+    ],
+  },
+  {
     slug: 'how-to-upgrade-a-solana-program-safely',
     title: 'How to upgrade a Solana program safely: 6 steps',
     description:

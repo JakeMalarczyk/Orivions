@@ -4,6 +4,10 @@
 // The on-page h1 and the OpenGraph title keep the full wording.
 
 export const POST_SEO: Record<string, { title: string; description: string }> = {
+  'token-2022-vs-spl-token-solana': {
+    title: 'Token-2022 vs SPL Token: which to use on Solana',
+    description: 'Token-2022 or SPL Token for your Solana token: what extensions add, where wallet and exchange support can break, and how to choose before you mint.',
+  },
   'how-to-upgrade-a-solana-program-safely': {
     title: 'How to upgrade a Solana program safely: 6 steps',
     description: 'Upgrade a Solana program safely: keep old accounts readable, review the diff, build verifiably, rehearse with a buffer, apply with a multisig, keep a rollback.',

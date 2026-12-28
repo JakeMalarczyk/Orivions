@@ -501,6 +501,41 @@ export const GLOSSARY: GlossaryTerm[] = [
       'A trade placed just before and another just after a victim’s swap. The first trade moves the price against the victim, and the second sells into the worse price the victim accepted, so the attacker keeps the difference minus fees.',
     link: { href: '/blog/solana-pre-launch-security-checklist', label: 'Solana pre-launch security checklist' },
   },
+  {
+    term: 'AMM (automated market maker)',
+    id: 'amm',
+    definition:
+      'A program that prices trades with a formula instead of an order book. In a common design a pool holds two tokens and keeps the product of their balances constant, so every trade moves the price.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Token metadata',
+    id: 'token-metadata',
+    definition:
+      'The data that describes a token to wallets and explorers: its name, symbol and a link to an image and details. On Solana it is often stored by the Metaplex Token Metadata program in an account tied to the mint, and Token-2022 can keep it on the mint itself.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Validator',
+    id: 'validator',
+    definition:
+      'A computer that runs the Solana software, keeps a copy of the ledger and votes on blocks. The stake delegated to a validator sets its weight in consensus, and validators earn rewards and fees for the work.',
+    link: { href: '/blog/how-to-choose-a-solana-rpc-provider', label: 'How to choose a Solana RPC provider' },
+  },
+  {
+    term: 'Rug pull',
+    id: 'rug-pull',
+    definition:
+      'An exit where the people behind a token drain the liquidity or sell a large hidden holding, leaving buyers with a token that cannot be sold at a fair price. Warning signs on chain include an active mint authority, unlocked liquidity and a few wallets holding most of the supply.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
+  {
+    term: 'Liquidity lock',
+    id: 'liquidity-lock',
+    definition:
+      'Placing the liquidity pool tokens in a contract that releases them only after a set date, so the team cannot pull the liquidity out before then. A lock helps only if its terms, the contract and the date can be checked by anyone.',
+    link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

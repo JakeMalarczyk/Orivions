@@ -576,6 +576,47 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['slippage', 'mev', 'jito-bundle', 'liquidity-pool', 'market-depth'],
   },
+  amm: {
+    why: 'Most token trading on Solana happens in pools priced by a formula, not on an order book. How a pool is built decides how far a large trade moves the price, who earns fees, and how easily a launch can be manipulated.',
+    check: [
+      'Ask which pool type the token will trade in, who supplies the liquidity and who holds the pool tokens.',
+      'Ask what happens to the price when a trade of a realistic size goes through, and what the program does with a minimum output.',
+    ],
+    related: ['liquidity-pool', 'slippage', 'market-depth', 'sandwich-attack', 'market-maker'],
+  },
+  'token-metadata': {
+    why: 'Wallets and explorers show the name, symbol and image from the metadata, so it is the first thing users and partners see. Whether it can be changed, and by whom, is a trust question for the project.',
+    check: [
+      'Check who holds the update authority over the metadata and whether it is a single key.',
+      'Host the linked image and details somewhere that will stay available, and check that the link opens.',
+    ],
+    related: ['token-2022', 'spl-token', 'mint-authority', 'freeze-authority', 'tokenomics'],
+  },
+  validator: {
+    why: 'Validators keep the network running, so teams rarely run one themselves. They matter when a team stakes, runs a node for its own infrastructure, or asks a provider how it reads data from the chain.',
+    check: [
+      'Ask whether a provider runs voting validators, non-voting RPC nodes, or both, and where they are located.',
+      'Ask what the team needs a node for before agreeing to run one, since an RPC plan is often enough.',
+    ],
+    related: ['rpc', 'slot', 'commitment-level', 'geyser-plugin', 'indexer'],
+  },
+  'rug-pull': {
+    why: 'A token that is later called a rug pull damages its team even when the exit was never planned. Buyers and exchanges check the same on-chain facts you can check before launch, so the setup should show there is nothing to pull.',
+    check: [
+      'Revoke or move the mint and freeze authorities, or explain in public why they stay.',
+      'Lock team and investor tokens with a vesting contract, and publish the addresses.',
+      'Lock or burn the liquidity pool tokens, or hold them in a multisig with a stated plan.',
+    ],
+    related: ['mint-authority', 'freeze-authority', 'liquidity-pool', 'liquidity-lock', 'token-vesting', 'multisig'],
+  },
+  'liquidity-lock': {
+    why: 'A lock is a visible promise that the liquidity will stay for a stated time. Buyers read it as a signal, and exchanges and partners may ask for it, but it says nothing about the rest of the setup.',
+    check: [
+      'Check the lock contract, the amount locked, the unlock date and who can extend or withdraw.',
+      'Check that the lock covers the pool tokens of the main pool, not only a small side pool.',
+    ],
+    related: ['liquidity-pool', 'rug-pull', 'token-vesting', 'amm', 'tokenomics'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.
@@ -1391,6 +1432,61 @@ export const GLOSSARY_EXTRA: Record<string, GlossaryExtra> = {
       'Defaulting to a very wide slippage tolerance.',
       'Swapping a large amount in a thin pool in a single trade.',
       'Having a program swap with a minimum output of zero.',
+    ],
+  },
+  amm: {
+    inPractice: [
+      'In a constant product pool the price follows from the ratio of the two balances. A small trade barely moves it, a trade that is large compared with the pool moves it a lot, and the difference is the price impact.',
+      'Liquidity providers deposit both tokens and receive pool tokens that represent their share. They earn trading fees, and they take on the risk that the price of one token moves against the other.',
+    ],
+    mistakes: [
+      'Launching with a pool so small that a normal trade moves the price sharply.',
+      'Ignoring who holds the pool tokens, since whoever holds them can withdraw the liquidity.',
+      'Reading a price quote from a thin pool as the fair price of the token.',
+    ],
+  },
+  'token-metadata': {
+    inPractice: [
+      'Metadata is separate from the mint. The mint holds the supply and decimals, while the metadata holds the name, symbol and a URI that points to a file with the image and description.',
+      'The update authority can change the metadata, and it can be given up so the metadata becomes fixed. Decide before launch whether you want it fixed, and say so.',
+    ],
+    mistakes: [
+      'Pointing the URI at a file on a server that later goes offline, so the token loses its image.',
+      'Leaving the update authority on a personal wallet after launch.',
+      'Using a name and symbol that copy a better known token.',
+    ],
+  },
+  validator: {
+    inPractice: [
+      'A validator votes on blocks and takes turns producing them according to the leader schedule, which depends on stake. Users delegate stake to a validator and the validator earns rewards, usually keeping a commission.',
+      'A node that serves data to applications without voting is an RPC node. Most teams use a provider for this instead of running hardware themselves.',
+    ],
+    mistakes: [
+      'Mixing up validators and RPC nodes when comparing infrastructure offers.',
+      'Running a node for an app that a provider plan would serve at lower cost and effort.',
+      'Choosing a validator for stake by commission alone, without checking its reliability.',
+    ],
+  },
+  'rug-pull': {
+    inPractice: [
+      'The usual forms are removing the liquidity, selling a large allocation that was never locked, and minting new tokens to sell. Each one needs a key or a balance that an insider controls.',
+      'You cannot prove good intent, but you can make the setup show it: renounced or multisig authorities, locked allocations and locked liquidity, all verifiable by anyone on chain.',
+    ],
+    mistakes: [
+      'Keeping the mint authority on a single wallet after promising a fixed supply.',
+      'Holding all liquidity pool tokens in the deployer wallet.',
+      'Unlocking a large team allocation shortly after launch without notice.',
+    ],
+  },
+  'liquidity-lock': {
+    inPractice: [
+      'The pool tokens that prove ownership of the liquidity are sent to a lock contract. Until the unlock date nobody can withdraw the liquidity, and after that date the owner of the lock can.',
+      'A lock helps buyers only if they can read it. Publish the lock address, the pool, the amount and the date.',
+    ],
+    mistakes: [
+      'Locking for a very short period and presenting it as a long term commitment.',
+      'Using a lock contract that the team can extend or release early without limits.',
+      'Treating a lock as a replacement for locking team tokens and renouncing authorities.',
     ],
   },
 };
