@@ -66,7 +66,7 @@ export default function CategoryProviders({ category }: { category: string }) {
           <div className="text-sm font-semibold">
             {p.name}
             {p.verified && (
-              <span className="ml-2 rounded-full bg-ok/10 px-2 py-0.5 text-[10px] font-bold text-ok">
+              <span className="ml-2 rounded-full bg-ok/10 px-2 py-0.5 text-xs font-bold text-ok">
                 ✓ Verified
               </span>
             )}

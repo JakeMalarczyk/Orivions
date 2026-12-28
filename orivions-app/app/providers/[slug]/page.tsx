@@ -161,7 +161,7 @@ export default async function ProviderProfilePage({ params }: { params: Promise<
       <div className="mx-auto max-w-4xl px-8 pb-20 pt-10">
         <div className="grid gap-8 md:grid-cols-[1.5fr_1fr]">
           <div>
-            <p className="text-base leading-relaxed text-ink/90">
+            <p className="text-base leading-relaxed text-ink">
               {provider.description || `${provider.name} is a verified ${provider.category.toLowerCase()} provider on Orivions.`}
             </p>
             {specialties.length > 0 && (

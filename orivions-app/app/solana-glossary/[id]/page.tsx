@@ -158,10 +158,10 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ i
         </div>
 
         <h2 className="mt-10 font-heading text-[22px] font-semibold">Why it matters</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink/90">{detail.why}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-ink">{detail.why}</p>
 
         <h2 className="mt-10 font-heading text-[22px] font-semibold">What to check</h2>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
           {detail.check.map((c) => (
             <li key={c}>{c}</li>
           ))}
@@ -171,10 +171,10 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ i
           <>
             <h2 className="mt-10 font-heading text-[22px] font-semibold">How it works in practice</h2>
             {extra.inPractice.map((para) => (
-              <p key={para} className="mt-3 text-[15px] leading-relaxed text-ink/90">{para}</p>
+              <p key={para} className="mt-3 text-[15px] leading-relaxed text-ink">{para}</p>
             ))}
             <h2 className="mt-10 font-heading text-[22px] font-semibold">Common mistakes</h2>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
               {extra.mistakes.map((m) => (
                 <li key={m}>{m}</li>
               ))}
@@ -215,7 +215,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ i
         )}
 
         <div className="mt-12 rounded-2xl bg-ink p-7 text-white">
-          <p className="text-sm text-white/75">{cta.text}</p>
+          <p className="text-sm text-white/70">{cta.text}</p>
           <Link href={cta.href} className="mt-4 inline-block rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink">
             {cta.label}
           </Link>

@@ -86,7 +86,7 @@ export default function GlossaryPage() {
                   {t.term}
                 </Link>
               </dt>
-              <dd className="mt-1.5 text-[15px] leading-relaxed text-ink/90">
+              <dd className="mt-1.5 text-[15px] leading-relaxed text-ink">
                 {t.definition}
                 {' '}
                 <Link href={termPath(t.id)} className="text-blue-deep">
@@ -99,7 +99,7 @@ export default function GlossaryPage() {
 
         <div className="mt-12 rounded-2xl bg-ink p-7 text-white">
           <h2 className="font-heading text-xl font-semibold">Need a team that speaks this language?</h2>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-white/70">
             Describe your project in plain English. Smart Match suggests verified Solana developers,
             auditors and agencies with a reason for each match. Free for teams.
           </p>

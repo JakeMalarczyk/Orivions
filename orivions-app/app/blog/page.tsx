@@ -19,7 +19,7 @@ function Tags({ tags }: { tags: string[] }) {
   return (
     <div className="mt-3 flex flex-wrap gap-1.5">
       {tags.map((t) => (
-        <span key={t} className="rounded-full border border-line bg-bg-soft px-2.5 py-0.5 text-[11px] font-semibold text-gray">
+        <span key={t} className="rounded-full border border-line bg-bg-soft px-2.5 py-0.5 text-xs font-semibold text-gray">
           {t}
         </span>
       ))}

@@ -36,7 +36,7 @@ export default function ClientDashboardClient() {
           <Link href="/" className="flex items-center gap-2.5">
             <Logo size={24} />
             <span className="font-heading text-xl font-medium">Orivions</span>
-            <span className="ml-1 border-l border-white/25 pl-2.5 text-xs text-white/60">Client Dashboard</span>
+            <span className="ml-1 border-l border-white/25 pl-2.5 text-xs text-white/70">Client Dashboard</span>
           </Link>
           <div className="flex items-center gap-5 text-sm">
             <Link href="/smart-match" className="text-white/70 hover:text-white">

@@ -54,7 +54,7 @@ export default function ProposalGeneratorClient() {
       const data = (await res.json()) as { proposal: string };
       setOutput(data.proposal);
     } catch {
-      setErrorMsg('Something went wrong generating the draft. Please try again.');
+      setErrorMsg('The draft could not be generated. Try again in a minute; if it keeps failing, write to jakub@orivions.com.');
     } finally {
       setLoading(false);
     }
@@ -76,7 +76,7 @@ export default function ProposalGeneratorClient() {
           <span className="ml-1 border-l border-line pl-2.5 text-xs text-gray-soft">
             AI Proposal Generator
           </span>
-          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-[10px] font-bold text-warn">AI TOOLS</span>
+          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-xs font-bold text-warn">AI TOOLS</span>
         </Link>
         <Link href="/provider-dashboard" className="text-sm text-gray-soft hover:text-ink">
           ← Back to dashboard

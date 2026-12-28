@@ -72,7 +72,7 @@ export default function ResearchDocument({ source }: { source: string }) {
               {body.map((r, ri) => (
                 <tr key={ri} className="border-b border-line last:border-0">
                   {r.map((c, j) => (
-                    <td key={j} className="px-4 py-3 tabular-nums text-ink/90">{inline(c)}</td>
+                    <td key={j} className="px-4 py-3 tabular-nums text-ink">{inline(c)}</td>
                   ))}
                 </tr>
               ))}
@@ -89,7 +89,7 @@ export default function ResearchDocument({ source }: { source: string }) {
       }
       const Tag = ordered ? 'ol' : 'ul';
       blocks.push(
-        <Tag key={k++} className={`mt-3 space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90 ${ordered ? 'list-decimal' : 'list-disc'}`}>
+        <Tag key={k++} className={`mt-3 space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink ${ordered ? 'list-decimal' : 'list-disc'}`}>
           {items.map((it, j) => (
             <li key={j}>{inline(it)}</li>
           ))}
@@ -104,7 +104,7 @@ export default function ResearchDocument({ source }: { source: string }) {
       const text = para.join(' ');
       const note = text.startsWith('*') && text.endsWith('*') && !text.startsWith('**');
       blocks.push(
-        <p key={k++} className={note ? 'mt-10 text-sm italic text-gray' : 'mt-4 text-[15px] leading-relaxed text-ink/90'}>
+        <p key={k++} className={note ? 'mt-10 text-sm italic text-gray' : 'mt-4 text-[15px] leading-relaxed text-ink'}>
           {inline(text)}
         </p>,
       );

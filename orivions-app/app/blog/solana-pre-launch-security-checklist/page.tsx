@@ -84,7 +84,7 @@ const GROUPS: { title: string; checks: { check: string; why: string }[] }[] = [
   },
 ];
 
-const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink/90';
+const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink';
 
 const COMMANDS = `# Who can upgrade the program: read the Authority line
 solana program show <PROGRAM_ID> --url mainnet-beta
@@ -154,7 +154,7 @@ export default function PostPage() {
                 <h3 className="font-semibold">
                   {n}. {check}
                 </h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-ink/90">{why}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-ink">{why}</p>
               </div>
             );
           })}
@@ -177,7 +177,7 @@ export default function PostPage() {
 
       <H2>When to stop the launch</H2>
       <P>Move the date if any of these is true on launch day:</P>
-      <ul className="mt-3 list-disc space-y-2 pl-5 text-[17px] leading-[1.7] text-ink/90">
+      <ul className="mt-3 list-disc space-y-2 pl-5 text-[17px] leading-[1.7] text-ink">
         {STOPS.map((s) => (
           <li key={s}>{s}</li>
         ))}

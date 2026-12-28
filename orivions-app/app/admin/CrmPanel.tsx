@@ -487,7 +487,7 @@ function Detail({ row, onPatch }: { row: Company; onPatch: (id: number, changes:
           ) : (
             notes.map((n) => (
               <li key={n.id} className="rounded-lg border border-line bg-white px-3 py-2 text-sm">
-                <div className="flex justify-between text-[11px] text-gray-soft">
+                <div className="flex justify-between text-xs text-gray-soft">
                   <span className="font-semibold uppercase">{n.kind}</span>
                   <span>{new Date(n.created_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
                 </div>

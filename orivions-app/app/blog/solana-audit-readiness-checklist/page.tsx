@@ -9,7 +9,7 @@ export const metadata = postMetadata(SLUG);
 
 const GROUPS = READINESS_GROUPS;
 
-const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink/90';
+const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink';
 
 const CLEAN_CHECKOUT = `git clone <REPO_URL> audit-check && cd audit-check
 git checkout <AUDIT_TAG>

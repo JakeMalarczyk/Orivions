@@ -55,7 +55,7 @@ function EmailResult({ summary }: { summary: string }) {
       trackEvent('concierge_submit', { label: 'readiness-report' });
       setStatus('success');
     } catch {
-      fail('Something went wrong. Please try again.');
+      fail('Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
     } finally {
       captcha.current?.reset();
     }
@@ -69,7 +69,7 @@ function EmailResult({ summary }: { summary: string }) {
       <div className="text-sm font-semibold">Email me this result</div>
       <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" aria-label="Your name" className="mt-3 w-full rounded-lg px-3 py-2 text-sm text-ink" />
       <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@company.com" autoComplete="email" aria-label="Email" className="mt-2 w-full rounded-lg px-3 py-2 text-sm text-ink" />
-      <label className="mt-2 flex gap-2 text-xs text-white/75">
+      <label className="mt-2 flex gap-2 text-xs text-white/70">
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-blue-light" />
         <span>Email me the result. Orivions may follow up once about an audit. See the <Link href="/privacy" className="underline">privacy policy</Link>.</span>
       </label>
@@ -147,7 +147,7 @@ export default function ReadinessCheck() {
         <div className="rounded-2xl bg-ink p-6 text-white" aria-live="polite">
           <div className="text-xs font-bold uppercase tracking-wide text-blue-light">Your readiness</div>
           {answered === 0 ? (
-            <p className="mt-3 text-sm text-white/75">Answer the twelve items to see your score and what to fix before the audit.</p>
+            <p className="mt-3 text-sm text-white/70">Answer the twelve items to see your score and what to fix before the audit.</p>
           ) : (
             <>
               <div className="mt-2 font-heading text-4xl font-semibold tabular-nums">{score}%</div>
@@ -162,7 +162,7 @@ export default function ReadinessCheck() {
               )}
               {gaps.length > 0 && (
                 <div className="mt-5">
-                  <div className="text-xs font-bold uppercase tracking-wide text-white/60">Fix before the start date</div>
+                  <div className="text-xs font-bold uppercase tracking-wide text-white/70">Fix before the start date</div>
                   <ul className="mt-2 space-y-1.5 text-sm">
                     {gaps.map((g) => (
                       <li key={g.title} className="flex gap-2">
@@ -186,11 +186,11 @@ export default function ReadinessCheck() {
           <Link
             href={`/solana-audit-quotes?ref=audit-readiness${brief ? `&need=${encodeURIComponent(brief)}` : ''}#request`}
             data-cta="audit-quotes-readiness"
-            className="mt-6 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
+            className="mt-6 block rounded-xl bg-white px-5 py-3 whitespace-nowrap text-center text-sm font-semibold text-ink"
           >
-            Get up to 3 audit quotes in 72 hours →
+            Get 3 audit quotes in 72 h →
           </Link>
-          <p className="mt-3 text-center text-xs text-white/60">Free for teams. Your answers stay in your browser unless you ask us to email the result.</p>
+          <p className="mt-3 text-center text-xs text-white/70">Free for teams. Your answers stay in your browser unless you ask us to email the result.</p>
         </div>
       </div>
     </div>

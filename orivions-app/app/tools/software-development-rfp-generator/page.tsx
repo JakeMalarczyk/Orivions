@@ -103,10 +103,10 @@ export default function Page() {
 
         <div className="mx-auto mt-16 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">Why a written brief beats a call</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
             Development proposals are hard to compare when each firm heard a different story on a different call. A written RFP gives every firm the same scope, constraints, timeline and commercial terms, and asks the same questions about team, similar work, estimate, testing and handover. Differences in the answers then reflect the firms and not the briefing.
           </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             For the process around it, read <Link href="/blog/how-to-hire-a-solana-development-company" className="text-blue-deep">how to hire a Solana development company</Link>. For budget, use the <Link href="/tools/solana-dapp-cost-calculator" className="text-blue-deep">dApp cost calculator</Link> and <Link href="/blog/how-much-does-it-cost-to-build-a-solana-dapp" className="text-blue-deep">what it costs to build a Solana dApp</Link>. A shorter one-page version is in the <Link href="/blog/solana-project-brief-template" className="text-blue-deep">project brief template</Link>, and <Link href="/blog/milestone-payments-web3-service-contracts" className="text-blue-deep">milestone payments</Link> explains the payment terms.
           </p>
 

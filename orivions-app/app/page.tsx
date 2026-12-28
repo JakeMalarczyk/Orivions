@@ -94,16 +94,12 @@ export default function HomePage() {
     <>
       <Header />
 
-      <section className="relative overflow-hidden bg-ink px-8 pb-24 pt-16 text-white md:pt-24 [background-image:radial-gradient(55%_70%_at_90%_0%,rgb(var(--c-blue-deep)/0.55),transparent_70%),radial-gradient(45%_60%_at_5%_100%,rgb(var(--c-blue-light)/0.28),transparent_70%)]">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(rgb(255_255_255/0.06)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.06)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(75%_80%_at_50%_30%,black,transparent)]"
-        />
+      <section className="relative overflow-hidden bg-ink px-8 pb-24 pt-16 text-white md:pt-24">
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[1.1fr_0.9fr]">
           <div>
             <h1 className="font-heading text-[40px] font-medium leading-[1.05] tracking-tight md:text-[56px]">
               The{' '}
-              <span className="bg-gradient-to-r from-blue-light to-white bg-[length:100%_4px] bg-[position:0_92%] bg-no-repeat">
+              <span className="underline decoration-blue-light decoration-[3px] underline-offset-[10px]">
                 verified
               </span>{' '}
               B2B marketplace for onchain teams.
@@ -118,7 +114,7 @@ export default function HomePage() {
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
                       href="/smart-match"
-                      className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-ink shadow-[0_8px_30px_-12px_rgb(var(--c-blue-light)/0.6)]"
+                      className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-ink "
                     >
                       Get a shortlist
                     </Link>
@@ -129,7 +125,7 @@ export default function HomePage() {
                       Join as a provider
                     </Link>
                   </div>
-                  <p className="mt-4 text-sm text-white/60">
+                  <p className="mt-4 text-sm text-white/70">
                     Free for teams. We introduce you to verified providers that fit, and they contact you directly.
                   </p>
                 </div>
@@ -232,7 +228,7 @@ export default function HomePage() {
           </dl>
           <div className="mt-12 rounded-xl border border-white/15 bg-white/5 p-6">
             <div className="text-xs font-semibold uppercase tracking-wider text-blue-light">What fails a provider</div>
-            <ul className="mt-4 grid gap-3 text-[15px] text-white/80 md:grid-cols-2">
+            <ul className="mt-4 grid gap-3 text-[15px] text-white/70 md:grid-cols-2">
               {RED_FLAGS.map((f) => (
                 <li key={f} className="flex gap-3">
                   <span aria-hidden className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-light" />

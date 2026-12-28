@@ -123,7 +123,7 @@ export default function TimelinePlanner() {
         <div className="rounded-2xl bg-ink p-6 text-white" aria-live="polite">
           <div className="text-xs font-bold uppercase tracking-wide text-blue-light">Your plan</div>
           {!plan ? (
-            <p className="mt-3 text-sm text-white/75">Pick your launch date to see when you need to contact auditors.</p>
+            <p className="mt-3 text-sm text-white/70">Pick your launch date to see when you need to contact auditors.</p>
           ) : (
             <>
               <div className="mt-2 font-heading text-2xl font-semibold">Contact auditors by {formatDate(plan.contactBy[0])}</div>
@@ -146,13 +146,13 @@ export default function TimelinePlanner() {
               </ol>
             </>
           )}
-          <p className="mt-5 text-xs leading-relaxed text-white/60">A planning range, not a booking. Real calendars depend on the firm.</p>
+          <p className="mt-5 text-xs leading-relaxed text-white/70">A planning range, not a booking. Real calendars depend on the firm.</p>
           <Link
             href={`/solana-audit-quotes?ref=audit-timeline&need=${encodeURIComponent(brief)}#request`}
             data-cta="audit-quotes-timeline"
-            className="mt-5 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
+            className="mt-5 block rounded-xl bg-white px-5 py-3 whitespace-nowrap text-center text-sm font-semibold text-ink"
           >
-            Get up to 3 audit quotes in 72 hours →
+            Get 3 audit quotes in 72 h →
           </Link>
         </div>
       </div>

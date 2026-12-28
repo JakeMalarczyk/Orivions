@@ -168,12 +168,12 @@ export default function AuditQuotesPage() {
 
         <div className="mx-auto mt-14 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">What to send for an accurate quote</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink/90">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink">
             {SEND.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             Not ready yet? Check the likely price with the{' '}
             <Link href="/tools/solana-audit-cost-calculator" className="text-blue-deep">audit cost calculator</Link>
             , the latest date to book with the{' '}

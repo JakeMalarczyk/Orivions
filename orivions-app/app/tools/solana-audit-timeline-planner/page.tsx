@@ -122,12 +122,12 @@ export default function AuditTimelinePage() {
 
           <h2 className="mt-12 font-heading text-[22px] font-semibold">Worked examples</h2>
           <p className="mt-2 text-sm text-gray">Anchor, fix review included. Total time from first call to final report.</p>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink/90">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink">
             {examples.map((e) => (
               <li key={e.label}>{e.label}: about {e.weeks[0]} to {e.weeks[1]} weeks.</li>
             ))}
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             For the full explanation read{' '}
             <Link href="/blog/how-long-does-a-solana-audit-take" className="text-blue-deep">how long a Solana audit takes</Link>
             , estimate the price with the{' '}

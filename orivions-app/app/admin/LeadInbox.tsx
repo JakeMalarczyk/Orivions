@@ -285,7 +285,7 @@ function LeadRow({
   return (
     <li>
       <button onClick={onToggle} className="flex w-full items-start gap-4 p-5 text-left hover:bg-bg-soft">
-        <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${STATUS_STYLE[item.status] ?? ''}`}>
+        <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 text-xs font-bold uppercase ${STATUS_STYLE[item.status] ?? ''}`}>
           {label(item.status)}
         </span>
         <span className="min-w-0 flex-1">
@@ -306,7 +306,7 @@ function LeadRow({
         <div className="grid gap-6 border-t border-line bg-bg-soft/60 p-5 md:grid-cols-[1.4fr_1fr]">
           <div>
             <div className="text-xs font-bold uppercase tracking-wide text-gray-soft">Message</div>
-            <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-ink/90">{item.message || '-'}</p>
+            <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-ink">{item.message || '-'}</p>
             <dl className="mt-4 grid grid-cols-[110px_1fr] gap-x-3 gap-y-1.5 text-sm">
               <dt className="text-gray-soft">Email</dt>
               <dd className="break-all">{item.email}</dd>

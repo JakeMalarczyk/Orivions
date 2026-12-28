@@ -85,7 +85,7 @@ export default function ReadinessCheckPage() {
 
         <div className="mx-auto mt-14 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">Why readiness matters</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
             Auditors bill by engineer-days. Every hour spent getting your build to run or guessing what
             an instruction should allow is an hour not spent finding bugs. The items in this check come
             from the{' '}

@@ -73,7 +73,7 @@ export default function ConciergeForm({ need: initialNeed, source, title, text, 
       trackEvent('concierge_submit', { label: source });
       setStatus('success');
     } catch {
-      fail('Something went wrong. Please try again.');
+      fail('Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
     } finally {
       captcha.current?.reset();
     }

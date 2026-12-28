@@ -73,12 +73,12 @@ export default function ServiceLanding(p: ServiceLandingProps) {
 
         <div className="mx-auto mt-14 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">{p.sendTitle}</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink/90">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] text-ink">
             {p.send.map((s) => (
               <li key={s}>{s}</li>
             ))}
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">{p.related}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">{p.related}</p>
 
           <h2 className="mt-12 font-heading text-[22px] font-semibold">Frequently asked questions</h2>
           <div className="mt-4 space-y-3">

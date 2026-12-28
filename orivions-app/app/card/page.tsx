@@ -56,13 +56,13 @@ export default function CardPage() {
                 className="block py-4"
               >
                 <span className="block text-[15px] font-semibold">{l.label} →</span>
-                <span className="mt-0.5 block text-sm text-white/60">{l.hint}</span>
+                <span className="mt-0.5 block text-sm text-white/70">{l.hint}</span>
               </a>
             </li>
           ))}
         </ul>
 
-        <p className="mt-8 text-xs text-white/40">orivions.com</p>
+        <p className="mt-8 text-xs text-white/50">orivions.com</p>
       </div>
     </main>
   );

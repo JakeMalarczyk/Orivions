@@ -53,7 +53,7 @@ export default function HeroCtas() {
           Join as a provider
         </button>
       </div>
-      <p className="mt-4 text-sm text-white/60">
+      <p className="mt-4 text-sm text-white/70">
         Free for teams. We introduce you to verified providers that fit, and they contact you directly.
       </p>
     </div>

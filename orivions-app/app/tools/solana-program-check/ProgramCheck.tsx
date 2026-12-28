@@ -69,13 +69,13 @@ export default function ProgramCheck() {
       });
       const data = (await res.json()) as Result & { error?: string };
       if (!res.ok) {
-        setError(data.error ?? 'Something went wrong. Try again.');
+        setError(data.error ?? `The check failed on our side (code ${res.status}). Try again in a minute.`);
       } else {
         setResult(data);
         trackEvent('calculator_used', { label: `program-check:${data.authorityKind ?? data.status}` });
       }
     } catch {
-      setError('Something went wrong. Try again.');
+      setError('Could not reach Orivions. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -96,7 +96,7 @@ export default function ProgramCheck() {
 
   return (
     <div>
-      <form onSubmit={submit} className="rounded-xl border border-line bg-white p-2 shadow-[0_20px_50px_-24px_rgb(var(--c-blue-deep)/0.35)]">
+      <form onSubmit={submit} className="rounded-xl border border-line bg-white p-2 shadow-[0_20px_50px_-24px_rgb(var(--c-blue-deep)/0.35)] focus-within:border-blue-deep focus-within:ring-2 focus-within:ring-blue-deep/25">
         <label htmlFor="program-address" className="sr-only">Solana program address</label>
         <textarea
           id="program-address"
@@ -141,7 +141,7 @@ export default function ProgramCheck() {
             <p className="text-xs font-semibold uppercase tracking-wider text-gray-soft">Upgrade control: {verdict.label}</p>
             <h2 className="mt-1 font-heading text-xl font-semibold">{verdict.title}</h2>
             <p className="mt-2 text-[15px] font-medium leading-relaxed text-ink">{verdict.short}</p>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink/90">{verdict.text}</p>
+            <p className="mt-2 text-[15px] leading-relaxed text-ink">{verdict.text}</p>
             <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-[auto_1fr]">
               <dt className="font-semibold">Program</dt>
               <dd className="break-all font-mono text-xs">{result.address}</dd>
@@ -216,7 +216,7 @@ export default function ProgramCheck() {
           </div>
 
           {result.authorityKind === 'single-key' && (
-            <p className="text-[15px] leading-relaxed text-ink/90">
+            <p className="text-[15px] leading-relaxed text-ink">
               To fix this, read{' '}
               <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">
                 how to move the upgrade authority to a multisig
@@ -227,7 +227,7 @@ export default function ProgramCheck() {
 
           <div className="rounded-2xl border border-line p-6">
             <h3 className="font-semibold">What to ask or do</h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
               {verdict.ask.map((a) => (
                 <li key={a}>{a}</li>
               ))}
@@ -236,7 +236,7 @@ export default function ProgramCheck() {
 
           <div className="rounded-2xl bg-ink p-6 text-white">
             <h3 className="font-heading text-lg font-semibold">Preparing an audit or a release?</h3>
-            <p className="mt-2 text-sm text-white/75">
+            <p className="mt-2 text-sm text-white/70">
               Send a brief and get a shortlist of verified Solana auditors and dev shops. Free for teams.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

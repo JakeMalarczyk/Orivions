@@ -139,26 +139,26 @@ export default function AuditCalculator() {
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-white/60">Engineer-days</dt>
+              <dt className="text-white/70">Engineer-days</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">{result.engineerDays}</dd>
             </div>
             <div>
-              <dt className="text-white/60">Calendar time</dt>
+              <dt className="text-white/70">Calendar time</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">
                 {result.weeks[0]} to {result.weeks[1]} weeks
               </dd>
             </div>
           </dl>
-          <p className="mt-5 text-xs leading-relaxed text-white/60">
+          <p className="mt-5 text-xs leading-relaxed text-white/70">
             A planning range, not a quote. Real quotes depend on the auditor, your code quality, tests
             and documentation. See the methodology below.
           </p>
           <Link
             href={`/solana-audit-quotes?ref=audit-calculator&need=${encodeURIComponent(`${matchNeed} ${input.fixReview ? 'Fix review included.' : ''} ${input.rush ? 'Start within two weeks. ' : ''}Calculator estimate: ${formatUsd(result.costLow)} to ${formatUsd(result.costHigh)}, ${result.engineerDays} engineer-days, ${result.weeks[0]} to ${result.weeks[1]} weeks.`.replace(/\s+/g, ' ').trim())}#request`}
             data-cta="audit-quotes-calculator"
-            className="mt-5 block rounded-xl bg-white px-5 py-3 text-center text-sm font-semibold text-ink"
+            className="mt-5 block rounded-xl bg-white px-5 py-3 whitespace-nowrap text-center text-sm font-semibold text-ink"
           >
-            Get up to 3 audit quotes in 72 hours →
+            Get 3 audit quotes in 72 h →
           </Link>
           <a
             href={shareOnX(

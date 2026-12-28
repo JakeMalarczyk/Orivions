@@ -158,31 +158,31 @@ export default function DappCalculator() {
           </div>
           <dl className="mt-5 grid grid-cols-2 gap-4 text-sm">
             <div>
-              <dt className="text-white/60">Developer-days</dt>
+              <dt className="text-white/70">Developer-days</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">{result.devDays}</dd>
             </div>
             <div>
-              <dt className="text-white/60">Calendar time</dt>
+              <dt className="text-white/70">Calendar time</dt>
               <dd className="mt-0.5 text-lg font-semibold tabular-nums">
                 {result.weeks[0]} to {result.weeks[1]} weeks
               </dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-white/60">Maintenance after launch</dt>
+              <dt className="text-white/70">Maintenance after launch</dt>
               <dd className="mt-0.5 font-semibold tabular-nums">
                 {formatUsd(result.maintenance[0])} to {formatUsd(result.maintenance[1])} per year
               </dd>
             </div>
           </dl>
           {result.needsAudit && (
-            <p className="mt-5 rounded-xl bg-white/10 p-3 text-xs leading-relaxed text-white/80">
+            <p className="mt-5 rounded-xl bg-white/10 p-3 text-xs leading-relaxed text-white/70">
               Not included: an independent audit, which any program holding user funds needs.{' '}
               <Link href="/tools/solana-audit-cost-calculator" className="font-semibold text-blue-light">
                 Estimate the audit →
               </Link>
             </p>
           )}
-          <p className="mt-4 text-xs leading-relaxed text-white/60">
+          <p className="mt-4 text-xs leading-relaxed text-white/70">
             A planning range, not a quote. A short paid discovery phase turns it into a reliable one.
           </p>
           <Link

@@ -332,7 +332,7 @@ function ChecklistPanel({ tasks, setTasks }: { tasks: Task[]; setTasks: (t: Task
                 <li key={t.id} className="grid gap-2 px-5 py-3 text-sm md:grid-cols-[1fr_auto]">
                   <div>
                     <div className={`font-semibold ${t.status === 'done' || t.status === 'skip' ? 'text-gray-soft line-through' : ''}`}>
-                      <span className="mr-2 rounded bg-bg-soft px-1.5 py-0.5 text-[10px] font-bold text-gray-soft">P{t.priority}</span>
+                      <span className="mr-2 rounded bg-bg-soft px-1.5 py-0.5 text-xs font-bold text-gray-soft">P{t.priority}</span>
                       {t.title}
                     </div>
                     {t.detail && <div className="mt-0.5 text-xs text-gray-soft">{t.detail}</div>}

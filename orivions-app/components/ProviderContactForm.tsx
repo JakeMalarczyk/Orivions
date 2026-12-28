@@ -51,12 +51,12 @@ export default function ProviderContactForm({ providerId, providerName }: { prov
       setForm({ name: '', company: '', email: '', message: '' });
     } catch (err) {
       setSendState('error');
-      setErrorMsg(err instanceof Error && err.message !== 'failed' ? err.message : 'Something went wrong. Please try again.');
+      setErrorMsg(err instanceof Error && err.message !== 'failed' ? err.message : 'Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
       captcha.current?.reset();
     }
   }
 
-  const input = 'rounded-lg border border-line px-3 py-2.5 text-sm outline-none focus:border-blue-deep';
+  const input = 'rounded-lg border border-line px-3 py-2.5 text-sm focus:border-blue-deep';
 
   return (
     <div>

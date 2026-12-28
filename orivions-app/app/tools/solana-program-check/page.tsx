@@ -109,13 +109,13 @@ export default function ProgramCheckPage() {
         lede="Paste the address of a Solana program and see who can replace its code. It takes a few seconds, reads public mainnet data only and needs no signup."
       />
       <div className="mx-auto max-w-3xl px-8 pb-20 pt-10">
-        <p className="mb-6 text-[15px] leading-relaxed text-ink/90">
+        <p className="mb-6 text-[15px] leading-relaxed text-ink">
           This checker shows who can replace the code of a Solana program: one wallet key, a program address such as a multisig or governance program, or nobody. It matters because the upgrade authority decides how much your users and investors have to trust the team.
         </p>
         <ProgramCheck />
 
         <h2 className="mt-14 font-heading text-[22px] font-semibold">How it works</h2>
-        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
           <li>Our server reads the program account from Solana mainnet and finds its ProgramData account. Only the upgradeable loader has an upgrade authority.</li>
           <li>It reads the last deploy slot and the authority. A flag byte says whether an authority exists at all.</li>
           <li>An authority that is a valid ed25519 point is a normal wallet key. One that is not on the curve is a program derived address, as used by multisig vaults and governance programs.</li>
@@ -123,7 +123,7 @@ export default function ProgramCheckPage() {
         </ol>
 
         <h2 className="mt-14 font-heading text-[22px] font-semibold">Why the upgrade authority matters</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink/90">
+        <p className="mt-3 text-[15px] leading-relaxed text-ink">
           Most Solana programs are deployed as upgradeable, so the team can ship fixes. The price is that the upgrade authority
           can replace the program with any code, including code that drains funds. Teams, investors and auditors look at this
           setting early because it shows how much trust the program asks from its users.
@@ -158,7 +158,7 @@ export default function ProgramCheckPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+        <p className="mt-4 text-[15px] leading-relaxed text-ink">
           To fix a single-key setup, read{' '}
           <Link href="/blog/solana-program-upgrade-authority-multisig" className="text-blue-deep">
             how to secure the upgrade authority with a multisig

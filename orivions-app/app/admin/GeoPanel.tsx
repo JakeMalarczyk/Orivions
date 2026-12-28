@@ -168,7 +168,7 @@ export default function GeoPanel() {
             {hover ? (
               <>
                 <div className="font-semibold">{nameOf(hover)}</div>
-                <div className="mt-1 space-y-0.5 text-white/80">
+                <div className="mt-1 space-y-0.5 text-white/70">
                   <div>On now: {hovered?.live ?? 0}</div>
                   <div>Viewers: {hovered?.viewers ?? 0}</div>
                   <div>Clickers: {hovered?.clickers ?? 0}</div>
@@ -178,7 +178,7 @@ export default function GeoPanel() {
                 </div>
               </>
             ) : (
-              <div className="text-white/80">Hover a country</div>
+              <div className="text-white/70">Hover a country</div>
             )}
           </div>
           <div className="mt-2 flex items-center gap-2 text-xs text-gray-soft">

@@ -338,7 +338,7 @@ export default function MarketsPanel() {
                   style={{ left: tip.x + 14 > tip.w - 170 ? tip.x - 164 : tip.x + 14, top: tip.y + 14 }}
                 >
                   <div className="font-semibold">{nameOf(hover)}</div>
-                  <div className="mt-0.5 text-white/80">
+                  <div className="mt-0.5 text-white/70">
                     {focusStat ? `${focusStat.total} companies (${focusStat.client} clients, ${focusStat.provider} providers)` : 'No companies yet'}
                   </div>
                   {focusPlan ? <div className="text-white/70">{TIER_LABEL[focusPlan.tier]} · {MAIL_LABEL[focusPlan.mail]}</div> : <div className="text-white/50">Not in the plan</div>}
@@ -425,7 +425,7 @@ export default function MarketsPanel() {
                             {r.name}
                             <span className="ml-1.5 text-xs text-gray-soft">{r.side === 'client' ? 'client' : 'provider'}</span>
                           </span>
-                          <span className="shrink-0 rounded-full bg-bg-soft px-2 py-0.5 text-[11px]">{STAGE_LABEL[r.stage] ?? r.stage}</span>
+                          <span className="shrink-0 rounded-full bg-bg-soft px-2 py-0.5 text-xs">{STAGE_LABEL[r.stage] ?? r.stage}</span>
                         </li>
                       ))}
                     </ul>
@@ -534,7 +534,7 @@ function Mini({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-lg bg-bg-soft px-2 py-2">
       <div className="font-heading text-lg font-semibold">{value}</div>
-      <div className="text-[11px] text-gray-soft">{label}</div>
+      <div className="text-xs text-gray-soft">{label}</div>
     </div>
   );
 }

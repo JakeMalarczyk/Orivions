@@ -79,7 +79,7 @@ export default function Footer() {
         <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 text-[13px] sm:grid-cols-3 lg:grid-cols-5">
           {GROUPS.map(({ title, links }) => (
             <div key={title}>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-soft">{title}</div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-gray-soft">{title}</div>
               <ul className="mt-3 space-y-2">
                 {links.map(({ href, label }) => (
                   <li key={href}>

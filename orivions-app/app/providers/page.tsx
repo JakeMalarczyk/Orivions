@@ -43,7 +43,7 @@ export default async function ProvidersPage() {
     <>
       <Header />
       <ProvidersCatalog providers={providers} />
-      <section className="mx-auto max-w-3xl px-8 pb-10 text-[15px] leading-relaxed text-ink/90">
+      <section className="mx-auto max-w-3xl px-8 pb-10 text-[15px] leading-relaxed text-ink">
         <h2 className="font-heading text-2xl font-semibold">Find a verified provider for your onchain project</h2>
         <p className="mt-3">
           Orivions lists auditors, developers, legal and compliance firms and marketing agencies that a person has checked

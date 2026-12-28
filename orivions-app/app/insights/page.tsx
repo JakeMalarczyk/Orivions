@@ -34,7 +34,7 @@ export default function InsightsPage() {
         <InsightsClient />
       </Suspense>
 
-      <section className="mx-auto max-w-3xl px-8 pb-20 text-[15px] leading-relaxed text-ink/90">
+      <section className="mx-auto max-w-3xl px-8 pb-20 text-[15px] leading-relaxed text-ink">
         <h2 className="font-heading text-2xl font-semibold">Plan your budget</h2>
         <p className="mt-3">
           Use the free{' '}

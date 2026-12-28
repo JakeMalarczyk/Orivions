@@ -90,7 +90,7 @@ export default function ProvidersCatalog({ providers }: { providers: Company[] }
             value={search}
             onChange={(e: ChangeEvent<HTMLInputElement>) => setSearch(e.target.value)}
             placeholder={t.searchPh}
-            className="w-full rounded-lg border border-white/20 bg-white/10 px-5 py-3.5 text-sm text-white outline-none placeholder:text-white/50 focus:border-blue-light"
+            className="w-full rounded-lg border border-white/20 bg-white/10 px-5 py-3.5 text-sm text-white outline-none focus-visible:ring-2 focus-visible:ring-white/60 placeholder:text-white/50 focus:border-blue-light"
           />
         </div>
       </PageHero>
@@ -169,10 +169,10 @@ function ProviderCard({
       <div className="flex items-start justify-between gap-2">
         <div className="text-sm font-semibold">{provider.name}</div>
         {provider.verified && (
-          <span className="rounded-full bg-ok/10 px-2 py-0.5 text-[10px] font-bold text-ok">{t.verified}</span>
+          <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-bold text-ok">{t.verified}</span>
         )}
         {provider.founding_provider && (
-          <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink">★ Founding</span>
+          <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink">★ Founding</span>
         )}
       </div>
       <div className="mt-1.5 text-xs font-semibold text-ink">{provider.category}</div>
@@ -210,12 +210,12 @@ function ProviderDetailModal({
             <div className="flex items-center gap-2 text-xl font-semibold">
               {provider.name}
               {provider.verified && (
-                <span className="rounded-full bg-ok/10 px-2 py-0.5 text-[10px] font-bold text-ok">
+                <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-bold text-ok">
                   {t.verified}
                 </span>
               )}
               {provider.founding_provider && (
-                <span className="rounded-full bg-ink/5 px-2 py-0.5 text-[10px] font-bold text-ink">
+                <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink">
                   ★ Founding
                 </span>
               )}

@@ -118,7 +118,7 @@ export default function LaunchPlanner() {
         <div className="rounded-2xl bg-ink p-6 text-white" aria-live="polite">
           <div className="text-xs font-bold uppercase tracking-wide text-blue-light">Your launch plan</div>
           {!plan ? (
-            <p className="mt-3 text-sm text-white/75">Pick your launch date and what you still need to see the latest date for each step.</p>
+            <p className="mt-3 text-sm text-white/70">Pick your launch date and what you still need to see the latest date for each step.</p>
           ) : (
             <>
               {needs.includes('audit') && (
@@ -134,7 +134,7 @@ export default function LaunchPlanner() {
                       <span className="whitespace-nowrap text-sm tabular-nums text-blue-light">{s.need === 'launch' ? formatDate(s.dates[0]) : when(s.dates)}</span>
                     </div>
                     {s.need !== 'launch' && s.dates[1].getTime() !== s.dates[0].getTime() && (
-                      <div className="mt-0.5 text-xs text-white/60">Latest: {formatDate(s.dates[1])}</div>
+                      <div className="mt-0.5 text-xs text-white/70">Latest: {formatDate(s.dates[1])}</div>
                     )}
                     <p className="mt-1 text-xs leading-relaxed text-white/70">{s.note}</p>
                   </li>
@@ -148,10 +148,10 @@ export default function LaunchPlanner() {
               >
                 Get providers for this plan →
               </Link>
-              <p className="mt-2 text-center text-xs text-white/60">Opens a brief with your plan filled in. Free for teams.</p>
+              <p className="mt-2 text-center text-xs text-white/70">Opens a brief with your plan filled in. Free for teams.</p>
             </>
           )}
-          <p className="mt-5 text-xs leading-relaxed text-white/60">A planning range, not a booking. Nothing you enter leaves your browser until you send a brief.</p>
+          <p className="mt-5 text-xs leading-relaxed text-white/70">A planning range, not a booking. Nothing you enter leaves your browser until you send a brief.</p>
         </div>
       </div>
     </div>

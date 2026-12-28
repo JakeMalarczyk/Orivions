@@ -222,10 +222,10 @@ export default function AdminClient() {
           <Link href="/" className="flex items-center gap-2.5">
             <Logo size={24} />
             <span className="font-heading text-xl font-medium">Orivions</span>
-            <span className="ml-1 border-l border-white/25 pl-2.5 text-xs text-white/60">Admin</span>
+            <span className="ml-1 border-l border-white/25 pl-2.5 text-xs text-white/70">Admin</span>
           </Link>
           <div className="flex items-center gap-5 text-sm">
-            <span className="text-white/60">{email}</span>
+            <span className="text-white/70">{email}</span>
             <button onClick={() => loadAll()} className="text-white/70 hover:text-white">
               Refresh
             </button>
@@ -313,7 +313,7 @@ export default function AdminClient() {
                           </a>
                         )}
                         {p.verification_requested && !p.verified && (
-                          <span className="ml-2 rounded-full bg-warn/15 px-2 py-0.5 text-[10px] font-bold uppercase text-warn">
+                          <span className="ml-2 rounded-full bg-warn/15 px-2 py-0.5 text-xs font-bold uppercase text-warn">
                             requested
                           </span>
                         )}

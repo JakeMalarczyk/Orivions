@@ -27,7 +27,7 @@ export default function LegalDocument({ source }: { source: string }) {
   const flush = () => {
     if (!list.length) return;
     blocks.push(
-      <ul key={`l${blocks.length}`} className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+      <ul key={`l${blocks.length}`} className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
         {list.map((li, i) => (
           <li key={i}>{inline(li)}</li>
         ))}
@@ -51,7 +51,7 @@ export default function LegalDocument({ source }: { source: string }) {
       );
     } else {
       blocks.push(
-        <p key={`p${blocks.length}`} className="mt-3 text-[15px] leading-relaxed text-ink/90">
+        <p key={`p${blocks.length}`} className="mt-3 text-[15px] leading-relaxed text-ink">
           {inline(line)}
         </p>,
       );

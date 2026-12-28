@@ -105,14 +105,14 @@ export default function TokenCheck() {
         body: JSON.stringify({ address: value }),
       });
       const data = (await res.json()) as Result & { error?: string };
-      if (!res.ok) setError(data.error ?? 'Something went wrong. Try again.');
+      if (!res.ok) setError(data.error ?? `The check failed on our side (code ${res.status}). Try again in a minute.`);
       else {
         setResult(data);
         trackEvent('calculator_used', { label: `token-check:${data.market.status}` });
         window.history.replaceState(null, '', `?mint=${data.address}`);
       }
     } catch {
-      setError('Something went wrong. Try again.');
+      setError('Could not reach Orivions. Check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -139,7 +139,7 @@ export default function TokenCheck() {
 
   return (
     <div>
-      <form onSubmit={submit} className="rounded-xl border border-line bg-white p-2 shadow-[0_20px_50px_-24px_rgb(var(--c-blue-deep)/0.35)]">
+      <form onSubmit={submit} className="rounded-xl border border-line bg-white p-2 shadow-[0_20px_50px_-24px_rgb(var(--c-blue-deep)/0.35)] focus-within:border-blue-deep focus-within:ring-2 focus-within:ring-blue-deep/25">
         <label htmlFor="mint-address" className="sr-only">Solana token mint address</label>
         <textarea
           id="mint-address"
@@ -229,10 +229,10 @@ export default function TokenCheck() {
               {findings.map((f) => (
                 <li key={f.title} className={`rounded-2xl border p-4 ${LEVEL[f.level].card}`}>
                   <p className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold uppercase ${LEVEL[f.level].badge}`}>{LEVEL[f.level].label}</span>
+                    <span className={`rounded-full px-2 py-0.5 text-xs font-semibold uppercase ${LEVEL[f.level].badge}`}>{LEVEL[f.level].label}</span>
                     <span className="font-semibold">{f.title}</span>
                   </p>
-                  <p className="mt-1.5 text-sm text-ink/90">{f.detail}</p>
+                  <p className="mt-1.5 text-sm text-ink">{f.detail}</p>
                   <p className="mt-1 text-xs text-gray-soft">Source: {f.source}</p>
                 </li>
               ))}
@@ -326,7 +326,7 @@ export default function TokenCheck() {
 
           <div className="rounded-2xl bg-ink p-6 text-white">
             <h3 className="font-heading text-lg font-semibold">Is this your token?</h3>
-            <p className="mt-2 text-sm text-white/75">
+            <p className="mt-2 text-sm text-white/70">
               If your protocol also runs its own program, check who can upgrade it, then plan the security review.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">

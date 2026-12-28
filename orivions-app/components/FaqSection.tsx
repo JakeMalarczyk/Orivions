@@ -21,7 +21,7 @@ export default function FaqSection({ title, faqs }: { title: string; faqs: Faq[]
         {faqs.map((f) => (
           <div key={f.q} className="py-5">
             <dt className="font-semibold">{f.q}</dt>
-            <dd className="mt-1.5 text-[15px] leading-relaxed text-ink/90">{f.a}</dd>
+            <dd className="mt-1.5 text-[15px] leading-relaxed text-ink">{f.a}</dd>
           </div>
         ))}
       </dl>

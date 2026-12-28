@@ -59,7 +59,7 @@ export default function WaitlistForm() {
       setEmail('');
     } catch {
       setStatus('error');
-      setErrorMsg('Something went wrong. Please try again.');
+      setErrorMsg('Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
     } finally {
       captcha.current?.reset();
     }
@@ -78,7 +78,7 @@ export default function WaitlistForm() {
           onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
           placeholder="you@company.com"
           required
-          className="flex-1 rounded-lg border border-ink/25 bg-white px-4 py-3 text-sm outline-none focus:border-ink"
+          className="flex-1 rounded-lg border border-ink/25 bg-white px-4 py-3 text-sm focus:border-ink"
         />
         <button
           type="submit"

@@ -117,15 +117,15 @@ export default function AuthForm() {
         <div className="relative mt-12 flex gap-8 text-sm">
           <div>
             <div className="font-heading text-2xl font-semibold">Free</div>
-            <div className="text-white/60">For client teams</div>
+            <div className="text-white/70">For client teams</div>
           </div>
           <div>
             <div className="font-heading text-2xl font-semibold">10%</div>
-            <div className="text-white/60">Success fee, no subscription</div>
+            <div className="text-white/70">Success fee, no subscription</div>
           </div>
           <div>
             <div className="font-heading text-2xl font-semibold">Up to 3</div>
-            <div className="text-white/60">Hand-picked providers per brief</div>
+            <div className="text-white/70">Hand-picked providers per brief</div>
           </div>
         </div>
       </div>

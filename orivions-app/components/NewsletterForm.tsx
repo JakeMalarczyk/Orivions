@@ -34,13 +34,13 @@ export default function NewsletterForm() {
       });
       if (!res.ok) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || 'Something went wrong. Please try again.');
+        throw new Error(data.error || 'Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
       }
       setStatus('success');
       setEmail('');
     } catch (err) {
       setStatus('idle');
-      setErrorMsg(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
+      setErrorMsg(err instanceof Error ? err.message : 'Your request did not go through. Try again in a minute, or write to jakub@orivions.com.');
     } finally {
       captcha.current?.reset();
     }
@@ -77,7 +77,7 @@ export default function NewsletterForm() {
           placeholder="you@company.com"
           required
           aria-label="Email address"
-          className="flex-1 rounded-lg border border-ink/25 bg-white px-4 py-3 text-sm outline-none focus:border-ink"
+          className="flex-1 rounded-lg border border-ink/25 bg-white px-4 py-3 text-sm focus:border-ink"
         />
         <button
           type="submit"

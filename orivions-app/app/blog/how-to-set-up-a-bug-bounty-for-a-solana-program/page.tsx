@@ -5,7 +5,7 @@ const SLUG = 'how-to-set-up-a-bug-bounty-for-a-solana-program';
 
 export const metadata = postMetadata(SLUG);
 
-const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink/90';
+const PRE = 'mt-4 overflow-x-auto rounded-2xl border border-line bg-bg-soft p-5 text-[13px] leading-relaxed text-ink';
 
 export default function PostPage() {
   return (

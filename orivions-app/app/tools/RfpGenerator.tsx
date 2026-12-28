@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics';
 import { TELEGRAM_HANDLE, TELEGRAM_URL } from '@/lib/contact';
 import { RFP_CONFIGS, type FieldDef, type RfpKind, type Values } from '@/lib/rfpTemplates';
 
-const INPUT = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-deep';
+const INPUT = 'w-full rounded-xl border border-line bg-white px-3 py-2.5 text-sm focus:border-blue-deep';
 
 export default function RfpGenerator({ kind }: { kind: RfpKind }) {
   const config = RFP_CONFIGS[kind];
@@ -119,13 +119,13 @@ export default function RfpGenerator({ kind }: { kind: RfpKind }) {
               </button>
             </div>
           </div>
-          <pre className="mt-4 max-h-[560px] overflow-auto whitespace-pre-wrap rounded-xl bg-bg-soft p-4 text-[13px] leading-relaxed text-ink/90">{text}</pre>
+          <pre className="mt-4 max-h-[560px] overflow-auto whitespace-pre-wrap rounded-xl bg-bg-soft p-4 text-[13px] leading-relaxed text-ink">{text}</pre>
           <p className="mt-3 text-xs text-gray-soft">Text in [brackets] is a field you have not filled in yet. Nothing you type leaves your browser.</p>
         </div>
 
         <div className="mt-5 rounded-2xl bg-ink p-6 text-white">
           <h3 className="font-heading text-lg font-semibold">Skip the search</h3>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-white/70">
             Send us this brief and we suggest up to three providers we checked by hand, with a reason for each. Free for teams.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">

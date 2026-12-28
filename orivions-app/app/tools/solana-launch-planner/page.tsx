@@ -87,7 +87,7 @@ export default function LaunchPlannerPage() {
 
         <div className="mx-auto mt-14 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">How the plan is built</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
             <li>
               <b>Audit:</b> the same phases as the{' '}
               <Link href="/tools/solana-audit-timeline-planner" className="text-blue-deep">audit timeline planner</Link>, with the review length from the{' '}
@@ -97,7 +97,7 @@ export default function LaunchPlannerPage() {
             <li><b>Infrastructure:</b> RPC, indexing and monitoring tested before the fix review.</li>
             <li><b>Marketing:</b> community and content work {MARKETING_WEEKS[0]} to {MARKETING_WEEKS[1]} weeks before launch.</li>
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             Before you book, check how ready the code is with the{' '}
             <Link href="/tools/solana-audit-readiness-check" className="text-blue-deep">audit readiness check</Link>
             {' '}and read the{' '}

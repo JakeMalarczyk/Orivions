@@ -105,13 +105,13 @@ export default function TokenCheckPage() {
         lede="Paste a mint address and see who can still change the token, and how much money and how many holders that affects. No signup, no wallet connection."
       />
       <div className="mx-auto max-w-3xl px-8 pb-20 pt-10">
-        <p className="mb-6 text-[15px] leading-relaxed text-ink/90">
+        <p className="mb-6 text-[15px] leading-relaxed text-ink">
           A price chart does not show who can mint more tokens or freeze your account, and an explorer does not show what is at stake if they do. This checker puts both on one page.
         </p>
         <TokenCheck />
 
         <h2 className="mt-14 font-heading text-[22px] font-semibold">How it works</h2>
-        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
           <li>Our server reads the mint account from Solana mainnet: mint authority, freeze authority, token program and Token-2022 extensions.</li>
           <li>It reads the metadata account to see whether the name and image can still change.</li>
           <li>For each authority it checks what kind of account holds it: a single wallet, a token program multisig, or an address controlled by a program.</li>

@@ -35,12 +35,12 @@ export default function NewsletterPage() {
         <NewsletterForm />
         <section className="mt-12">
           <h2 className="font-heading text-[24px] font-semibold tracking-tight">What you get</h2>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink/90">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
             <li>New providers that passed our four human checks, and what they are good at.</li>
             <li>Guides and calculators for audits, launches and hiring, with real price ranges.</li>
             <li>Updates on Founding Providers and on what we announce at Breakpoint.</li>
           </ul>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             Not ready to subscribe? <Link href="/blog" className="text-blue-deep">Read the guides</Link> or{' '}
             <Link href="/smart-match" className="text-blue-deep">describe what you need</Link>.
           </p>

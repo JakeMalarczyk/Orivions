@@ -93,7 +93,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ slug:
       <article className="mx-auto max-w-3xl px-8 pb-20 pt-4">
         <ResearchDocument source={body} />
         <div className="mt-12 rounded-2xl border border-line p-6">
-          <p className="text-[15px] text-ink/90">{report.cta.text}</p>
+          <p className="text-[15px] text-ink">{report.cta.text}</p>
           <Link href={report.cta.href} className="mt-3 inline-block rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-white">
             {report.cta.label} →
           </Link>

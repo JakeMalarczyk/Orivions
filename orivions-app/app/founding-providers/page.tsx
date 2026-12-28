@@ -107,7 +107,7 @@ export default async function FoundingProvidersPage() {
           <h1 className="mt-6 font-heading text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
             Only 20 Founding Providers. <span className="text-blue-light">Ever.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/75">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/70">
             Orivions is the verified B2B marketplace for onchain teams. We are hand-picking the
             first twenty service companies that teams will meet here.
           </p>

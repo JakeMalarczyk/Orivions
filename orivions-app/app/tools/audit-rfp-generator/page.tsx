@@ -103,10 +103,10 @@ export default function Page() {
 
         <div className="mx-auto mt-16 max-w-3xl">
           <h2 className="font-heading text-[22px] font-semibold">Why one brief for every firm</h2>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-3 text-[15px] leading-relaxed text-ink">
             Ask five audit firms for a quote and you usually get five different numbers, partly because each firm saw a slightly different description. A single written brief fixes that: the same scope, commit, dates and questions go to everyone, so you can compare engineer-days and deliverables instead of guessing what each quote covers.
           </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/90">
+          <p className="mt-4 text-[15px] leading-relaxed text-ink">
             Read the full guide on <Link href="/blog/how-to-write-an-rfp-for-a-smart-contract-audit" className="text-blue-deep">how to write an RFP for a smart contract audit</Link>, estimate the range with the <Link href="/tools/solana-audit-cost-calculator" className="text-blue-deep">audit cost calculator</Link>, and compare firms with <Link href="/blog/how-to-compare-solana-audit-firms" className="text-blue-deep">how to compare audit firms</Link>. Before you send it, go through the <Link href="/blog/solana-audit-readiness-checklist" className="text-blue-deep">audit readiness checklist</Link>.
           </p>
 

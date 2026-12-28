@@ -36,7 +36,7 @@ export default function ChecklistGuide({ current }: { current: string }) {
   return (
     <>
       <H2>Which Solana checklist do you need?</H2>
-      <ul className="mt-4 space-y-2 text-[17px] leading-[1.75] text-ink/90">
+      <ul className="mt-4 space-y-2 text-[17px] leading-[1.75] text-ink">
         {CHECKLISTS.filter((c) => c.slug !== current).map((c) => (
           <li key={c.slug}>
             <Link href={`/blog/${c.slug}`} className="text-blue-deep">
