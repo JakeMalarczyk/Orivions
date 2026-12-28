@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import PageHero from '@/components/PageHero';
 import LegalDocument from '@/components/LegalDocument';
+import DocumentLang from '@/components/DocumentLang';
 import { REGULAMIN_PL } from '@/lib/legalContent';
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
+      <DocumentLang lang="pl" />
       <Header />
       <PageHero narrow eyebrow="Prawne" title="Regulamin" />
       <div lang="pl" className="mx-auto max-w-3xl px-6 pb-16 pt-6">
