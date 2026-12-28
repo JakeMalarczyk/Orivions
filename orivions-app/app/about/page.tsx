@@ -129,8 +129,8 @@ export default function AboutPage() {
       <Header />
       <PageHero
         narrow
-        eyebrow="About Orivions"
-        title="The verified B2B marketplace for onchain teams."
+        eyebrow="The verified B2B marketplace for onchain teams"
+        title="About Orivions: who we are and how we verify providers"
         lede="Orivions helps onchain teams find auditors, developers and growth partners they can actually trust. Describe what you need, and Smart Match suggests the best-fitting providers, each checked by a person before being marked Verified."
       >
         <Link href="/smart-match" className={HERO_PRIMARY}>

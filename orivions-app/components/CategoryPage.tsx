@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '@/components/PageHero';
 import CategoryProviders from '@/components/CategoryProviders';
+import VerifiedProviderLinks from '@/components/VerifiedProviderLinks';
 import { SITE_URL, sortedPosts } from '@/lib/blog';
 
 // One shared template for every SEO category page.
@@ -160,6 +161,7 @@ export default function CategoryPage({ content }: { content: CategoryContent }) 
 
           <section>
             <h2 className="font-heading text-[28px] font-medium leading-tight">{providersHeading}</h2>
+            <VerifiedProviderLinks category={category} />
             <Suspense fallback={<p className="mt-4 text-sm text-gray-soft">Loading providers…</p>}>
               <CategoryProviders category={category} />
             </Suspense>

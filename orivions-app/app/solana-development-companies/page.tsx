@@ -161,6 +161,9 @@ const content: CategoryContent = {
   ctaBoxText: 'Describe your project and requirements. A person at Orivions picks verified development companies that fit and tells you why.',
 };
 
+// Provider links are rendered on the server; refresh them hourly.
+export const revalidate = 3600;
+
 export default function Page() {
   return <CategoryPage content={content} />;
 }

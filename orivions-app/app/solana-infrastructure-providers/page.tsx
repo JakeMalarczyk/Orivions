@@ -111,6 +111,9 @@ const content: CategoryContent = {
   ctaBoxText: 'Describe your project and expected traffic, and we match you with infrastructure providers that fit.',
 };
 
+// Provider links are rendered on the server; refresh them hourly.
+export const revalidate = 3600;
+
 export default function Page() {
   return <CategoryPage content={content} />;
 }

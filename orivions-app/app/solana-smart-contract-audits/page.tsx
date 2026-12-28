@@ -139,6 +139,9 @@ const content: CategoryContent = {
   ctaBoxText: 'Describe your protocol and timeline. A person at Orivions picks verified audit firms that fit and tells you why.',
 };
 
+// Provider links are rendered on the server; refresh them hourly.
+export const revalidate = 3600;
+
 export default function Page() {
   return <CategoryPage content={content} />;
 }

@@ -45,6 +45,11 @@ const nextConfig = {
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
       },
       {
+        // Polish legal text: tell crawlers and browsers (the shared root layout is lang="en").
+        source: '/regulamin',
+        headers: [{ key: 'Content-Language', value: 'pl' }],
+      },
+      {
         // Private/dashboard routes: never cache, never index (belt-and-braces with the noindex meta tag).
         source: '/(login|provider-dashboard|client-dashboard)',
         headers: [

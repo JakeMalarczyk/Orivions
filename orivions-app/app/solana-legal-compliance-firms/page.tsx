@@ -117,6 +117,9 @@ const content: CategoryContent = {
   ctaBoxText: 'Describe your project, jurisdictions and timeline, and we match you with legal and compliance firms that fit.',
 };
 
+// Provider links are rendered on the server; refresh them hourly.
+export const revalidate = 3600;
+
 export default function Page() {
   return <CategoryPage content={content} />;
 }

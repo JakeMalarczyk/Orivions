@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import { HERO_GLOW, HeroBackdrop } from '@/components/PageHero';
+import VerifiedProviderLinks from '@/components/VerifiedProviderLinks';
 import { SITE_URL, ogImageUrl } from '@/lib/blog';
 
 // Landing page for provider outreach (DMs link here with ?ref=...). The spot
@@ -168,6 +169,11 @@ export default async function FoundingProvidersPage() {
               ))}
             </ol>
           </div>
+        </section>
+
+        <section className="mx-auto mt-16 max-w-3xl">
+          <h2 className="font-heading text-2xl font-semibold">Already verified</h2>
+          <VerifiedProviderLinks label="Providers that passed verification" />
         </section>
 
         <section className="mx-auto mt-16 max-w-3xl">
