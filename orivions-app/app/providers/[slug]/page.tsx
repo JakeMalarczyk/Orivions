@@ -38,7 +38,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const data = await getVerifiedProvider(slug);
   if (!data) return { title: 'Provider not found', robots: { index: false } };
   const { provider } = data;
-  const title = `${provider.name}: verified ${provider.category} provider`;
+  // Keep the full title (with the " | Orivions" suffix) within 60 characters.
+  const longTitle = `${provider.name}: verified ${provider.category} provider`;
+  const title = longTitle.length + 11 > 60 ? `${provider.name}: verified provider` : longTitle;
   const description = summary(provider.description, provider.name, provider.category);
   return {
     title,
