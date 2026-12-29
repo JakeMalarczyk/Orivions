@@ -93,8 +93,8 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'How to evaluate crypto and Solana marketing agencies: what to ask, metrics that matter, KOL campaigns, red flags like guaranteed followers, and contracts.',
   },
   'how-much-does-it-cost-to-build-a-solana-dapp': {
-    title: 'How much does it cost to build a Solana dApp?',
-    description: 'What a Solana dApp costs to build: on-chain programs, frontend, indexing, audit and maintenance, plus the scope decisions that move the budget most.',
+    title: 'Cost to build a Solana dApp in 2026: $3K-147K',
+    description: 'A Solana dApp costs about $3,000-5,500 for a simple program with a basic interface and $73,500-147,000 for a lending protocol, before the audit.',
   },
   'what-makes-a-solana-development-company-trustworthy': {
     title: 'What makes a Solana dev company trustworthy',

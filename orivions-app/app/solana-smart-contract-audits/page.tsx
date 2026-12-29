@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana Smart Contract Audits: Cost and Quotes',
+  title: 'Solana Smart Contract Audit Firms: Get 3 Quotes',
   description:
-    'Solana smart contract audit: what it covers, typical cost and timeline, and how to choose an auditor. Get up to 3 comparable quotes from vetted firms, free.',
+    'Find a Solana smart contract auditor: what an audit covers, how to choose a firm, and up to 3 comparable quotes from vetted audit firms in 72 hours, free.',
   alternates: { canonical: '/solana-smart-contract-audits' },
 };
 
@@ -18,7 +18,7 @@ const content: CategoryContent = {
   ctaHref: '/solana-audit-quotes?ref=audits-category',
   sections: [
     {
-      heading: 'Solana audit cost and timeline at a glance',
+      heading: 'Audit price and timeline in brief',
       body: 'Typical prices by our audit cost calculator method, fix review included. Most audits take 1-3 weeks once they start.',
       bullets: [
         ['Token vesting, 500 lines', 'about $5,500-10,000.'],
@@ -26,7 +26,7 @@ const content: CategoryContent = {
         ['Lending protocol, 2 programs, oracle, 3,000 lines', 'about $37,000-64,500.'],
         ['Perps DEX, native Rust, 3 programs, 6,000 lines', 'about $90,500-158,000.'],
       ],
-      link: { text: 'For a range based on your own code, use the free', href: '/tools/solana-audit-cost-calculator', label: 'Solana audit cost calculator' },
+      link: { text: 'What drives the price, with worked examples:', href: '/blog/solana-smart-contract-audit-cost', label: 'Solana smart contract audit cost guide' },
     },
     {
       heading: 'Why get a smart contract audit before launching on Solana?',
@@ -112,7 +112,7 @@ const content: CategoryContent = {
   faqs: [
     {
       q: 'How much does a Solana smart contract audit cost?',
-      a: 'Pricing varies with scope and codebase size, but indicative ranges typically run from around $5,000 for small programs to tens of thousands for larger, higher-stakes protocols.',
+      a: 'From about $5,500 for a small program to $90,000 and more for a large DeFi protocol, fix review included. Our Solana smart contract audit cost guide explains what drives the price, and the free calculator gives a range for your own code.',
     },
     {
       q: 'How long does an audit take?',
