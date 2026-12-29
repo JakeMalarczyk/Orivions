@@ -184,6 +184,17 @@ export default function CrmPanel() {
     if (note) await supabase.from('crm_notes').insert({ company_id: id, kind: 'stage', body: note });
   }
 
+  async function remove(id: number) {
+    const prev = rows;
+    setRows((rs) => rs.filter((r) => r.id !== id));
+    setOpenId(null);
+    const { error: err } = await supabase.from('crm_companies').delete().eq('id', id);
+    if (err) {
+      setRows(prev);
+      setError(err.message);
+    }
+  }
+
   return (
     <div className="space-y-6">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -293,6 +304,7 @@ export default function CrmPanel() {
                   open={openId === r.id}
                   onToggle={() => setOpenId(openId === r.id ? null : r.id)}
                   onPatch={patch}
+                  onDelete={remove}
                 />
               ))}
             </tbody>
@@ -316,12 +328,14 @@ function CompanyRow({
   open,
   onToggle,
   onPatch,
+  onDelete,
 }: {
   row: Company;
   stages: { id: Stage; label: string }[];
   open: boolean;
   onToggle: () => void;
   onPatch: (id: number, changes: Partial<Company>, note?: string) => Promise<void>;
+  onDelete: (id: number) => Promise<void>;
 }) {
   const [step, setStep] = useState(row.next_step ?? '');
   const late = !!row.due && row.due < today() && !['active', 'declined'].includes(row.stage);
@@ -380,7 +394,7 @@ function CompanyRow({
       {open && (
         <tr className="border-b border-line bg-bg-soft/60">
           <td colSpan={5} className="px-5 py-4">
-            <Detail row={row} onPatch={onPatch} />
+            <Detail row={row} onPatch={onPatch} onDelete={onDelete} />
           </td>
         </tr>
       )}
@@ -388,12 +402,23 @@ function CompanyRow({
   );
 }
 
-function Detail({ row, onPatch }: { row: Company; onPatch: (id: number, changes: Partial<Company>) => Promise<void> }) {
+function Detail({
+  row,
+  onPatch,
+  onDelete,
+}: {
+  row: Company;
+  onPatch: (id: number, changes: Partial<Company>) => Promise<void>;
+  onDelete: (id: number) => Promise<void>;
+}) {
   const [notes, setNotes] = useState<Note[] | null>(null);
   const [body, setBody] = useState('');
   const [kind, setKind] = useState<NoteKind>('note');
   const [busy, setBusy] = useState(false);
   const [contact, setContact] = useState(row.contact ?? '');
+  const [name, setName] = useState(row.name);
+  const [category, setCategory] = useState(row.category ?? '');
+  const [country, setCountry] = useState(row.country ?? '');
 
   const loadNotes = useCallback(async () => {
     const { data } = await supabase
@@ -422,6 +447,48 @@ function Detail({ row, onPatch }: { row: Company; onPatch: (id: number, changes:
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className="space-y-3 text-sm">
+        <div className="grid grid-cols-2 gap-3">
+          <label className="col-span-2 text-xs font-semibold text-gray-soft">
+            Name
+            <input
+              className={`${input} mt-1 block w-full`}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onBlur={() => name.trim() && name.trim() !== row.name && onPatch(row.id, { name: name.trim() })}
+            />
+          </label>
+          <label className="text-xs font-semibold text-gray-soft">
+            Type
+            <select
+              className={`${input} mt-1 block w-full`}
+              value={row.side}
+              onChange={(e) => onPatch(row.id, { side: e.target.value as Side })}
+            >
+              <option value="client">Client</option>
+              <option value="provider">Provider</option>
+              <option value="supply">Supply</option>
+              <option value="ecosystem">Ecosystem</option>
+            </select>
+          </label>
+          <label className="text-xs font-semibold text-gray-soft">
+            Category
+            <input
+              className={`${input} mt-1 block w-full`}
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              onBlur={() => category !== (row.category ?? '') && onPatch(row.id, { category: category.trim() || null })}
+            />
+          </label>
+          <label className="text-xs font-semibold text-gray-soft">
+            Country
+            <input
+              className={`${input} mt-1 block w-full`}
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
+              onBlur={() => country !== (row.country ?? '') && onPatch(row.id, { country: country.trim() || null })}
+            />
+          </label>
+        </div>
         <div>
           <div className="text-xs font-semibold uppercase tracking-wide text-gray-soft">Contact</div>
           <textarea
@@ -433,8 +500,6 @@ function Detail({ row, onPatch }: { row: Company; onPatch: (id: number, changes:
           />
         </div>
         <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
-          <dt className="text-gray-soft">Country</dt>
-          <dd>{row.country || '-'}</dd>
           <dt className="text-gray-soft">Confidence</dt>
           <dd>{row.confidence || '-'}</dd>
           <dt className="text-gray-soft">Source</dt>
@@ -455,6 +520,14 @@ function Detail({ row, onPatch }: { row: Company; onPatch: (id: number, changes:
               {BREAKPOINT_LABEL[b]}
             </button>
           ))}
+        </div>
+        <div className="pt-2">
+          <button
+            className="text-xs font-semibold text-danger hover:underline"
+            onClick={() => window.confirm(`Delete ${row.name} and all its notes? This cannot be undone.`) && onDelete(row.id)}
+          >
+            Delete company
+          </button>
         </div>
       </div>
 
