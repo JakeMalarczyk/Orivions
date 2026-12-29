@@ -214,8 +214,6 @@ export default function AuthForm() {
               </Field>
             )}
 
-            <Turnstile ref={captcha} onToken={setCaptchaToken} action={mode} />
-
             <button
               type="submit"
               disabled={status === 'loading'}
@@ -223,6 +221,12 @@ export default function AuthForm() {
             >
               {mode === 'login' ? 'Log in' : 'Create account'}
             </button>
+
+            {/* Space is reserved for the captcha widget, which loads after the first paint. Without it
+                the vertically centred form jumps when the widget appears. */}
+            <div className="min-h-[65px]">
+              <Turnstile ref={captcha} onToken={setCaptchaToken} action={mode} />
+            </div>
 
             {status === 'success' && <p className="text-sm font-medium text-ok">✓ {message}</p>}
             {status === 'error' && <p className="text-sm font-medium text-danger">⚠ {message}</p>}
