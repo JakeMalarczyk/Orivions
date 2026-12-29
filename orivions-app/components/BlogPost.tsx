@@ -117,16 +117,16 @@ function topicHub(post: Post): { href: string; label: string } {
   if (/lawyer|legal|token-launch|milestone|contract/.test(key)) return { href: '/solana-legal-compliance-firms', label: 'crypto lawyers and compliance firms for Solana' };
   if (/marketing|market-maker|market making/.test(key)) return { href: '/solana-marketing-growth-agencies', label: 'Solana marketing and growth agencies' };
   if (/development|dapp|anchor|rust|freelancer|trustworthy/.test(key)) return { href: '/solana-development-companies', label: 'Solana development companies' };
-  return { href: '/smart-match', label: 'a shortlist of verified Solana service providers' };
+  return { href: '/smart-match', label: 'Smart Match' };
 }
 
 function TopicHub({ post }: { post: Post }) {
   const hub = topicHub(post);
   return (
     <p className="mt-12 rounded-xl border border-line p-5 text-[15px] leading-relaxed">
-      Looking for help with this? Browse{' '}
+      Need a team for this? Start with our page on{' '}
       <Link href={hub.href} className="font-semibold text-blue-deep">{hub.label}</Link>
-      , or <Link href="/smart-match" className="font-semibold text-blue-deep">describe your project</Link> and get matched for free.
+      , or <Link href="/smart-match" className="font-semibold text-blue-deep">tell us about your project</Link> and we will suggest who fits. It is free for teams.
     </p>
   );
 }

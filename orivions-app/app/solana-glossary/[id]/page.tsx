@@ -76,8 +76,8 @@ function ctaFor(id: string): CtaLink {
   }
   return {
     href: '/smart-match',
-    label: 'Get matched →',
-    text: 'Describe your project in plain English. Smart Match suggests verified Solana providers with a reason for each match. Free for teams.',
+    label: 'Describe your project',
+    text: 'Tell us what you are building in a few sentences. During early access our team picks up to three verified providers by hand, with a reason for each. Free for teams.',
   };
 }
 
