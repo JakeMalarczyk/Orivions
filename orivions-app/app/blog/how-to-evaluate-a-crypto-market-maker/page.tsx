@@ -185,8 +185,8 @@ export default function PostPage() {
         items={[
           ['Read-only access:', 'in a retainer model, the exchange accounts should be in your name, with read-only API keys for you.'],
           ['Onchain pools:', 'if they provide liquidity in onchain pools, ask for the position addresses so you can watch them yourself.'],
-          ['Raw data:', 'reports should come with trade-level or order-level data you can compare with what the exchange shows, not only charts.'],
-          ['Independent view:', 'spot-check spread and depth on the venues yourself at random times, not only when the report arrives.'],
+          ['Raw data:', 'reports should come with trade-level or order-level data you can compare with what the exchange shows.'],
+          ['Independent view:', 'spot-check spread and depth on the venues yourself at random times, including between reports.'],
         ]}
       />
 
@@ -212,10 +212,10 @@ export default function PostPage() {
         items={[
           ['Which deal models do you offer, and which would you pick for us?', 'a good firm explains the trade-off instead of pushing the one it earns most on.'],
           ['Which venues and pairs would you cover on day one?', 'and what do you need from us in inventory and in exchange access?'],
-          ['What spread and depth would you commit to, and how is uptime measured?', 'numbers per pair, not adjectives.'],
+          ['What spread and depth would you commit to, and how is uptime measured?', 'numbers per pair, measured the same way every month.'],
           ['How do you hedge a call option position?', 'you want to know how much selling that can create, and when.'],
           ['Who is the legal entity, and where is it based?', 'and is the trading done by that entity or by a related one?'],
-          ['Which projects can we speak to?', 'pick them yourself from public lists, not only from the ones offered.'],
+          ['Which projects can we speak to?', 'pick some yourself from public lists, in addition to the ones offered.'],
           ['What do you do when a commitment is missed?', 'fee reduction, notice, termination: ask for it in the contract.'],
         ]}
       />
@@ -268,7 +268,7 @@ export default function PostPage() {
           ['No legal entity or a refusal to name one:', 'you need someone to hold to the contract.'],
           ['References that only come through the firm:', 'and projects that will not confirm the relationship publicly or privately.'],
           ['Reports you cannot verify:', 'only screenshots and summary charts.'],
-          ['Pressure to sign before a listing date:', 'the listing date is your problem, not a reason to skip the contract review.'],
+          ['Pressure to sign before a listing date:', 'start the contract review early enough that the date does not decide it for you.'],
         ]}
       />
       <P>

@@ -172,8 +172,8 @@ export default function HomePage() {
               Hiring here runs on DMs and referrals.
             </h2>
             <p className="mt-4 max-w-sm text-gray">
-              Solana has thousands of builders and no trusted place to find them. We replace the
-              Discord thread with a short, checked list.
+              Onchain teams ask around in group chats, then hire whoever answers with confidence. We
+              replace the Discord thread with a short list that a person has checked.
             </p>
           </div>
           <ol className="divide-y divide-line border-y border-line">

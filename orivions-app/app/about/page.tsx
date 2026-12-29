@@ -152,10 +152,10 @@ export default function AboutPage() {
 
         <H2>Why Orivions exists</H2>
         <p className="mt-4 leading-relaxed text-ink">
-          Thousands of funded Solana teams need auditors, developers and growth partners, and
-          thousands of companies offer those services. Yet most hiring still happens through Discord
-          recommendations and cold DMs, where a proven team and a confident one look the same. A bad
-          hire on Solana is not just a delay: it can mean an exploited program or a failed launch.
+          Onchain teams need auditors, developers and growth partners, and many companies offer
+          those services. Most hiring still happens through Discord recommendations and cold DMs,
+          where a proven team and a confident one look the same. On a live program, a bad hire can
+          mean an exploited contract or a failed launch, on top of the lost weeks.
         </p>
         <p className="mt-3 leading-relaxed text-ink">
           Orivions makes the first step verifiable. Every provider is checked by a person, every
