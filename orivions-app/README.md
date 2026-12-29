@@ -1,66 +1,69 @@
-# Orivions, Next.js
+# Orivions
 
-## ⚠️ Historia weryfikacji, przeczytaj, to ważne
+[Orivions](https://orivions.com) is a verified B2B marketplace for onchain teams. A team describes
+what it needs, and a person at Orivions matches it with up to three human-verified auditors,
+developers and agencies. It is free for clients. Providers pay a 10% success fee only on completed
+work.
 
-**Wersja 1 tego kodu nie kompilowała się.** Zewnętrzny audyt (RAPORT_TESTOW_ORIVIONS.md,
-17.07.2026) uruchomił prawdziwy `npm install` + `tsc` i znalazł 14 twardych błędów
-kompilacji oraz 4 poważne problemy bezpieczeństwa/logiki. Przyczyna błędów kompilacji:
-kod był weryfikowany offline na ręcznie napisanych stubach typów, które nieświadomie
-odtworzyły składnię Supabase **v1** (`.from<T>()`), podczas gdy prawdziwy pakiet to v2.
-Lekcja: weryfikacja była zgodna sama ze sobą, nie z rzeczywistością.
+This repository is the website and admin panel behind orivions.com.
 
-**Ta wersja naprawia wszystkie znaleziska audytu (szczegóły niżej), ale nadal powstała
-w środowisku bez dostępu do npm**, poprawki są oparte o ustalenia audytu (zrobionego
-na prawdziwych pakietach) i oficjalne wzorce Supabase v2 / @supabase/ssr, zweryfikowane
-składniowo per-plik. **`npm install && npm run build` u Ciebie pozostaje pierwszym
-prawdziwym testem, jeśli cokolwiek wyskoczy, wróć z pełnym błędem.**
+## What is in here
 
-## Poprawki po audycie (mapowanie 1:1 na znaleziska raportu)
+- **Marketplace.** Smart Match (plain-English brief, up to three suggested providers with a reason
+  each), verified provider profiles, category pages, client and provider dashboards, and a small
+  concierge flow for briefs that need a hand-picked answer.
+- **Free tools.** Audit cost, dApp cost, audit timeline and launch planners, an audit readiness
+  check, RFP generators, a Solana program upgrade authority checker and a token check that reads
+  authorities from the chain.
+- **Content.** Guides, a Solana glossary and data reports under `/research`, with structured data,
+  a sitemap, RSS, `llms.txt` and `llms-full.txt`.
+- **Admin (`/admin`).** Provider verification, lead handling, a CRM for client and provider
+  outreach, campaign links with conversion counts, geo and live visitors, and an SEO and GEO
+  workspace.
 
-| Znalezisko | Poprawka |
-|---|---|
-| 1.2/2.3, `.from<T>()` ×14, projekt się nie kompiluje | Usunięte wszystkie generyki v1; wyniki typowane jawnie przez rzutowanie (`as Company[]` itd.) |
-| 2.1, middleware vs localStorage, pętla przekierowań | Przejście na `@supabase/ssr`: `createBrowserClient` w `lib/supabase.ts` (sesja w cookies) + `createServerClient` z prawdziwą walidacją `getUser()` w `middleware.ts`. Dodana zależność `@supabase/ssr` |
-| 2.2, panel klienta zawsze pusty (RLS) | Nowa polityka w `orivions_backend/migration_security_fixes.sql`: klient czyta leady po e-mailu ze zweryfikowanej sesji (`auth.jwt() ->> 'email'`) |
-| 2.4, otwarte proxy do API Anthropic | Oba endpointy przepisane: klient wysyła TYLKO dane wejściowe (`{need}` / `{brief, services, tone}`), prompt składany w całości server-side; `/api/ai-proposal` wymaga zalogowanej sesji (Bearer token weryfikowany przez `auth.getUser()`); rate limiting na obu (5/min per IP dla smart-match, 4/min per user dla proposal); `max_tokens` obniżone |
-| 2.5, provider sam sobie ustawia verified/featured | Trigger `guard_privileged_columns` w `migration_security_fixes.sql`, zmiana `verified`/`featured`/`featured_until` tylko dla `service_role` |
-| 2.6, publiczny wyciek `referral_code` | Wszystkie publiczne odczyty `companies` używają jawnych list kolumn zamiast `select('*')`; dodatkowo widok `companies_public` w migracji |
-| 1.4, brak `.eslintrc.json` | Dodany (`next/core-web-vitals`) |
-| 1.5, legacy backend bez oznaczenia | `orivions_backend/LEGACY_README.md` + CORS Edge Functions zawężony z `*` do konkretnej domeny |
+## Stack
 
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 3, Supabase (Postgres, Auth, row-level
+security), Cloudflare Turnstile, the Anthropic API for matching, deployed on Vercel from `main`.
 
-## Refactor: EN-only + Blog + de-spaghetti (po decyzji produktowej)
-
-Strona działa wyłącznie po angielsku, cała warstwa i18n usunięta świadomie:
-
-- **Usunięte**: `lib/i18n.ts` (199 linii słowników), `components/LangSwitcher.tsx`, parametr `?lang=` z linków, `languages` alternates z metadata i sitemap. Stringi EN wpisane bezpośrednio tam, gdzie są używane.
-- **Header** przepisany: był client componentem (useSearchParams dla locale) z ręcznie budowanymi linkami `withLang()`, teraz czysty server component z tablicą `NAV_LINKS` jako jednym źródłem nawigacji. Dodany link **Blog**. Zbędne wrappery `<Suspense>` wokół Headera usunięte ze wszystkich stron.
-- **ProvidersCatalog**: słownik `t` był prop-drillowany przez 3 poziomy komponentów, teraz jedna stała modułowa, propsy komponentów-dzieci odchudzone.
-- **Strony kategorii SEO zgeneralizowane**: zamiast kopiowania layoutu per kategoria, jeden `components/CategoryPage.tsx` (data-driven: sekcje, FAQ z auto-generowanym JSON-LD, CTA) + `components/CategoryProviders.tsx` z propem `category`. Trzy kategorie (audits / development / marketing) to teraz cienkie strony z samą treścią. Nowa kategoria = jeden plik z danymi.
-- **Blog dodany**: `/blog` (rejestr postów jako prosta tablica, celowo bez CMS na tym etapie) + pierwszy wpis `/blog/why-we-are-building-orivions` (BlogPosting schema). Sitemap zaktualizowany.
-- Apostrofy w tekście JSX zamienione na `&apos;` (react/no-unescaped-entities z next/core-web-vitals).
-
-Weryfikacja: zero referencji do i18n w projekcie (grep), wszystkie importy `@/` wskazują na istniejące pliki, per-plikowy check składni czysty (npm nadal niedostępny w środowisku budowy, pełny `npm run build` po Twojej stronie pozostaje pierwszym prawdziwym testem, jak poprzednio).
-
-## Znane, świadome ograniczenia (uczciwie)
-
-- **Rate limiter jest wspólny** (licznik w Postgresie, `rate_limit_hit`), wywoływany z serwera kluczem serwisowym.
-- **`/api/smart-match` pozostaje publiczny** (bez logowania), to świadoma decyzja produktowa:
-  Smart Match jest główną publiczną funkcją strony. Ochrona: prompt server-side (endpoint umie
-  zrobić tylko matching, nic innego), limit 1500 znaków wejścia, rate limit, max_tokens 800.
-- Kod buduje się czysto (`npm run build`, Next 16, React 19); produkcja jest wdrażana z gałęzi main na Vercelu.
-
-## Setup
+## Run it locally
 
 ```bash
 npm install
-cp .env.local.example .env.local   # uzupełnij 3 zmienne
-npm run build
+cp .env.local.example .env.local   # at least the two public Supabase values
+npm run dev                        # http://localhost:3000
 ```
 
-Zmienne środowiskowe: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
-`ANTHROPIC_API_KEY` (tylko server-side, nigdy z prefiksem NEXT_PUBLIC_).
+Other scripts: `npm run typecheck`, `npm run lint`, `npm run build`.
 
-Migracje SQL (uruchom w tej kolejności w Supabase SQL Editor):
-`schema.sql` → `migration_revenue_streams.sql` → `migration_subscriptions.sql` → `migration_security_fixes.sql`
-(wszystkie w folderze `orivions_backend/`).
+The token check works with the public Solana RPC alone. Everything else needs a Supabase project:
+run the files in `supabase/migrations/` in numeric order in the Supabase SQL editor. Every variable
+is documented in `.env.local.example`. Keys that must stay server-side (the Supabase service role,
+the Anthropic key, the Turnstile secret) never carry the `NEXT_PUBLIC_` prefix.
+
+## How access is controlled
+
+- Row-level security is on for every table. Admin access is decided in Postgres by
+  `public.is_admin()`, backed by the `admins` table, and is granted only by SQL.
+- Public form writes (contact, leads, newsletter, tracking) go through server routes that use the
+  service role, verify a Turnstile token and are rate limited in Postgres.
+- The AI routes build their prompts on the server. Clients send only their own input, with length
+  and rate limits.
+- Provider columns that grant status, such as `verified`, can only be changed by the service role.
+
+## Layout
+
+```
+app/          routes, page content and API routes (app/api)
+components/   shared UI
+lib/          data access, blog and glossary content, SEO metadata, helpers
+supabase/     SQL migrations
+docs/         images used by the token check write-up
+```
+
+## Notes
+
+- English only; there is no i18n layer.
+- Posts live in `lib/blog.ts` and feed the blog, the sitemap, RSS and the `llms` files.
+- A GitHub Action pings IndexNow after each production deploy, and a daily Vercel cron does the
+  same for the sitemap.
