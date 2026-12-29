@@ -11,8 +11,7 @@ export const metadata: Metadata = {
 };
 
 const LINKS: { label: string; hint: string; href: string; external?: boolean }[] = [
-  { label: 'Describe your project', hint: 'Get a hand-picked shortlist of providers. Free for teams.', href: '/smart-match?ref=bp-card' },
-  { label: 'Apply as a Founding Provider', hint: 'Free profile, a verified badge after a short check.', href: '/founding-providers?ref=bp-card' },
+  { label: 'Describe your project', hint: 'Get a hand-picked shortlist of providers. Free for teams.', href: '/smart-match?ref=card' },
   { label: 'Book a 20-minute call', hint: 'Pick a time that suits you.', href: BOOKING_URL, external: true },
   { label: `Telegram ${TELEGRAM_HANDLE}`, hint: 'A quick question or a short intro.', href: TELEGRAM_URL, external: true },
   { label: 'Follow @Orivions on X', hint: 'Building in public.', href: 'https://x.com/Orivions', external: true },
@@ -27,8 +26,8 @@ export default function CardPage() {
         <h1 className="mt-3 font-heading text-[34px] font-medium leading-tight tracking-tight">Kuba Malarczyk</h1>
         <p className="mt-1 text-white/70">Founder, Orivions</p>
         <p className="mt-5 text-[15px] leading-relaxed text-white/70">
-          A free marketplace where Solana teams find auditors, developers, legal and marketing providers that a person has
-          checked first. Good to meet you at Breakpoint.
+          Orivions helps onchain teams find auditors, developers and agencies that a person has checked first. Free for
+          teams. Good to meet you.
         </p>
 
         <div className="mt-7 flex flex-col gap-3">
@@ -55,7 +54,7 @@ export default function CardPage() {
                 {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                 className="block py-4"
               >
-                <span className="block text-[15px] font-semibold">{l.label} →</span>
+                <span className="block text-[15px] font-semibold">{l.label}</span>
                 <span className="mt-0.5 block text-sm text-white/70">{l.hint}</span>
               </a>
             </li>
