@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana Development Companies: Compare Teams',
+  title: 'Solana Development Companies and dApp Services',
   description:
-    'Find a Solana development company for smart contracts, DeFi and dApps. Compare vetted Anchor and full-stack teams, pricing and red flags. Free shortlist.',
+    'Find a Solana development company for smart contracts, DeFi and dApp development services: typical cost, what to check, red flags, and up to 3 quotes, free.',
   alternates: { canonical: '/solana-development-companies' },
 };
 
@@ -13,7 +13,7 @@ const content: CategoryContent = {
   guideTags: ['Development'],
   breadcrumbLabel: 'Solana Development Companies',
   h1: 'Solana Development Companies',
-  lede: 'Verified development shops for Solana, from smart contract engineering to full-stack dApp builds. Compare portfolios, see indicative pricing, and contact them directly. Free to search.',
+  lede: 'Solana development services, from smart contract engineering to full-stack dApp builds: what companies offer, what a build costs, what to check before you sign, and up to 3 quotes from verified teams. Free for clients.',
   ctaPrimary: 'Get up to 3 development quotes',
   ctaHref: '/solana-dapp-development-quotes?ref=dev-category',
   sections: [

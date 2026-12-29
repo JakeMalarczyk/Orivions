@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 
 export const metadata: Metadata = {
-  title: 'Solana RPC Providers: How to Choose and Compare',
+  title: 'Solana RPC, Node and Infrastructure Providers',
   description:
-    'How to choose a Solana RPC and infrastructure provider: nodes, indexing, validators and DevOps. Reliability, limits, red flags and questions to ask.',
+    'Solana RPC, node, indexing and validator services for production apps: shared vs dedicated nodes, launch spikes, red flags and questions to ask a provider.',
   alternates: { canonical: '/solana-infrastructure-providers' },
 };
 
@@ -13,7 +13,7 @@ const content: CategoryContent = {
   guideTags: ['Development'],
   breadcrumbLabel: 'Solana Infrastructure Providers',
   h1: 'Solana Infrastructure Providers',
-  lede: 'Companies that run the plumbing behind Solana apps: RPC and node services, data and indexing, validators and DevOps support. Compare providers, then contact them directly. Free to search.',
+  lede: 'Companies that run the plumbing behind Solana apps: RPC and node services, data and indexing, validators and DevOps support. What they deliver, what to check and the red flags to watch for. Free for clients.',
   ctaPrimary: 'Compare RPC offers for your load',
   ctaHref: '/solana-rpc-provider-match?ref=infra-category',
   sections: [
@@ -30,6 +30,7 @@ const content: CategoryContent = {
         ['Support', 'know who you reach during an incident and how quickly they answer.'],
         ['Verification status', 'providers marked "Verified" on Orivions have passed our checks, though you should test an endpoint under your own load before you commit.'],
       ],
+      link: { text: 'For the full checklist and a way to test an endpoint, read', href: '/blog/how-to-choose-a-solana-rpc-provider', label: 'how to choose a Solana RPC provider' },
     },
     {
       heading: 'Plan for a launch spike',
