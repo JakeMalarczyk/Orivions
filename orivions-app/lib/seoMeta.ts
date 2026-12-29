@@ -29,8 +29,8 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'Evaluate a crypto market maker and check what they actually do: deal models, spread, depth and uptime terms, reporting you verify yourself, red flags.',
   },
   'how-to-compare-solana-audit-firms': {
-    title: 'How to compare Solana audit firms',
-    description: 'Compare Solana audit firms on evidence you can check: public reports, Anchor or native Rust experience, engineer-days, fix review and timing.',
+    title: 'Compare Solana audit firms and quotes: 6 criteria',
+    description: 'Compare Solana audit firms side by side: six criteria you can check, scoping-call questions, and a worked example of two quotes for the same commit.',
   },
   'breakpoint-2026-pre-launch-checklist': {
     title: 'Breakpoint 2026 launch-week checklist',
@@ -109,8 +109,8 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'A guide to hiring a Solana development team: Rust and Anchor experience, scoping, testing, audits, code ownership and how to compare quotes.',
   },
   'how-to-choose-a-solana-smart-contract-auditor': {
-    title: 'How to choose a Solana smart contract auditor',
-    description: 'What matters when picking a Solana auditor: Anchor and native Rust experience, methodology, scope, timelines, red flags in quotes and a good report.',
+    title: 'How to choose a Solana auditor: 7-step checklist',
+    description: 'A 7-step checklist for choosing a Solana smart contract auditor: Solana experience, public reports, methodology, written scope, red flags and audit prep.',
   },
   'solana-program-upgrade-authority-multisig': {
     title: 'Solana upgrade authority and multisig guide',
