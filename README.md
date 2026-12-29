@@ -1,6 +1,6 @@
 # Orivions
 
-**Website: [orivions.com](https://orivions.com)** - the verified marketplace where onchain teams find people they can actually trust to build with. Solana-first.
+**Website: [orivions.com](https://orivions.com)** - the verified B2B marketplace for onchain teams: describe what you need, get matched with human-verified auditors, developers and agencies. Free for clients; providers pay a 10% success fee only on completed work.
 
 Free for teams: [send a brief](https://orivions.com/smart-match), [check a Solana program's upgrade authority](https://orivions.com/tools/solana-program-check), [research](https://orivions.com/research).
 
