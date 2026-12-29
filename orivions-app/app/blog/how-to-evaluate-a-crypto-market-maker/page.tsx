@@ -190,7 +190,7 @@ export default function PostPage() {
         ]}
       />
 
-      <H2>5. Check the firm, not the pitch deck</H2>
+      <H2>5. Check the firm behind the pitch</H2>
       <P>
         Treat a market maker like any other provider you are about to trust with money. Confirm which
         legal entity signs the contract and where it is based. Ask for references from token projects

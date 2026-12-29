@@ -29,7 +29,7 @@ export default function PostPage() {
       }}
       summary={[
         'Budget for more than the first report: later changes, a bug bounty and monitoring.',
-        'Write only what you can keep: scope and intent, not a promised completion date.',
+        'Write only what you can keep: scope and intent. Leave out completion dates you cannot promise.',
         'Say whether the report will be published, and what it will cover.',
         'An audit reduces risk. It does not make a program safe, so do not write that it will.',
       ]}
@@ -66,7 +66,7 @@ export default function PostPage() {
 
       <H2>Three ways to word it</H2>
       <P>
-        These are examples, not templates to copy unchanged. Keep only the parts that are true for
+        Treat these as examples and adapt them. Keep only the parts that are true for
         your team, and fill in the brackets.
       </P>
       {EXAMPLES.map((text, i) => (

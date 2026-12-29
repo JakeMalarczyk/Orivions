@@ -26,7 +26,7 @@ export default function PostPage() {
           ['7. Triage and pay', 'Who answers, how fast, from which wallet', 'A named owner, a response target, a funded reserve'],
           ['8. Fix and disclose', 'How a confirmed bug is fixed and published', 'A path to fix review, upgrade and a public note'],
         ],
-        note: 'Run the bounty after the audit and fix review, not instead of them.',
+        note: 'Run the bounty after the audit and fix review. It adds to them and replaces neither.',
       }}
       summary={[
         'A bounty is a public promise to pay for valid reports. Write the promise down before you announce it.',
@@ -82,7 +82,7 @@ export default function PostPage() {
 
       <H2>3. Set rewards that match the risk</H2>
       <P>
-        A reward is a decision, not a number to copy. If the most a researcher can earn is far below
+        Set the reward for your own protocol instead of copying another program. If the most a researcher can earn is far below
         what an attacker could take, the bounty invites the wrong outcome. Scale the critical reward
         with the funds the program can lose, set a maximum you can actually pay, and say how it is
         calculated. State the currency, and hold the reserve in the treasury before you announce the
@@ -133,7 +133,7 @@ security_txt! {
     policy: "https://example.com/security"
 }`}</pre>
       <P>
-        Use a monitored address, not a personal inbox. Our free{' '}
+        Use a shared address that someone checks every day. Our free{' '}
         <Link href="/tools/solana-program-check" className="text-blue-deep">
           Solana program upgrade authority checker
         </Link>{' '}

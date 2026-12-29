@@ -16,7 +16,7 @@ export default function PostPage() {
       summary={[
         'Write the scope, the out-of-scope list and the assumptions down. Most disputes start with an unwritten assumption.',
         'You should own the code, the repository and the keys from day one. The provider should never hold your upgrade authority.',
-        'An audit is a review of one commit at one point in time, not a guarantee. The contract should say so and say who fixes findings.',
+        'An audit reviews one commit at one point in time and guarantees nothing beyond it. The contract should say so and say who fixes findings.',
         'Agree a bug-fix period, a liability cap and an exit with handover before work starts, when everyone is still friendly.',
         'Orivions is not a party to your agreement and does not give legal advice. Have a lawyer read the final text.',
       ]}
@@ -36,7 +36,7 @@ export default function PostPage() {
 
       <H2>1. Parties, scope and out of scope</H2>
       <P>
-        Name the legal entities that sign, not just the brand names. List the deliverables, then
+        Name the legal entities that sign as well as the brand names. List the deliverables, then
         list what is not included: front end, keepers, oracles, a second program, mainnet
         deployment, post-launch support. Add the assumptions the price depends on, for example a
         frozen commit, working tests or access to the team within a set time. A scope that fits in
@@ -69,7 +69,7 @@ export default function PostPage() {
           ['Third-party material:', 'fonts, images, datasets, anything licensed to the provider and not to you.'],
         ]}
       />
-      <P>The repository should live in your organisation from day one, not be handed over at the end.</P>
+      <P>The repository should live in your organisation from day one, so nothing has to be handed over at the end.</P>
 
       <H2>4. Keys, access and upgrade authority</H2>
       <P>
@@ -128,7 +128,7 @@ export default function PostPage() {
 
       <H2>10. Liability and indemnity</H2>
       <P>
-        Liability limits are normal, but they should be written down, not assumed. Ask what the cap
+        Liability limits are normal, and the contract should state them. Ask what the cap
         is, what it is tied to, and which cases are outside it, such as intentional misconduct or
         breach of confidentiality. Ask who is responsible for third-party claims about code or
         content the provider supplied. This clause is where a lawyer is worth the cost.
@@ -152,7 +152,7 @@ export default function PostPage() {
       <H2>Before you sign</H2>
       <BulletList
         items={[
-          ['1.', 'Read the contract against the scope and the milestones, not just the price.'],
+          ['1.', 'Read the contract against the scope and the milestones as well as the price.'],
           ['2.', 'Check that the keys, repository and accounts are yours.'],
           ['3.', 'Ask for the same terms from every provider you compare, so quotes are comparable.'],
           [

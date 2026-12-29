@@ -23,11 +23,11 @@ export default function PostPage() {
         note: 'From our audit cost calculator: $1,600-2,800 per engineer-day, Anchor unless noted, fix review included, no rush. Indicative, not a quote.',
       }}
       summary={[
-        'The size and complexity of the code in scope drive most of the price, not the brand of the auditor.',
+        'The size and complexity of the code in scope drive most of the price. The brand of the auditor matters much less.',
         'Small single-purpose programs start at around $5,000; large DeFi protocols can cost tens of thousands.',
-        'Compare quotes by scope, engineer-days and deliverables against the same frozen commit, not by the total alone.',
+        'Compare quotes by scope, engineer-days and deliverables against the same frozen commit. The total alone tells you little.',
         'Rush timelines, unclear scope and missing tests make audits more expensive and less useful.',
-        'Budget for the fix review and for re-audits of later upgrades, not only for the first report.',
+        'Budget for the first report, the fix review and re-audits of later upgrades.',
       ]}
       cta={{
         title: 'Turn the estimate into real quotes',
@@ -63,7 +63,7 @@ export default function PostPage() {
       <BulletList
         items={[
           ['Code size in scope:', 'the number of lines in the programs being reviewed, excluding tests and generated code. It is the starting point of almost every estimate.'],
-          ['Complexity, not just size:', 'custom math, token flows between many accounts, cross-program invocations (CPIs), oracle usage and upgrade logic take far longer to review than straightforward state updates.'],
+          ['Complexity as well as size:', 'custom math, token flows between many accounts, cross-program invocations (CPIs), oracle usage and upgrade logic take far longer to review than straightforward state updates.'],
           ['Number of programs and integrations:', 'every program and external protocol you interact with adds assumptions that must be checked.'],
           ['Novelty:', 'a standard escrow pattern is faster to review than a new AMM curve or liquidation mechanism nobody has seen before.'],
           ['Timeline:', 'auditors are often booked weeks ahead. Asking for an audit to start next week, or to finish in a few days, usually costs more.'],

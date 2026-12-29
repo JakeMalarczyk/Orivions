@@ -9,7 +9,7 @@ const CRITERIA: [string, string, string][] = [
   ['Solana-specific track record', 'Public reports for Solana programs, ideally similar to yours', 'Their published reports, the audited projects\' repos'],
   ['Anchor and native Rust', 'Which framework the reports cover, and Solana-specific findings', 'Findings on signers, owners, PDAs, CPIs, account closing'],
   ['Methodology', 'Manual review, tests, fuzzing, invariants, formal methods', 'Methodology section of past reports, scoping call'],
-  ['People on your code', 'Named engineers, how many, for how many days', 'The quote, not the sales deck'],
+  ['People on your code', 'Named engineers, how many, for how many days', 'The quote itself'],
   ['Fix review', 'Included in the price, with a final report', 'The quote and the sample report'],
   ['Calendar', 'Start date and review length that fit your launch', 'Written start date in the proposal'],
 ];
@@ -88,9 +88,9 @@ export default function PostPage() {
       <H2>How to check an auditor&apos;s portfolio yourself</H2>
       <BulletList
         items={[
-          ['Find the reports, not the logos:', 'a logo wall proves a relationship, not a Solana audit. Ask for links to published reports, or find them on the firm\'s site or GitHub.'],
+          ['Find the published reports:', 'a logo wall proves a relationship at most. Ask for links to published reports, or find them on the firm\'s site or GitHub.'],
           ['Open three reports for Solana programs:', 'check the date, the commit hash and the programs in scope. Recent work on code similar to yours is worth more than a famous name from years ago.'],
-          ['Read the findings, not the summary:', 'Solana-specific issues (missing signer or owner checks, unvalidated PDAs, unsafe CPIs, account closing, arithmetic) show the team knows the runtime. Reports with only generic findings are a warning sign.'],
+          ['Read the findings themselves:', 'Solana-specific issues (missing signer or owner checks, unvalidated PDAs, unsafe CPIs, account closing, arithmetic) show the team knows the runtime. Reports with only generic findings are a warning sign.'],
           ['Cross-check with the audited project:', 'the project\'s repo or docs should link the same report. If it does not, ask why.'],
           ['Check the fix review:', 'a good report lists each finding\'s status after fixes. A report that ends at "findings" was never closed.'],
           ['Ask for a reference:', 'one call with a past Solana client tells you more about communication and timing than any deck.'],

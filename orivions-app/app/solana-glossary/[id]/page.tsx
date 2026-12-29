@@ -47,6 +47,36 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   };
 }
 
+// Section headings differ by kind of term, and basic concepts get a shorter layout,
+// so 80+ pages do not all repeat the same four headings.
+type Layout = { why: string; check: string; practice: string; mistakes: string; compact?: boolean };
+const GROUPS: { ids: string[]; layout: Layout }[] = [
+  {
+    ids: ['audit', 'bug-bounty', 'cpi', 'pda', 'discriminator', 'upgrade-authority', 'verifiable-build', 'multisig', 'native-rust', 'reentrancy', 'signer-check', 'arithmetic-overflow', 'fuzz-testing', 'owner-check', 'reinitialization-attack', 'security-txt', 'finding-severity', 'arbitrary-cpi', 'canonical-bump', 'account-revival', 'threat-model', 'formal-verification', 'type-cosplay', 'duplicate-mutable-accounts', 'remaining-accounts', 'audit-contest', 'audit-scope', 'fix-review', 'timelock', 'sybil-attack'],
+    layout: { why: 'Why it matters for security', check: 'What to check in your code', practice: 'How it shows up in a real program', mistakes: 'Where teams get it wrong' },
+  },
+  {
+    ids: ['mint-authority', 'freeze-authority', 'spl-token', 'token-2022', 'token-vesting', 'transfer-hook', 'token-metadata', 'associated-token-account', 'merkle-distributor', 'compressed-nft', 'airdrop', 'token-generation-event', 'tokenomics'],
+    layout: { why: 'Why it matters at launch', check: 'What to check before the token goes live', practice: 'In a token launch', mistakes: 'Common mistakes' },
+  },
+  {
+    ids: ['market-maker', 'wash-trading', 'bid-ask-spread', 'market-depth', 'slippage', 'liquidity-pool', 'amm', 'bonding-curve', 'mev', 'sandwich-attack', 'rug-pull', 'liquidity-lock', 'kol'],
+    layout: { why: 'Why it matters for your token', check: 'What to ask and check', practice: 'How it plays out on the market', mistakes: 'Warning signs and mistakes' },
+  },
+  {
+    ids: ['escrow', 'milestone-payment', 'success-fee', 'statement-of-work', 'verified-provider'],
+    layout: { why: 'Why it matters when you hire', check: 'What to put in writing', practice: 'How it works in practice', mistakes: 'Common mistakes' },
+  },
+  {
+    ids: ['account', 'program', 'lamport', 'rent', 'slot', 'devnet', 'rpc', 'validator', 'commitment-level', 'recent-blockhash', 'idl', 'anchor', 'compute-units', 'versioned-transaction', 'address-lookup-table'],
+    layout: { why: '', check: 'Checks and common mistakes', practice: 'In practice', mistakes: '', compact: true },
+  },
+];
+const DEFAULT_LAYOUT: Layout = { why: 'Why it matters', check: 'What to check', practice: 'How it works in practice', mistakes: 'Common mistakes' };
+function layoutFor(id: string): Layout {
+  return GROUPS.find((g) => g.ids.includes(id))?.layout ?? DEFAULT_LAYOUT;
+}
+
 type CtaLink = { href: string; label: string; text: string };
 
 const SECURITY_TERMS = new Set(['audit', 'bug-bounty', 'cpi', 'pda', 'discriminator', 'upgrade-authority', 'verifiable-build', 'multisig', 'native-rust', 'account', 'program', 'reentrancy']);
@@ -104,6 +134,7 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ i
   const related = detail.related.map(getTerm).filter((r): r is GlossaryTerm => Boolean(r));
   const guides = guidesFor(t, related);
   const cta = ctaFor(t.id);
+  const layout = layoutFor(t.id);
   const url = `${SITE_URL}${termPath(t.id)}`;
   const setUrl = `${SITE_URL}/solana-glossary`;
 
@@ -157,28 +188,60 @@ export default async function GlossaryTermPage({ params }: { params: Promise<{ i
           <p className="mt-2 text-[17px] leading-relaxed text-ink">{t.definition}</p>
         </div>
 
-        <h2 className="mt-10 font-heading text-[22px] font-semibold">Why it matters</h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-ink">{detail.why}</p>
-
-        <h2 className="mt-10 font-heading text-[22px] font-semibold">What to check</h2>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
-          {detail.check.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-
-        {extra && (
+        {layout.compact ? (
           <>
-            <h2 className="mt-10 font-heading text-[22px] font-semibold">How it works in practice</h2>
-            {extra.inPractice.map((para) => (
-              <p key={para} className="mt-3 text-[15px] leading-relaxed text-ink">{para}</p>
-            ))}
-            <h2 className="mt-10 font-heading text-[22px] font-semibold">Common mistakes</h2>
+            <p className="mt-6 text-[15px] leading-relaxed text-ink">{detail.why}</p>
+            {extra && (
+              <>
+                <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.practice}</h2>
+                {extra.inPractice.map((para) => (
+                  <p key={para} className="mt-3 text-[15px] leading-relaxed text-ink">{para}</p>
+                ))}
+              </>
+            )}
+            <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.check}</h2>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
-              {extra.mistakes.map((m) => (
-                <li key={m}>{m}</li>
+              {detail.check.map((c) => (
+                <li key={c}>{c}</li>
               ))}
             </ul>
+            {extra && (
+              <>
+                <p className="mt-5 text-[15px] font-semibold text-ink">Mistakes to avoid</p>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
+                  {extra.mistakes.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </>
+        ) : (
+          <>
+            <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.why}</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-ink">{detail.why}</p>
+
+            <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.check}</h2>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
+              {detail.check.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ul>
+
+            {extra && (
+              <>
+                <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.practice}</h2>
+                {extra.inPractice.map((para) => (
+                  <p key={para} className="mt-3 text-[15px] leading-relaxed text-ink">{para}</p>
+                ))}
+                <h2 className="mt-10 font-heading text-[22px] font-semibold">{layout.mistakes}</h2>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
+                  {extra.mistakes.map((m) => (
+                    <li key={m}>{m}</li>
+                  ))}
+                </ul>
+              </>
+            )}
           </>
         )}
 

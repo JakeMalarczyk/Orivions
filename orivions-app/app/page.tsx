@@ -34,7 +34,7 @@ const STEPS: [string, string][] = [
 
 const FOR_TEAMS: [string, string][] = [
   ['Verified by a person', 'Real company, confirmed portfolio, a client reference and a call. No paid placements, ever.'],
-  ['A shortlist, not a directory', 'Up to three providers that fit, each with a specific reason. No scrolling through hundreds of profiles.'],
+  ['A short list with reasons', 'Up to three providers that fit, each with a specific reason. No scrolling through hundreds of profiles.'],
   ['Free for teams', 'Searching, matching and contacting providers costs nothing, and we take no cut from you.'],
   ['Prices before calls', 'Providers state indicative ranges. Free calculators estimate an audit or a dApp build before you ask for quotes.'],
   ['Guides that help you buy', 'Checklists, a brief template, audit timelines and a Solana glossary, written to make you a sharper client.'],
