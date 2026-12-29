@@ -13,7 +13,7 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
     description: 'Upgrade a Solana program safely: keep old accounts readable, review the diff, build verifiably, rehearse with a buffer, apply with a multisig, keep a rollback.',
   },
   'how-to-set-solana-priority-fees': {
-    title: 'How to set Solana priority fees so transactions land',
+    title: 'Set Solana priority fees so transactions land',
     description: 'Set Solana priority fees: pick a compute unit limit, read recent fees for your accounts, cap the price and resend with a fresh blockhash.',
   },
   'how-to-run-a-solana-airdrop': {
@@ -186,10 +186,10 @@ export const POST_SEO: Record<string, { title: string; description: string }> = 
   },
   'how-to-plan-a-solana-mainnet-launch-timeline': {
     title: 'Solana mainnet launch timeline: how to plan it',
-    description: 'Plan a Solana mainnet launch backwards from the date: audit queue, review, fixes, buffer, and the legal, infrastructure and community work that runs in parallel.',
+    description: 'Plan a Solana mainnet launch backwards from the date: audit queue, review, fixes, buffer, plus the legal, infrastructure and community work in parallel.',
   },
   'in-house-solana-team-or-outsourcing': {
-    title: 'In-house Solana team or outsourcing: how to decide',
+    title: 'In-house Solana team or outsource? How to decide',
     description: 'In-house Solana team or outsourcing: when each fits, the hybrid most teams use, five questions to decide, and what to keep control of.',
   },
   'raise-closed-first-30-days-solana': {
