@@ -22,11 +22,15 @@ export default function AuthForm() {
   const [mode, setMode] = useState<Mode>('login');
   const [accountType, setAccountType] = useState<AccountType>('client');
   useEffect(() => {
-    const signupParam = new URLSearchParams(window.location.search).get('signup');
-    if (signupParam) {
-      setMode('signup');
-      if (signupParam === 'provider') setAccountType('provider');
-    }
+    // Deferred one tick so state is never set synchronously inside the effect.
+    const t = setTimeout(() => {
+      const signupParam = new URLSearchParams(window.location.search).get('signup');
+      if (signupParam) {
+        setMode('signup');
+        if (signupParam === 'provider') setAccountType('provider');
+      }
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');

@@ -56,8 +56,12 @@ export default function SmartMatchClient({ autoMatch }: { autoMatch: boolean }) 
   // server-rendered and nothing shifts when the form hydrates.
   const [need, setNeed] = useState('');
   useEffect(() => {
-    const prefill = new URLSearchParams(window.location.search).get('need');
-    if (prefill) setNeed(prefill.slice(0, 1000));
+    // Deferred one tick so state is never set synchronously inside the effect.
+    const t = setTimeout(() => {
+      const prefill = new URLSearchParams(window.location.search).get('need');
+      if (prefill) setNeed(prefill.slice(0, 1000));
+    }, 0);
+    return () => clearTimeout(t);
   }, []);
   const [loading, setLoading] = useState(false);
   const [matches, setMatches] = useState<Match[] | null>(null);
