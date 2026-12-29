@@ -184,6 +184,21 @@ export default function CrmPanel() {
     if (note) await supabase.from('crm_notes').insert({ company_id: id, kind: 'stage', body: note });
   }
 
+  // Downloads the companies of the open tab (all stages) as a CSV file for Excel or Sheets.
+  function exportCsv() {
+    const esc = (v: string | null | undefined) => `"${(v ?? '').replace(/"/g, '""')}"`;
+    const head = ['Name', 'Type', 'Category', 'Country', 'Contact', 'Stage', 'Next step', 'Due', 'Owner', 'Source', 'Updated'];
+    const lines = scoped.map((r) =>
+      [r.name, r.side, r.category, r.country, r.contact, r.stage, r.next_step, r.due, r.owner, r.source, r.updated_at.slice(0, 10)].map(esc).join(','),
+    );
+    const blob = new Blob(['\uFEFF' + [head.map(esc).join(','), ...lines].join('\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `orivions-crm-${tab}-${today()}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+
   async function remove(id: number) {
     const prev = rows;
     setRows((rs) => rs.filter((r) => r.id !== id));
@@ -259,7 +274,10 @@ export default function CrmPanel() {
             setLimit(PAGE);
           }}
         />
-        <button className={`${btn} ml-auto`} onClick={() => setAdding((v) => !v)}>
+        <button className={`${btn} ml-auto`} onClick={exportCsv} disabled={!scoped.length}>
+          Export CSV ({scoped.length})
+        </button>
+        <button className={btn} onClick={() => setAdding((v) => !v)}>
           {adding ? 'Close' : 'Add company'}
         </button>
       </div>

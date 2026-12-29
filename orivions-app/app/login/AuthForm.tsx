@@ -224,7 +224,7 @@ export default function AuthForm() {
 
             {/* Space is reserved for the captcha widget, which loads after the first paint. Without it
                 the vertically centred form jumps when the widget appears. */}
-            <div className="min-h-[65px]">
+            <div className={TURNSTILE_ENABLED ? 'min-h-[65px]' : undefined}>
               <Turnstile ref={captcha} onToken={setCaptchaToken} action={mode} />
             </div>
 
