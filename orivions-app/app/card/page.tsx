@@ -6,7 +6,7 @@ import { HERO_GLOW, HeroBackdrop } from '@/components/PageHero';
 // Not indexed: it exists for people who already met us.
 export const metadata: Metadata = {
   title: 'Kuba Malarczyk, Orivions',
-  description: 'Kuba Malarczyk, founder of Orivions. Save the contact, send a brief or book a call.',
+  description: 'Kuba Malarczyk, founder and CEO of Orivions. Save the contact, send a brief or book a call.',
   robots: { index: false, follow: false },
 };
 
@@ -24,7 +24,7 @@ export default function CardPage() {
       <div className="relative mx-auto max-w-md">
         <div className="text-xs font-semibold uppercase tracking-wider text-blue-light">Orivions</div>
         <h1 className="mt-3 font-heading text-[34px] font-medium leading-tight tracking-tight">Kuba Malarczyk</h1>
-        <p className="mt-1 text-white/70">Founder, Orivions</p>
+        <p className="mt-1 text-white/70">Founder &amp; CEO, Orivions</p>
         <p className="mt-5 text-[15px] leading-relaxed text-white/70">
           Orivions helps onchain teams find auditors, developers and agencies that a person has checked first. Free for
           teams. Good to meet you.
