@@ -617,6 +617,39 @@ export const GLOSSARY_DETAILS: Record<string, GlossaryDetail> = {
     ],
     related: ['liquidity-pool', 'rug-pull', 'token-vesting', 'amm', 'tokenomics'],
   },
+  'type-cosplay': {
+    why: 'A program that owns several account types trusts the data it loads. If it cannot tell the types apart, an attacker can make it read their own account as a privileged one, which often leads to a full takeover.',
+    check: [
+      'Check that every account type has a unique tag, such as the Anchor discriminator, and that it is checked on every load.',
+      'Look for raw AccountInfo or UncheckedAccount fields whose data is deserialized by hand.',
+    ],
+    related: ['discriminator', 'owner-check', 'account', 'anchor', 'native-rust'],
+  },
+  'duplicate-mutable-accounts': {
+    why: 'Transfers, swaps and settlements usually take two accounts of the same type. Passing one account twice is cheap for an attacker and is easy to miss in tests that always use two different accounts.',
+    check: [
+      'Check that instructions taking two accounts of the same type require their keys to differ.',
+      'Add a test that passes the same account in both positions and expects an error.',
+    ],
+    related: ['account', 'signer-check', 'owner-check', 'audit', 'fuzz-testing'],
+  },
+  'remaining-accounts': {
+    why: 'Remaining accounts are a common way to pass lists of inputs, such as several token accounts or oracle feeds. Because they skip the checks that declared accounts get, they are a frequent place for spoofed accounts to enter.',
+    check: [
+      'Check that every remaining account is validated for owner, type and expected address before it is used.',
+      'Check that the program limits how many remaining accounts it accepts and in what order.',
+    ],
+    related: ['owner-check', 'type-cosplay', 'account', 'anchor', 'oracle'],
+  },
+  'audit-contest': {
+    why: 'A contest is one of the two common ways to buy a security review. It brings many reviewers but usually makes the code public and gives no single team that owns the result, so it fits some launches better than others.',
+    check: [
+      'Check how the prize pool is paid if few valid findings come in, and who judges the findings.',
+      'Check whether the code and results will be public, and when.',
+      'Plan who reviews your fixes after the contest.',
+    ],
+    related: ['audit', 'bug-bounty', 'fix-review', 'finding-severity', 'audit-scope'],
+  },
 };
 
 // Longer practical notes for the terms that teams and auditors ask about most.

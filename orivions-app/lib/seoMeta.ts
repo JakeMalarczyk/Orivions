@@ -4,6 +4,14 @@
 // The on-page h1 and the OpenGraph title keep the full wording.
 
 export const POST_SEO: Record<string, { title: string; description: string }> = {
+  'solana-smart-contract-vulnerabilities': {
+    title: 'Solana smart contract vulnerabilities: 10 bugs',
+    description: 'Ten Solana program bug classes auditors check first, from missing signer and owner checks to arbitrary CPI and account revival, and the check that stops each.',
+  },
+  'audit-contest-vs-private-audit': {
+    title: 'Audit contest vs private audit: which to choose',
+    description: 'Private audit or audit contest for a Solana program: who reviews, how they are paid, what becomes public, the risks of each and a common order for a launch.',
+  },
   'token-2022-vs-spl-token-solana': {
     title: 'Token-2022 vs SPL Token: which to use on Solana',
     description: 'Token-2022 or SPL Token for your Solana token: what extensions add, where wallet and exchange support can break, and how to choose before you mint.',

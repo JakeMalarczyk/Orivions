@@ -45,6 +45,68 @@ export const isoDate = (d: string) => (d.includes('T') ? d : `${d}T00:00:00+00:0
 
 export const POSTS: Post[] = [
   {
+    slug: 'solana-smart-contract-vulnerabilities',
+    title: 'Solana smart contract vulnerabilities: 10 bug classes auditors check first',
+    description:
+      'The 10 most common Solana program bug classes, from missing signer and owner checks to arbitrary CPI and account revival, what goes wrong and the check that stops each.',
+    excerpt:
+      'On Solana the caller supplies every account, so most serious bugs come from accounts a program trusts without checking. Ten bug classes and the fix for each.',
+    category: 'Guides',
+    readingMinutes: 7,
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    tags: ['Security', 'Audits', 'Development'],
+    faqs: [
+      {
+        q: 'What are the most common Solana smart contract vulnerabilities?',
+        a: 'Missing signer checks, missing owner checks, type confusion between account types, arbitrary cross-program invocation, unchecked PDAs, arithmetic and rounding errors, reinitialization, account revival, duplicate mutable accounts and unchecked remaining or sysvar accounts. Most come from accounts the program trusts without verifying.',
+      },
+      {
+        q: 'Why are Solana programs vulnerable in different ways from Ethereum contracts?',
+        a: 'A Solana program receives every account it uses from the caller with each instruction. The program must check who signed, which program owns each account, what type of data it holds and whether it is the expected address. Any account it does not check can be replaced by an attacker.',
+      },
+      {
+        q: 'Does Anchor prevent these vulnerabilities?',
+        a: 'Anchor prevents several of them when its account types and constraints are used: Signer, Account, Program, init and close handle signer, owner, type, program id, reinitialization and closing checks. Raw AccountInfo and UncheckedAccount fields, remaining accounts and custom math still need manual checks.',
+      },
+      {
+        q: 'Can I use this list instead of an audit?',
+        a: 'No. Use it to find and fix the obvious problems before an audit, so the auditors spend their time on your protocol logic. Programs that hold user funds should still be reviewed by someone other than the authors.',
+      },
+    ],
+  },
+  {
+    slug: 'audit-contest-vs-private-audit',
+    title: 'Audit contest vs private audit: which does your Solana program need?',
+    description:
+      'Private audit or audit contest for a Solana program: who reviews the code, how they are paid, what becomes public, the risks of each and a common order for a launch.',
+    excerpt:
+      'A private audit buys depth, a named team and a fix review. A contest buys many reviewers paid by findings, usually in public. How to choose, and when to use both.',
+    category: 'Guides',
+    readingMinutes: 6,
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    tags: ['Security', 'Audits', 'Launch'],
+    faqs: [
+      {
+        q: 'What is the difference between an audit contest and a private audit?',
+        a: 'A private audit is done by a named team under NDA for a fixed fee, with calls, a report and usually a fix review. An audit contest opens the code to many independent researchers for a fixed window and splits a prize pool between the valid findings, usually publishing the results.',
+      },
+      {
+        q: 'Is an audit contest enough before mainnet?',
+        a: 'For a first launch of a program that holds funds, most teams do not rely on a contest alone. They start with a private audit for depth and a fix review, then add a contest or a bug bounty for breadth.',
+      },
+      {
+        q: 'Does an audit contest make my code public?',
+        a: 'Usually the code is shared with all participants and the results are published after judging. Check the platform terms, and plan as if the code will be public before launch.',
+      },
+      {
+        q: 'Should I run a contest before or after a private audit?',
+        a: 'Usually after. A contest works best on frozen, documented code that has already been reviewed and fixed, so researchers look for what the first review missed instead of reporting obvious issues.',
+      },
+    ],
+  },
+  {
     slug: 'token-2022-vs-spl-token-solana',
     title: 'Token-2022 vs SPL Token: which should your Solana token use?',
     description:

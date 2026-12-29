@@ -536,6 +536,34 @@ export const GLOSSARY: GlossaryTerm[] = [
       'Placing the liquidity pool tokens in a contract that releases them only after a set date, so the team cannot pull the liquidity out before then. A lock helps only if its terms, the contract and the date can be checked by anyone.',
     link: { href: '/blog/solana-token-launch-checklist', label: 'Solana token launch checklist' },
   },
+  {
+    term: 'Type cosplay',
+    id: 'type-cosplay',
+    definition:
+      'A Solana bug where a program reads an account of one type as if it were another, because both have a compatible data layout and the program does not check a type tag. An attacker can pass a user account where an admin or config account is expected.',
+    link: { href: '/blog/solana-smart-contract-vulnerabilities', label: 'Solana smart contract vulnerabilities' },
+  },
+  {
+    term: 'Duplicate mutable accounts',
+    id: 'duplicate-mutable-accounts',
+    definition:
+      'A Solana bug where an instruction expects two different accounts of the same type, such as a sender and a receiver, but accepts the same account twice. Logic that debits one and credits the other can then create value or skip a check.',
+    link: { href: '/blog/solana-smart-contract-vulnerabilities', label: 'Solana smart contract vulnerabilities' },
+  },
+  {
+    term: 'Remaining accounts',
+    id: 'remaining-accounts',
+    definition:
+      'Accounts passed to a Solana instruction beyond the ones it declares, often used for a variable number of inputs. In Anchor they get none of the automatic owner, type or signer checks, so the program must validate each one itself.',
+    link: { href: '/blog/solana-smart-contract-vulnerabilities', label: 'Solana smart contract vulnerabilities' },
+  },
+  {
+    term: 'Audit contest',
+    id: 'audit-contest',
+    definition:
+      'A security review in which many independent researchers read the same code for a fixed time and share a prize pool according to the valid findings they report. The code and results are usually made public.',
+    link: { href: '/blog/audit-contest-vs-private-audit', label: 'Audit contest vs private audit' },
+  },
 ];
 
 export function getTerm(id: string): GlossaryTerm | undefined {

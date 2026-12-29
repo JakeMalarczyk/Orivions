@@ -156,6 +156,12 @@ export default function PostPage() {
 
       <H2>What to do with the results</H2>
       <P>
+        For why each of these checks matters, with the bug class behind it, see{' '}
+        <Link href="/blog/solana-smart-contract-vulnerabilities" className="text-blue-deep">
+          Solana smart contract vulnerabilities: 10 bug classes auditors check first
+        </Link>.
+      </P>
+      <P>
         Fix what you find, then write down the invariants your program must always keep, and send
         both to your auditor with a frozen commit. A team that arrives with this work done gets more
         of the audit spent on deep issues instead of missing checks. To build the test layers behind

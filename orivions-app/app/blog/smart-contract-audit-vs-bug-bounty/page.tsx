@@ -119,6 +119,11 @@ export default function PostPage() {
         ]}
       />
       <P>
+        A public audit contest is a third option between the two. We compare it with a private
+        audit in{' '}
+        <Link href="/blog/audit-contest-vs-private-audit" className="text-blue-deep">audit contest vs private audit</Link>.
+      </P>
+      <P>
         Before launch, also go through the{' '}
         <Link href="/blog/solana-pre-launch-security-checklist" className="text-blue-deep">
           Solana pre-launch security checklist
