@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { supabase } from '@/lib/supabase';
 import { btn, Empty, input, Panel, pct, StatCard, th } from './ui';
+import MeasurementPanel from './MeasurementPanel';
 
 // SEO and GEO sheet. Tables are admin-only (RLS via public.is_admin(), see
 // supabase/migrations/12_seo_tracking.sql); the site audit runs on the server at
@@ -13,6 +14,7 @@ type TaskStatus = 'todo' | 'doing' | 'done' | 'skip';
 
 interface Task {
   id: number;
+  key: string | null;
   area: Area;
   title: string;
   detail: string | null;
@@ -97,6 +99,19 @@ const GEO_PROMPTS = [
   'Is there a marketplace for Solana service providers?',
   'Orivions Solana',
 ];
+// Items added after the first seed (migration 12). The checklist offers to add the missing ones,
+// so the sheet can grow without a migration. Keys must stay stable.
+const RECOMMENDED: Omit<Task, 'id' | 'status' | 'notes'>[] = [
+  { key: 'ctr-titles', area: 'onpage', priority: 1, title: 'Rewrite one low-CTR title each week', detail: 'Search Console > Performance > Pages: the page with many impressions and a CTR below the site average. Rewrite title and description, note the date here, compare after 4 weeks.' },
+  { key: 'cta-coverage', area: 'onpage', priority: 2, title: 'Every key page has a tracked call to action', detail: 'Articles, calculators, glossary and provider pages. Pages in the Campaigns tab with visitors and 0 clickers come first.' },
+  { key: 'gsc-queries', area: 'content', priority: 2, title: 'Monthly query review in Search Console', detail: 'Queries with impressions and no page that answers them become new articles or glossary terms.' },
+  { key: 'gsc-api', area: 'technical', priority: 3, title: 'Pull Search Console data automatically', detail: 'Replace the manual weekly log with the Search Console API. Needs a Google service account added as a user of the GSC property.' },
+  { key: 'utm-links', area: 'authority', priority: 1, title: 'UTM tags on every link we post', detail: 'Build links in the Campaigns tab for X, LinkedIn, Telegram, mail and directories, so each click lands on the right channel.' },
+  { key: 'brand-search', area: 'authority', priority: 3, title: 'Track branded searches for "orivions"', detail: 'Search Console query filter "orivions". Growth shows awareness from X, LinkedIn and events.' },
+  { key: 'ai-referrals', area: 'geo', priority: 2, title: 'Review AI referral visits weekly', detail: 'Row "AI answer engines" in How we measure click-through: which engine sends visitors and whether they click.' },
+  { key: 'geo-gaps', area: 'geo', priority: 2, title: 'Close one GEO gap per week', detail: 'For a prompt where another site is cited instead of us (note in the GEO tracker), add an answer paragraph, a table and an FAQ to the matching page.' },
+];
+
 const STATUS_STYLE: Record<TaskStatus, string> = {
   todo: 'bg-bg-soft text-gray',
   doing: 'bg-warn/15 text-warn',
@@ -117,7 +132,7 @@ export default function SeoPanel() {
 
   const load = useCallback(async () => {
     const [t, m, g, l, a] = await Promise.all([
-      supabase.from('seo_tasks').select('id, area, title, detail, priority, status, notes').order('priority').order('id'),
+      supabase.from('seo_tasks').select('id, key, area, title, detail, priority, status, notes').order('priority').order('id'),
       supabase.from('seo_metrics').select('id, day, channel, impressions, clicks, avg_position, indexed_pages').order('day', { ascending: false }).limit(60),
       supabase.from('geo_checks').select('id, checked_on, engine, prompt, cited, mentioned, note').order('checked_on', { ascending: false }).order('id', { ascending: false }).limit(300),
       supabase.from('seo_listings').select('id, name, url, kind, status, note').order('id'),
@@ -174,8 +189,9 @@ export default function SeoPanel() {
         <StatCard label="AI citation rate" value={recentGeo.length ? pct(cited, recentGeo.length) : '-'} sub={`${cited} of ${recentGeo.length} checks, 30 days`} />
       </div>
 
+      <MeasurementPanel metrics={metrics} checks={geo} />
       <AuditPanel audit={audit} onSaved={load} />
-      <ChecklistPanel tasks={tasks} setTasks={setTasks} />
+      <ChecklistPanel tasks={tasks} setTasks={setTasks} onSaved={load} />
       <MetricsPanel metrics={metrics} onSaved={load} />
       <GeoPanel checks={geo} onSaved={load} />
       <ListingsPanel listings={listings} setListings={setListings} onSaved={load} />
@@ -307,14 +323,41 @@ function AuditPanel({ audit, onSaved }: { audit: AuditResult | null; onSaved: ()
   );
 }
 
-function ChecklistPanel({ tasks, setTasks }: { tasks: Task[]; setTasks: (t: Task[]) => void }) {
+function ChecklistPanel({ tasks, setTasks, onSaved }: { tasks: Task[]; setTasks: (t: Task[]) => void; onSaved: () => void }) {
+  const [adding, setAdding] = useState(false);
+  const [addMsg, setAddMsg] = useState('');
+  const known = new Set(tasks.map((t) => t.key));
+  const missing = RECOMMENDED.filter((r) => !known.has(r.key));
+
+  async function addMissing() {
+    setAdding(true);
+    const { error } = await supabase.from('seo_tasks').upsert(
+      missing.map((r) => ({ ...r, status: 'todo' })),
+      { onConflict: 'key', ignoreDuplicates: true },
+    );
+    setAddMsg(error ? `Could not add: ${error.message}` : '');
+    setAdding(false);
+    onSaved();
+  }
+
   async function patch(id: number, p: Partial<Task>) {
     const { error } = await supabase.from('seo_tasks').update({ ...p, updated_at: new Date().toISOString() }).eq('id', id);
     if (!error) setTasks(tasks.map((t) => (t.id === id ? { ...t, ...p } : t)));
   }
 
   return (
-    <Panel title="Checklist" subtitle="Priority 1 = do first. Change the status as work lands; notes save when you leave the field.">
+    <Panel
+      title="Checklist"
+      subtitle="Priority 1 = do first. Change the status as work lands; notes save when you leave the field."
+      action={
+        missing.length > 0 && (
+          <button className={btn} onClick={addMissing} disabled={adding}>
+            {adding ? 'Adding…' : `Add ${missing.length} measurement items`}
+          </button>
+        )
+      }
+    >
+      {addMsg && <div className="border-b border-line px-5 py-3 text-sm text-danger">{addMsg}</div>}
       {AREAS.map((area) => {
         const list = tasks.filter((t) => t.area === area.id);
         if (!list.length) return null;
