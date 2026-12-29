@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import Header from '@/components/Header';
 import PageHero from '@/components/PageHero';
 import { isDirectoryOpen, verifiedProviderCount } from '@/lib/directory';
@@ -44,6 +45,8 @@ const FAQS = [
 ];
 
 export default async function SmartMatchPage() {
+  // The film poster is the LCP element on mobile: fetch it before the fonts and scripts.
+  preload('/films/one-form-poster.webp', { as: 'image', fetchPriority: 'high' });
   const autoMatch = isDirectoryOpen(await verifiedProviderCount());
   return (
     <>

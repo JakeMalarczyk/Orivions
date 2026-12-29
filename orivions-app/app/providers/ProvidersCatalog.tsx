@@ -181,6 +181,7 @@ function ProviderCard({
         <Link
           href={`/providers/${provider.slug}`}
           onClick={(e: MouseEvent<HTMLAnchorElement>) => e.stopPropagation()}
+          aria-label={`View profile: ${provider.name}`}
           className="mt-1 inline-block py-2 text-xs font-semibold text-blue-deep"
         >
           {t.viewProfile}
@@ -268,7 +269,11 @@ function ProviderDetailModal({
         )}
 
         {provider.verified && provider.slug && (
-          <Link href={`/providers/${provider.slug}`} className="mt-5 inline-block text-sm font-semibold text-ink">
+          <Link
+            href={`/providers/${provider.slug}`}
+            aria-label={`Full profile: ${provider.name}`}
+            className="mt-5 inline-block text-sm font-semibold text-ink"
+          >
             Full profile →
           </Link>
         )}

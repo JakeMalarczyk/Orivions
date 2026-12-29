@@ -39,7 +39,9 @@ function Film() {
       preload="none"
       width={1920}
       height={1080}
-      poster="/films/one-form-poster.jpg"
+      // Largest element on mobile (LCP): 960px WebP, 20 KB instead of a 114 KB JPEG.
+      // page.tsx preloads the same URL with high priority; keep the two in sync.
+      poster="/films/one-form-poster.webp"
       aria-label="22-second video: one form instead of 20 emails"
       className="mx-auto mb-8 h-auto w-full max-w-md rounded-2xl border border-line"
     >

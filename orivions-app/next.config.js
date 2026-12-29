@@ -41,6 +41,15 @@ const nextConfig = {
         headers: securityHeaders,
       },
       {
+        // Vercel serves cached pages with "Access-Control-Allow-Origin: *". Pages need no
+        // cross-origin reads, so they name our own origin. Files meant for other sites and
+        // agents keep the open header: /api (mcp sets its own), llms*.txt, .well-known,
+        // sitemap, robots, feeds, OG images, icons and static assets.
+        source:
+          '/:path((?!api/|_next/|llms|\\.well-known/|sitemap|robots|blog/rss|feed|og|manifest|favicon|icon|apple|films/).*)',
+        headers: [{ key: 'Access-Control-Allow-Origin', value: 'https://orivions.com' }],
+      },
+      {
         // Generated social images: crawlable for link previews, but not worth indexing as pages.
         source: '/og',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],

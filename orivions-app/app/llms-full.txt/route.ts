@@ -55,6 +55,7 @@ Teams describe what they need in plain English and Smart Match (AI) suggests the
 
 - About (verification process, business model): ${SITE_URL}/about
 - How we verify providers: ${SITE_URL}/how-we-verify
+- Founding Providers (how service companies join, free profile, 10% success fee on completed work): ${SITE_URL}/founding-providers
 - Smart Match: ${SITE_URL}/smart-match
 - Solana smart contract audits: ${SITE_URL}/solana-smart-contract-audits
 - Solana development companies: ${SITE_URL}/solana-development-companies
