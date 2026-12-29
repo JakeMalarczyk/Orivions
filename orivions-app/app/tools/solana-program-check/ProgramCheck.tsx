@@ -124,7 +124,7 @@ export default function ProgramCheck() {
 
       <p className="mt-4 text-sm text-gray">
         <Link href="/research/solana-upgrade-authority" className="text-blue-deep">
-          43% of 710 verified Solana programs can be upgraded by a single key
+          44% of 690 verified Solana programs can be upgraded by a single key
         </Link>
         .
       </p>

@@ -47,7 +47,7 @@ export default async function ResearchPage({ params }: { params: Promise<{ slug:
       url,
       mainEntityOfPage: url,
       datePublished: isoDate(report.datePublished),
-      dateModified: isoDate(report.datePublished),
+      dateModified: isoDate(report.dateModified ?? report.datePublished),
       inLanguage: 'en',
       articleSection: 'Research',
       image: ogImageUrl(report.seoTitle, 'Research'),

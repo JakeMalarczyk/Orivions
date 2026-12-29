@@ -12,6 +12,8 @@ export interface Report {
   description: string;
   /** ISO date the report went live. */
   datePublished: string;
+  /** ISO date of the latest data update, when the report is refreshed. */
+  dateModified?: string;
   /** Link to a downloadable dataset, when there is one. */
   dataset?: { name: string; description: string; path: string; coverage: string };
   cta: { text: string; href: string; label: string };
@@ -20,10 +22,11 @@ export interface Report {
 export const REPORTS: Report[] = [
   {
     slug: 'solana-upgrade-authority',
-    seoTitle: 'Solana upgrade authority: 710 verified programs',
+    seoTitle: 'Solana upgrade authority: 690 verified programs',
     description:
-      'Of 710 verified Solana programs, 43% can be upgraded by a single key, 35% by a program address and 21% are immutable. Data, method and limits.',
+      'Of 690 verified Solana programs, 44% can be upgraded by a single key and 23% are immutable. In a month, none of 252 single-key programs moved to a multisig.',
     datePublished: '2026-12-03',
+    dateModified: '2026-12-29',
     cta: { text: 'Check the upgrade authority of any Solana program for free.', href: '/tools/solana-program-check?ref=research', label: 'Open the upgrade authority check' },
   },
   {

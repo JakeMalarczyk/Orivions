@@ -44,7 +44,7 @@ export default function PostPage() {
         informed users look at.
       </P>
       <P>
-        Of 710 verified Solana programs, 43% can be upgraded by a single key; see{' '}
+        Of 690 verified Solana programs, 44% can be upgraded by a single key, and in a month none of the single-key programs we track moved to a multisig; see{' '}
         <Link href="/research/solana-upgrade-authority" className="text-blue-deep">our scan</Link>.
       </P>
 
