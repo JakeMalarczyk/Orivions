@@ -23,6 +23,7 @@ const content: CategoryContent = {
     },
     {
       heading: 'What to check before you pick a provider',
+      body: 'Five things decide whether an endpoint holds up once real users arrive.',
       bullets: [
         ['Reliability and redundancy', 'ask how the provider handles outages and whether you can fail over to a second endpoint.'],
         ['Limits and pricing model', 'understand rate limits, how requests are counted and what happens when you exceed your plan.'],
