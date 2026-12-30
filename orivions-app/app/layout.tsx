@@ -33,7 +33,6 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://orivions.com';
 const SOCIAL_PROFILES = [
   'https://x.com/Orivions',
   'https://dev.to/orivions',
-  'https://github.com/JakeMalarczyk/Orivions',
   'https://www.linkedin.com/company/orivions',
 ];
 
