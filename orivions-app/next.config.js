@@ -32,7 +32,8 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true, // surfaces unsafe lifecycle patterns and side-effect bugs during development
-  experimental: { inlineCss: true }, // inline the small global CSS: halves first paint on slow connections
+  // inlineCss was removed 30.12.2026: it copied the whole stylesheet (about 40 KB) into every HTML and RSC file, which made
+  // each deployment about 77 MB (Hobby limit: 10 GB of deployments). Without it a deployment is about 30 MB. To restore: experimental: { inlineCss: true }.
   poweredByHeader: false, // don't advertise "X-Powered-By: Next.js" to potential attackers
   async headers() {
     return [
