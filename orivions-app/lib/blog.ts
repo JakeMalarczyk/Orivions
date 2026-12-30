@@ -815,7 +815,7 @@ export const POSTS: Post[] = [
     category: 'Guides',
     readingMinutes: 7,
     datePublished: '2026-10-17',
-    dateModified: '2026-11-28',
+    dateModified: '2026-12-30',
     tags: ['Guides', 'Security', 'Audits', 'Pricing'],
     faqs: [
       {
@@ -825,6 +825,14 @@ export const POSTS: Post[] = [
       {
         q: 'How much does a Solana smart contract audit cost?',
         a: 'It depends mostly on the size and complexity of the code in scope. Small, single-purpose programs start at around $5,000, while large DeFi protocols with several interacting programs can cost tens of thousands. Ask several verified auditors for a quote against the same frozen commit.',
+      },
+      {
+        q: 'How much does it cost to audit a smart contract?',
+        a: 'For a Solana program, about $5,500-10,000 for a simple 500-line program and $37,000-64,500 for a 3,000-line DeFi protocol by our calculator method, with the fix review included. The cost follows engineer-days, so code size, complexity and framework matter more than the chain name.',
+      },
+      {
+        q: 'What is the average Solana audit cost?',
+        a: 'There is no single average, because quotes follow the size and complexity of the code. Our calculator method gives about $5,500-10,000 for 500 lines, $12,000-21,000 for 1,500 lines and $37,000-64,500 for 3,000 lines. Use the calculator with your own line count and ask several auditors for a quote against the same frozen commit.',
       },
       {
         q: 'Why do audit quotes for the same project differ so much?',
