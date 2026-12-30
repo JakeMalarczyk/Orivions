@@ -71,10 +71,10 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // Provider catalog hidden on Kuba's request (28.11.2026); the page code stays.
+      // Provider catalog hidden on Jakub's request (28.11.2026); the page code stays.
       // Delete this entry to show /providers again (also restore its links, sitemap and llms entries).
       { source: '/providers', destination: '/', permanent: false },
-      // Founding Providers programme dropped (Kuba, 30.12.2026).
+      // Founding Providers programme dropped (Jakub, 30.12.2026).
       { source: '/founding-providers', destination: '/', permanent: true },
       // Unfinished pages removed (30.12.2026).
       { source: '/insights', destination: '/', permanent: true },
