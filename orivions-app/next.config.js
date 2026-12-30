@@ -32,8 +32,9 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true, // surfaces unsafe lifecycle patterns and side-effect bugs during development
-  // inlineCss was removed 30.12.2026: it copied the whole stylesheet (about 40 KB) into every HTML and RSC file, which made
-  // each deployment about 77 MB (Hobby limit: 10 GB of deployments). Without it a deployment is about 30 MB. To restore: experimental: { inlineCss: true }.
+  // Keep inlineCss: it gives Lighthouse mobile 99 on the home page (FCP 0.9 s). Without it FCP is 1.6 s and the score 95-96, but each
+  // deployment is about 30 MB instead of about 77 MB (tested 30.12.2026). Storage is managed by fewer deployments and by deleting old ones.
+  experimental: { inlineCss: true },
   poweredByHeader: false, // don't advertise "X-Powered-By: Next.js" to potential attackers
   async headers() {
     return [
