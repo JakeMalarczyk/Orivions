@@ -44,6 +44,14 @@ export const REPORTS: Report[] = [
     },
     cta: { text: 'Plan your own audit date, or get up to 3 comparable quotes.', href: '/solana-audit-quotes?ref=research-duration', label: 'Get audit quotes' },
   },
+  {
+    slug: 'solana-incidents-2026',
+    seoTitle: 'Solana incidents 2026: 27 incidents, $379M lost',
+    description:
+      'DeFiLlama lists 27 Solana incidents in 2026 with $379M lost. 94% of the money went through keys, upgrades and governance, not program logic bugs. Method and limits.',
+    datePublished: '2026-12-30',
+    cta: { text: 'Check who can upgrade your Solana program, and plan your audit date.', href: '/tools/solana-program-check?ref=research-incidents', label: 'Open the upgrade authority check' },
+  },
 ];
 
 export const reportBySlug = (slug: string) => REPORTS.find((r) => r.slug === slug);

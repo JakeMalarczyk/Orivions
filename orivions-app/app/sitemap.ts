@@ -49,6 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/research', updated: '2026-12-29', priority: 0.8, changeFrequency: 'monthly' as const },
     { path: '/research/solana-upgrade-authority', updated: '2026-12-29', priority: 0.9, changeFrequency: 'monthly' as const },
     { path: '/research/solana-audit-duration', updated: '2026-12-03', priority: 0.9, changeFrequency: 'monthly' as const },
+    { path: '/research/solana-incidents-2026', updated: '2026-12-30', priority: 0.9, changeFrequency: 'monthly' as const },
   ];
 
   const day = (d: string) => new Date(`${d}T00:00:00Z`);

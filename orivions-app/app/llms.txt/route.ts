@@ -57,6 +57,7 @@ Key facts:
 - [Orivions research](${SITE_URL}/research): original Solana data studies from Orivions with method, limits and downloadable data, starting with upgrade authority and audit duration.
 - [Who can change Solana programs? Upgrade authority across 690 verified programs](${SITE_URL}/research/solana-upgrade-authority): 44% of 690 verified Solana programs can be upgraded by a single key, 32% by a program address such as a multisig, 23% are immutable (29 December 2026). None of the 252 single-key programs present in both monthly scans moved to a multisig. Method, month-on-month change and limits included.
 - [How long do Solana audits really take? Data from 76 public audit reports](${SITE_URL}/research/solana-audit-duration): the review window had a median of 9.5 calendar days, half between 5 and 18 days. Method, limits and a CSV download: ${SITE_URL}/research/data/solana-audit-durations-2026-11.csv
+- [Solana incidents in 2026: 27 incidents, $379M lost](${SITE_URL}/research/solana-incidents-2026): 94% of the money lost in Solana-only incidents went through keys, upgrade authority and governance (6 incidents, $356.0M); program logic bugs were 12 incidents and $17.3M. Source DeFiLlama, method and limits included.
 
 ## For AI agents (MCP)
 

@@ -84,6 +84,15 @@ export interface VerifiedBuild {
   repoUrl?: string;
 }
 
+export interface AuditStatus {
+  checked: boolean;
+  found: boolean;
+  /** Public GitHub folder with audit reports, when one was found. */
+  folderUrl?: string;
+  /** Up to 8 report file names from that folder. */
+  reports?: { name: string; url: string }[];
+}
+
 export interface ProgramCheck {
   status: 'ok' | 'not-found' | 'not-a-program' | 'not-upgradeable' | 'error';
   address: string;
@@ -93,6 +102,7 @@ export interface ProgramCheck {
   lastDeployTime?: string;
   securityTxt?: SecurityTxt;
   verifiedBuild?: VerifiedBuild;
+  auditStatus?: AuditStatus;
   message?: string;
 }
 
@@ -193,6 +203,53 @@ async function readVerifiedBuild(address: string): Promise<VerifiedBuild> {
   }
 }
 
+
+// Looks for an "audits" folder (or audit report files in the root) in the public GitHub repo of the verified build.
+// This only shows what the team published in the repo. It is not a statement about whether the program was audited.
+interface GhItem {
+  name: string;
+  type: string;
+  html_url: string;
+}
+
+async function ghList(path: string): Promise<GhItem[] | null> {
+  const res = await fetch(`https://api.github.com/repos/${path}`, {
+    signal: AbortSignal.timeout(5000),
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'orivions-program-check' },
+    next: { revalidate: 21600 },
+  });
+  if (!res.ok) return null;
+  const j = (await res.json()) as unknown;
+  return Array.isArray(j) ? (j as GhItem[]) : null;
+}
+
+async function readAuditStatus(repoUrl: string | undefined): Promise<AuditStatus> {
+  const m = repoUrl?.match(/^https:\/\/github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+?)(?:\.git)?(?:[/?#]|$)/);
+  if (!m) return { checked: false, found: false };
+  const slug = `${m[1]}/${m[2]}`;
+  try {
+    const root = await ghList(`${slug}/contents`);
+    if (!root) return { checked: false, found: false };
+    const folder = root.find((i) => i.type === 'dir' && /^audits?$/i.test(i.name));
+    if (folder) {
+      const inside = await ghList(`${slug}/contents/${folder.name}`);
+      const reports = (inside ?? [])
+        .filter((i) => i.type === 'file' && /\.(pdf|md)$/i.test(i.name) && /^https:\/\/github\.com\//.test(i.html_url))
+        .slice(0, 8)
+        .map((i) => ({ name: i.name.slice(0, 100), url: i.html_url }));
+      return { checked: true, found: true, folderUrl: folder.html_url, reports: reports.length ? reports : undefined };
+    }
+    const files = root
+      .filter((i) => i.type === 'file' && /^(security[-_ ]?)?audit.*\.(pdf|md)$/i.test(i.name) && /^https:\/\/github\.com\//.test(i.html_url))
+      .slice(0, 8)
+      .map((i) => ({ name: i.name.slice(0, 100), url: i.html_url }));
+    if (files.length) return { checked: true, found: true, reports: files };
+    return { checked: true, found: false };
+  } catch {
+    return { checked: false, found: false };
+  }
+}
+
 // The extras (deploy date, security.txt, verified build) must never hold back the main answer:
 // the public RPC can be slow for them, and the API route is cut off after 30 seconds.
 function within<T>(ms: number, work: Promise<T>, fallback: T): Promise<T> {
@@ -244,8 +301,9 @@ export async function checkProgram(address: string): Promise<ProgramCheck> {
       within<SecurityTxt>(8000, readSecurityTxt(pd), { checked: false, found: false }),
       within<VerifiedBuild>(6000, readVerifiedBuild(address), { checked: false, verified: false }),
     ]);
+    const auditStatus = await within<AuditStatus>(7000, readAuditStatus(verifiedBuild.repoUrl), { checked: false, found: false });
     if (!hasAuthority) {
-      return { status: 'ok', address, authorityKind: 'immutable', lastDeploySlot: slot, lastDeployTime, securityTxt, verifiedBuild };
+      return { status: 'ok', address, authorityKind: 'immutable', lastDeploySlot: slot, lastDeployTime, securityTxt, verifiedBuild, auditStatus };
     }
     const authBytes = d.slice(13, 45);
     return {
@@ -257,6 +315,7 @@ export async function checkProgram(address: string): Promise<ProgramCheck> {
       lastDeployTime,
       securityTxt,
       verifiedBuild,
+      auditStatus,
     };
   } catch {
     return { status: 'error', address, message: 'The Solana network did not answer in time. Try again in a moment.' };

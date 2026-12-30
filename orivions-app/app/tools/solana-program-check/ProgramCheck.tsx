@@ -212,6 +212,38 @@ export default function ProgramCheck() {
                   </dd>
                 </>
               )}
+              {result.auditStatus && (
+                <>
+                  <dt className="font-semibold">Audit reports in repo</dt>
+                  <dd>
+                    {!result.auditStatus.checked ? (
+                      'Not checked: no public GitHub repo in the verified build, or GitHub did not answer'
+                    ) : result.auditStatus.found ? (
+                      <>
+                        Found{result.auditStatus.folderUrl ? ' an audits folder' : ' audit files'} in the public repo
+                        <span className="block text-xs text-gray">Published by the team. Orivions did not read or verify these reports.</span>
+                        {result.auditStatus.folderUrl && (
+                          <a href={result.auditStatus.folderUrl} target="_blank" rel="noopener nofollow" className="block break-all text-xs text-blue-deep">
+                            {result.auditStatus.folderUrl.replace(/^https:\/\//, '')}
+                          </a>
+                        )}
+                        {result.auditStatus.reports?.map((r) => (
+                          <a key={r.url} href={r.url} target="_blank" rel="noopener nofollow" className="block break-all text-xs text-blue-deep">
+                            {r.name}
+                          </a>
+                        ))}
+                      </>
+                    ) : (
+                      <>
+                        No audit folder or report file found in the repo. That does not mean the program was not audited.{' '}
+                        <Link href="/tools/solana-audit-cost-calculator" className="text-blue-deep">
+                          Estimate an audit cost
+                        </Link>
+                      </>
+                    )}
+                  </dd>
+                </>
+              )}
             </dl>
           </div>
 
