@@ -42,7 +42,7 @@ export const dynamic = 'force-dynamic';
 const SERVER = { name: 'orivions', title: 'Orivions', version: '1.0.0' };
 const PROTOCOLS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const INSTRUCTIONS =
-  'Orivions is the verified B2B marketplace for onchain teams (Solana first). Use these tools to estimate the cost and duration of a Solana audit or dApp build, look up Solana terms, find hiring guides, and list human-verified providers. Estimates are indicative ranges, not quotes.';
+  'Orivions is the verified B2B marketplace for onchain teams. Use these tools to estimate the cost and duration of a Solana audit or dApp build, look up Solana terms, find hiring guides, and list human-verified providers. Estimates are indicative ranges, not quotes.';
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
