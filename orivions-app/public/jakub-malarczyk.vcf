@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Malarczyk;Jakub;;;
+FN:Jakub Malarczyk
+ORG:Orivions
+TITLE:Founder & CEO
+EMAIL;TYPE=INTERNET,WORK:jakub@orivions.com
+URL:https://orivions.com
+URL;TYPE=X:https://x.com/Orivions
+X-SOCIALPROFILE;TYPE=telegram:https://t.me/Kubammm
+NOTE:Orivions is the verified B2B marketplace for onchain teams: human-verified auditors\, developers and agencies. Free for clients.
+END:VCARD

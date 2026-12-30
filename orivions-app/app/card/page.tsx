@@ -5,8 +5,8 @@ import { HERO_GLOW, HeroBackdrop } from '@/components/PageHero';
 // Digital business card, opened from the QR code on printed cards and the one-pager.
 // Not indexed: it exists for people who already met us.
 export const metadata: Metadata = {
-  title: 'Kuba Malarczyk, Orivions',
-  description: 'Kuba Malarczyk, founder and CEO of Orivions. Save the contact, send a brief or book a call.',
+  title: 'Jakub Malarczyk, Orivions',
+  description: 'Jakub Malarczyk, founder and CEO of Orivions. Save the contact, send a brief or book a call.',
   robots: { index: false, follow: false },
 };
 
@@ -23,7 +23,7 @@ export default function CardPage() {
       <HeroBackdrop />
       <div className="relative mx-auto max-w-md">
         <div className="text-xs font-semibold uppercase tracking-wider text-blue-light">Orivions</div>
-        <h1 className="mt-3 font-heading text-[34px] font-medium leading-tight tracking-tight">Kuba Malarczyk</h1>
+        <h1 className="mt-3 font-heading text-[34px] font-medium leading-tight tracking-tight">Jakub Malarczyk</h1>
         <p className="mt-1 text-white/70">Founder &amp; CEO, Orivions</p>
         <p className="mt-5 text-[15px] leading-relaxed text-white/70">
           Orivions helps onchain teams find auditors, developers and agencies that a person has checked first. Free for
@@ -32,7 +32,7 @@ export default function CardPage() {
 
         <div className="mt-7 flex flex-col gap-3">
           <a
-            href="/kuba-malarczyk.vcf"
+            href="/jakub-malarczyk.vcf"
             download
             className="rounded-lg bg-white px-6 py-3.5 text-center text-sm font-semibold text-ink shadow-[0_8px_30px_-12px_rgb(var(--c-blue-light)/0.6)]"
           >
