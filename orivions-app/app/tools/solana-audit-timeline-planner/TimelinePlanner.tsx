@@ -152,7 +152,7 @@ export default function TimelinePlanner() {
             data-cta="audit-quotes-timeline"
             className="mt-5 block rounded-xl bg-white px-5 py-3 whitespace-nowrap text-center text-sm font-semibold text-ink"
           >
-            Get 3 audit quotes in 72 h →
+            Get 3 audit quotes in 48 h →
           </Link>
         </div>
       </div>

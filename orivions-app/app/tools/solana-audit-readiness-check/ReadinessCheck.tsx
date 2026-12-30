@@ -188,7 +188,7 @@ export default function ReadinessCheck() {
             data-cta="audit-quotes-readiness"
             className="mt-6 block rounded-xl bg-white px-5 py-3 whitespace-nowrap text-center text-sm font-semibold text-ink"
           >
-            Get 3 audit quotes in 72 h →
+            Get 3 audit quotes in 48 h →
           </Link>
           <p className="mt-3 text-center text-xs text-white/70">Free for teams. Your answers stay in your browser unless you ask us to email the result.</p>
         </div>

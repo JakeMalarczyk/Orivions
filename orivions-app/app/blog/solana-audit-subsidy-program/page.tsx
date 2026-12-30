@@ -32,7 +32,7 @@ export default function PostPage() {
       ]}
       cta={{
         title: 'Need quotes before you apply?',
-        text: 'Send your scope once. We pass the same brief to up to three verified audit firms and you get comparable quotes, usually within 72 hours. Free for teams.',
+        text: 'Send your scope once. We pass the same brief to up to three verified audit firms and you get comparable quotes, usually within 48 hours. Free for teams.',
         href: '/solana-audit-quotes?ref=subsidy-guide',
         label: 'Get audit quotes →',
       }}
@@ -102,7 +102,7 @@ export default function PostPage() {
         <Link href="/solana-audit-quotes?ref=subsidy-guide" className="text-blue-deep">
           comparable Solana audit quotes
         </Link>
-        , usually within 72 hours, free for your team. Ask each firm whether it takes part in a
+        , usually within 48 hours, free for your team. Ask each firm whether it takes part in a
         subsidy program you plan to apply to.
       </P>
 

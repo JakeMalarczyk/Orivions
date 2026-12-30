@@ -31,7 +31,7 @@ export default function PostPage() {
       ]}
       cta={{
         title: 'Turn the estimate into real quotes',
-        text: 'Send your scope once. Up to three verified audit firms quote the same brief, usually within 72 hours, with a start within 2 weeks for small programs. Free for teams.',
+        text: 'Send your scope once. Up to three verified audit firms quote the same brief, usually within 48 hours, with a start within 2 weeks for small programs. Free for teams.',
         href: '/solana-audit-quotes?ref=cost-guide',
         label: 'Get audit quotes →',
       }}

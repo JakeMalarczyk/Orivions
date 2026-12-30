@@ -13,12 +13,12 @@ import { SITE_URL, ogImageUrl } from '@/lib/blog';
 // in the admin inbox and the Telegram alert like every other request.
 
 const PATH = '/solana-audit-quotes';
-const TITLE = 'Small Solana audit: 3 quotes in 72 hours, start within 2 weeks';
+const TITLE = 'Small Solana audit: 3 quotes in 48 hours, start within 2 weeks';
 const DESCRIPTION =
-  'Solana program under 2,000 lines? Send your scope once and get up to 3 quotes from verified audit firms in 72 hours, start within 2 weeks. Free.';
+  'Solana program under 2,000 lines? Send your scope once and get up to 3 quotes from verified audit firms in 48 hours, start within 2 weeks. Free.';
 
 export const metadata: Metadata = {
-  title: 'Small Solana Audit: 3 Quotes in 72 Hours',
+  title: 'Small Solana Audit: 3 Quotes in 48 Hours',
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: {
@@ -75,15 +75,15 @@ const FAQS = [
   },
   {
     q: 'Can you promise a start within 2 weeks?',
-    a: 'For small programs with a frozen commit we work with firms that can usually start within 2 weeks. If none of them can start in your window, we tell you within 72 hours, so you can plan around it.',
+    a: 'For small programs with a frozen commit we work with firms that can usually start within 2 weeks. If none of them can start in your window, we tell you within 48 hours, so you can plan around it.',
   },
   {
     q: 'Is it really free?',
     a: 'Yes, for your team. You never pay Orivions. You agree price and terms directly with the audit firm you choose.',
   },
   {
-    q: 'What does 72 hours mean?',
-    a: 'We aim to get quotes back to you within 72 hours on business days after we have your scope. If a firm needs a call or more detail first, or cannot take the work in your window, we tell you that within the same time.',
+    q: 'What does 48 hours mean?',
+    a: 'We aim to get quotes back to you within 48 hours on business days after we have your scope. If a firm needs a call or more detail first, or cannot take the work in your window, we tell you that within the same time.',
   },
   {
     q: 'Which firms receive my brief?',
@@ -132,7 +132,7 @@ export default function AuditQuotesPage() {
       <PageHero
         eyebrow="For Solana teams"
         title={TITLE}
-        lede="Launching a Solana program under about 2,000 lines of Rust? Large audit firms often quote a start date months away. Send your scope once: we brief up to three verified audit firms that take small programs, and you get comparable quotes in 72 hours with a start within 2 weeks. Free for teams, no obligation."
+        lede="Launching a Solana program under about 2,000 lines of Rust? Large audit firms often quote a start date months away. Send your scope once: we brief up to three verified audit firms that take small programs, and you get comparable quotes in 48 hours with a start within 2 weeks. Free for teams, no obligation."
       />
       <div className="mx-auto max-w-5xl px-5 pb-20 pt-10 md:px-8">
         <div className="grid gap-4 md:grid-cols-3">
@@ -153,7 +153,7 @@ export default function AuditQuotesPage() {
                 source="audit-quotes"
                 examples={EXAMPLES}
                 title="Request audit quotes"
-                text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 72 hours on business days."
+                text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 48 hours on business days."
               />
             }
           >
@@ -161,7 +161,7 @@ export default function AuditQuotesPage() {
               source="audit-quotes"
               examples={EXAMPLES}
               title="Request audit quotes"
-              text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 72 hours on business days."
+              text="Tell us what is in scope and when you want to launch. A person at Orivions replies by email, and quotes follow within 48 hours on business days."
             />
           </Suspense>
         </div>

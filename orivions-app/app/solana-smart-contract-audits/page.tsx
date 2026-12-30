@@ -4,7 +4,7 @@ import CategoryPage, { type CategoryContent } from '@/components/CategoryPage';
 export const metadata: Metadata = {
   title: 'Solana Smart Contract Audit Firms: Get 3 Quotes',
   description:
-    'Find a Solana smart contract auditor: what an audit covers, how to choose a firm, and up to 3 comparable quotes from vetted audit firms in 72 hours, free.',
+    'Find a Solana smart contract auditor: what an audit covers, how to choose a firm, and up to 3 comparable quotes from vetted audit firms in 48 hours, free.',
   alternates: { canonical: '/solana-smart-contract-audits' },
 };
 
@@ -14,7 +14,7 @@ const content: CategoryContent = {
   breadcrumbLabel: 'Solana Smart Contract Audits',
   h1: 'Solana Smart Contract Audits',
   lede: 'Verified auditors for Solana programs, from small Anchor-based projects to large-scale DeFi protocols. Compare providers, see indicative pricing, and contact them directly. Free to search.',
-  ctaPrimary: 'Get up to 3 audit quotes in 72 hours',
+  ctaPrimary: 'Get up to 3 audit quotes in 48 hours',
   ctaHref: '/solana-audit-quotes?ref=audits-category',
   sections: [
     {

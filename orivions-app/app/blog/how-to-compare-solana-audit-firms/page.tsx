@@ -42,7 +42,7 @@ export default function PostPage() {
       ]}
       cta={{
         title: 'Compare real quotes on the same scope',
-        text: 'Send your scope once. Up to three verified audit firms quote the same brief, usually within 72 hours. Free for teams.',
+        text: 'Send your scope once. Up to three verified audit firms quote the same brief, usually within 48 hours. Free for teams.',
         href: '/solana-audit-quotes?ref=compare-guide',
         label: 'Get audit quotes →',
       }}
