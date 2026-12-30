@@ -42,15 +42,9 @@ export default function HeroCtas() {
         </button>
         <button
           onClick={() => trackAndGo('Hero CTA: Audit quotes', '/solana-audit-quotes')}
-          className="rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:border-white"
+          className="px-2 py-3 text-sm font-medium text-white/80 underline underline-offset-4 transition hover:text-white"
         >
           Get 3 audit quotes in 72 h
-        </button>
-        <button
-          onClick={() => trackAndGo('Hero CTA: Join as provider', '/login?signup=provider')}
-          className="px-2 py-3 text-sm font-medium text-white/70 underline-offset-4 transition hover:text-white hover:underline"
-        >
-          Join as a provider
         </button>
       </div>
       <p className="mt-4 text-sm text-white/70">

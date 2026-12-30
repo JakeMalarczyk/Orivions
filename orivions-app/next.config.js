@@ -74,6 +74,17 @@ const nextConfig = {
       // Provider catalog hidden on Kuba's request (28.11.2026); the page code stays.
       // Delete this entry to show /providers again (also restore its links, sitemap and llms entries).
       { source: '/providers', destination: '/', permanent: false },
+      // Founding Providers programme dropped (Kuba, 30.12.2026).
+      { source: '/founding-providers', destination: '/', permanent: true },
+      // Unfinished pages removed (30.12.2026).
+      { source: '/insights', destination: '/', permanent: true },
+      { source: '/ai-proposal-generator', destination: '/', permanent: true },
+      // Offer pages with no verified provider behind them (30.12.2026): their traffic goes to Smart Match
+      // or to the matching category page. Code removed; it stays in git history.
+      { source: '/crypto-market-maker-offers', destination: '/smart-match', permanent: true },
+      { source: '/token-launch-package', destination: '/smart-match', permanent: true },
+      { source: '/solana-rpc-provider-match', destination: '/solana-infrastructure-providers', permanent: true },
+      { source: '/token-launch-legal-review', destination: '/solana-legal-compliance-firms', permanent: true },
       // One checker page only: the upgrade authority checker lives at /tools/solana-program-check.
       { source: '/tools/solana-upgrade-authority-checker', destination: '/tools/solana-program-check', permanent: true },
     ];

@@ -154,11 +154,6 @@ export default async function ProviderProfilePage({ params }: { params: Promise<
         <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white">
           ✓ Verified on Orivions
         </span>
-        {provider.founding_provider && (
-          <span className="rounded-full border border-blue-light/40 bg-blue-light/10 px-3 py-1 text-xs font-semibold text-blue-light">
-            ★ Founding Provider
-          </span>
-        )}
       </PageHero>
       <div className="mx-auto max-w-4xl px-8 pb-20 pt-10">
         <div className="grid gap-8 md:grid-cols-[1.5fr_1fr]">

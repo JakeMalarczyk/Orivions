@@ -2,7 +2,7 @@ import { ldJson } from '@/lib/jsonLd';
 import { Suspense } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '@/components/PageHero';
+import PageHero, { HERO_PRIMARY } from '@/components/PageHero';
 import CategoryProviders from '@/components/CategoryProviders';
 import VerifiedProviderLinks from '@/components/VerifiedProviderLinks';
 import { SITE_URL, sortedPosts } from '@/lib/blog';
@@ -119,9 +119,6 @@ export default function CategoryPage({ content }: { content: CategoryContent }) 
       >
         <Link href={ctaHref} className={HERO_PRIMARY}>
           {ctaPrimary}
-        </Link>
-        <Link href="/founding-providers" className={HERO_SECONDARY}>
-          Join as a provider
         </Link>
       </PageHero>
 

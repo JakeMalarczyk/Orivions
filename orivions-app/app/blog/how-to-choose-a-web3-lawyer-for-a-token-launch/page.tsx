@@ -32,10 +32,10 @@ export default function PostPage() {
         'Walk away from guaranteed outcomes and from anyone who will not name who does the work.',
       ]}
       cta={{
-        title: 'Get matched with a crypto lawyer',
-        text: 'Send your launch plan and the countries you operate in. We introduce verified crypto lawyers who fit your jurisdiction and timeline. Free for teams.',
-        href: '/token-launch-legal-review?ref=lawyer-guide',
-        label: 'Get matched →',
+        title: 'Tell us what you need',
+        text: 'Describe the project in a few sentences. Our team replies with a short list when a verified provider fits. Free for teams.',
+        href: '/smart-match?ref=lawyer-guide',
+        label: 'Describe your project →',
       }}
     >
       <P>

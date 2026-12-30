@@ -120,10 +120,6 @@ export default function PostPage() {
         For indicative pricing and a list of verified security firms, see{' '}
         <Link href="/solana-smart-contract-audits" className="text-blue-deep">
           Solana smart contract audits
-        </Link>{' '}
-        and the live data on{' '}
-        <Link href="/insights" className="text-blue-deep">
-          Insights
         </Link>
         .
       </P>

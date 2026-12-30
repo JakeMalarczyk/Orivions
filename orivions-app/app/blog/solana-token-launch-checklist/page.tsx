@@ -32,10 +32,10 @@ export default function PostPage() {
         'Audit every custom program around the token, and get legal advice for your jurisdictions.',
       ]}
       cta={{
-        title: 'One brief for your whole launch',
-        text: 'Audit, market maker, legal, tokenomics and marketing: send your plan once and we introduce verified providers in the right order. Free for teams.',
-        href: '/token-launch-package?ref=launch-checklist',
-        label: 'Send your plan →',
+        title: 'Tell us what you need',
+        text: 'Describe the project in a few sentences. Our team replies with a short list when a verified provider fits. Free for teams.',
+        href: '/smart-match?ref=launch-checklist',
+        label: 'Describe your project →',
       }}
     >
       <P>

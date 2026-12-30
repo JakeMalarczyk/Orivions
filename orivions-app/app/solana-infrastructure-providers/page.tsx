@@ -14,8 +14,8 @@ const content: CategoryContent = {
   breadcrumbLabel: 'Solana Infrastructure Providers',
   h1: 'Solana Infrastructure Providers',
   lede: 'Companies that run the plumbing behind Solana apps: RPC and node services, data and indexing, validators and DevOps support. What they deliver, what to check and the red flags to watch for. Free for clients.',
-  ctaPrimary: 'Compare RPC offers for your load',
-  ctaHref: '/solana-rpc-provider-match?ref=infra-category',
+  ctaPrimary: 'Describe your project',
+  ctaHref: '/smart-match?ref=infra-category',
   sections: [
     {
       heading: 'What counts as Solana infrastructure?',

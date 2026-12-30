@@ -12,10 +12,6 @@ const OFFERS: { source: string; label: string; path: string }[] = [
   { source: 'audit-quotes', label: 'Small Solana audit quotes', path: '/solana-audit-quotes' },
   { source: 'audit-fixes', label: 'Audit fixes and multisig', path: '/solana-audit-fixes' },
   { source: 'dapp-quotes', label: 'dApp development quotes', path: '/solana-dapp-development-quotes' },
-  { source: 'rpc-match', label: 'RPC provider match', path: '/solana-rpc-provider-match' },
-  { source: 'market-maker-offers', label: 'Market maker offers', path: '/crypto-market-maker-offers' },
-  { source: 'token-launch-package', label: 'Token launch package', path: '/token-launch-package' },
-  { source: 'token-legal-review', label: 'Token launch legal review', path: '/token-launch-legal-review' },
 ];
 
 const DAY = 86_400_000;

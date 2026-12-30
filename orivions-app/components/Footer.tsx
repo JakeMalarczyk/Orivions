@@ -5,18 +5,6 @@ import Logo from './Logo';
 // best guides one click from every page.
 const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: 'Services',
-    links: [
-      { href: '/solana-audit-quotes', label: 'Small audit quotes' },
-      { href: '/solana-audit-fixes', label: 'Audit fixes and multisig' },
-      { href: '/solana-dapp-development-quotes', label: 'dApp development quotes' },
-      { href: '/solana-rpc-provider-match', label: 'RPC provider match' },
-      { href: '/crypto-market-maker-offers', label: 'Market maker offers' },
-      { href: '/token-launch-legal-review', label: 'Token launch legal review' },
-      { href: '/token-launch-package', label: 'Token launch package' },
-    ],
-  },
-  {
     title: 'Find',
     links: [
       { href: '/smart-match', label: 'Smart Match' },
@@ -31,24 +19,18 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
     title: 'Tools',
     links: [
       { href: '/tools/solana-audit-cost-calculator', label: 'Audit cost calculator' },
-      { href: '/tools/solana-audit-readiness-check', label: 'Audit readiness check' },
-      { href: '/tools/solana-audit-timeline-planner', label: 'Audit timeline planner' },
-      { href: '/tools/solana-launch-planner', label: 'Launch planner' },
-      { href: '/tools/solana-dapp-cost-calculator', label: 'dApp cost calculator' },
       { href: '/tools/solana-program-check', label: 'Upgrade authority check' },
-      { href: '/tools/solana-token-check', label: 'Token check' },
-      { href: '/solana-glossary', label: 'Glossary' },
+      { href: '/tools/solana-launch-planner', label: 'Launch planner' },
+      { href: '/tools', label: 'All tools' },
     ],
   },
   {
-    title: 'Guides',
+    title: 'Read',
     links: [
       { href: '/blog/how-to-choose-a-solana-smart-contract-auditor', label: 'Choose an auditor' },
-      { href: '/blog/how-to-hire-a-solana-development-company', label: 'Hire a dev team' },
-      { href: '/blog/how-long-does-a-solana-audit-take', label: 'How long an audit takes' },
       { href: '/blog/solana-smart-contract-audit-cost', label: 'What an audit costs' },
-      { href: '/blog/how-to-evaluate-a-crypto-market-maker', label: 'Evaluate a market maker' },
       { href: '/research', label: 'Research and data' },
+      { href: '/solana-glossary', label: 'Glossary' },
       { href: '/blog', label: 'All guides' },
     ],
   },
@@ -57,10 +39,10 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
     links: [
       { href: '/about', label: 'About' },
       { href: '/how-we-verify', label: 'How we verify' },
-      { href: '/newsletter', label: 'Newsletter' },
       { href: '/contact', label: 'Contact' },
       { href: '/terms', label: 'Terms' },
       { href: '/privacy', label: 'Privacy' },
+      { href: '/login', label: 'Log in' },
     ],
   },
 ];
@@ -77,7 +59,7 @@ export default function Footer() {
           </Link>
           <p className="mt-3 text-xs text-gray-soft">© 2026 Orivions</p>
         </div>
-        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 text-[13px] sm:grid-cols-3 lg:grid-cols-5">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-8 text-[13px] sm:grid-cols-2 lg:grid-cols-4">
           {GROUPS.map(({ title, links }) => (
             <div key={title}>
               <div className="text-xs font-semibold uppercase tracking-wider text-gray-soft">{title}</div>

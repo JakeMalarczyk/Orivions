@@ -71,9 +71,7 @@ export default function PostPage() {
       <P>
         Pricing depends on scope. A single campaign push often starts around $2,000-5,000, while
         ongoing growth or community management retainers commonly run $3,000-10,000 or more per
-        month. KOL budgets are usually on top of the agency fee. Live, indicative ranges from
-        verified providers are on the{' '}
-        <Link href="/insights" className="text-blue-deep">insights page</Link>.
+        month. KOL budgets are usually on top of the agency fee.
       </P>
 
       <H2>How to structure the contract</H2>

@@ -7,13 +7,11 @@ import MobileMenu from './MobileMenu';
 const NAV_LINKS = [
   { href: '/tools', label: 'Tools' },
   { href: '/blog', label: 'Blog' },
-  { href: '/login', label: 'Log in' },
 ] as const;
 
 const MOBILE_LINKS = [
-  { href: '/solana-audit-quotes', label: 'Get audit quotes' },
   ...NAV_LINKS,
-  { href: '/founding-providers', label: 'Join as a provider' },
+  { href: '/solana-audit-quotes', label: 'Small audit quotes' },
 ] as const;
 
 export default function Header() {
@@ -30,16 +28,6 @@ export default function Header() {
               {label}
             </Link>
           ))}
-          <Link href="/founding-providers" className="hidden text-sm font-medium text-gray hover:text-blue-deep lg:inline">
-            Join as a provider
-          </Link>
-          <Link
-            href="/solana-audit-quotes"
-            data-cta="audit-quotes-header"
-            className="rounded-lg border border-ink px-4 py-2 text-sm font-semibold text-ink hover:border-blue-deep hover:text-blue-deep"
-          >
-            Get audit quotes
-          </Link>
           <Link
             href="/smart-match"
             className="rounded-lg bg-ink px-4 py-2 text-sm font-semibold text-white hover:bg-blue-deep"

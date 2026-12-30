@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
-import PageHero, { HERO_PRIMARY, HERO_SECONDARY } from '@/components/PageHero';
+import PageHero, { HERO_PRIMARY } from '@/components/PageHero';
 import { SITE_URL, ogImageUrl } from '@/lib/blog';
 
 const DESCRIPTION =
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 const FACTS: [string, string][] = [
   ['What it is', 'A B2B marketplace where onchain teams find and hire human-verified auditors, developers and agencies.'],
   ['Categories', 'Smart contract audits, development, marketing and growth, and more.'],
-  ['Who it is for', 'Funded Solana projects hiring outside help, and service companies looking for Solana clients.'],
+  ['Who it is for', 'Onchain teams hiring outside help for audits, development and growth. Guides and tools currently cover Solana.'],
   ['Price for clients', 'Free. Searching, matching and contacting providers costs nothing.'],
   ['Price for providers', 'A flat 10% success fee on completed engagements. No subscriptions, no listing fees.'],
   ['Matching', 'Smart Match (AI) suggests the 1 to 3 best-fitting verified providers, with a reason for each.'],
@@ -44,7 +44,7 @@ const PRINCIPLES: [string, string][] = [
 
 const CLIENT_STEPS: [string, string][] = [
   ['Describe what you need', 'In plain English: what you are building, timeline and budget. No account required.'],
-  ['Get matched', 'Smart Match suggests up to three verified providers and explains why each fits.'],
+  ['Get matched', 'Our team picks up to three verified providers and explains why each fits.'],
   ['Talk directly', 'Contact providers yourself, compare proposals and agree milestones. Orivions stays free for you.'],
 ];
 
@@ -131,13 +131,10 @@ export default function AboutPage() {
         narrow
         eyebrow="The verified B2B marketplace for onchain teams"
         title="About Orivions: who we are and how we verify providers"
-        lede="Orivions helps onchain teams find auditors, developers and growth partners they can actually trust. Describe what you need, and Smart Match suggests the best-fitting providers, each checked by a person before being marked Verified."
+        lede="Orivions helps onchain teams find auditors, developers and growth partners they can actually trust. Describe what you need, and our team hand-picks a short list of providers that fit, each checked by a person before being marked Verified."
       >
         <Link href="/smart-match" className={HERO_PRIMARY}>
           Find a provider
-        </Link>
-        <Link href="/founding-providers" className={HERO_SECONDARY}>
-          List your company
         </Link>
       </PageHero>
       <div className="mx-auto max-w-3xl px-8 pb-12 pt-12">
@@ -233,7 +230,7 @@ export default function AboutPage() {
           ))}
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-2">
+        <div className="mt-14 grid gap-4">
           <div className="rounded-2xl bg-ink p-7 text-white">
             <h2 className="font-heading text-xl font-semibold">Hiring on Solana?</h2>
             <p className="mt-2 text-sm text-white/70">
@@ -241,16 +238,6 @@ export default function AboutPage() {
             </p>
             <Link href="/smart-match" className="mt-4 inline-block rounded-xl bg-white px-6 py-3 text-sm font-semibold text-ink">
               Try Smart Match →
-            </Link>
-          </div>
-          <div className="rounded-2xl border border-line bg-bg-soft p-7">
-            <h2 className="font-heading text-xl font-semibold">Offer services to Solana teams?</h2>
-            <p className="mt-2 text-sm text-gray">
-              Create a free profile, get verified and receive matching requests. Pay only on
-              completed work.
-            </p>
-            <Link href="/login" className="mt-4 inline-block rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white">
-              List your company →
             </Link>
           </div>
         </div>

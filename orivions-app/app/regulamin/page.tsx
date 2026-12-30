@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: 'Regulamin',
   description: 'Regulamin platformy Orivions: konta, weryfikacja Dostawców, opłata success fee 10%, odpowiedzialność i spory.',
   alternates: { canonical: '/regulamin' },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 export default function Page() {

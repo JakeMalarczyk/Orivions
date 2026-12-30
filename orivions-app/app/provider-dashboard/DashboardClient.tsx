@@ -114,13 +114,6 @@ export default function DashboardClient() {
               )}
             </button>
           ))}
-          <Link
-            href="/ai-proposal-generator"
-            className="mt-1 flex items-center rounded-lg px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white"
-          >
-            AI Proposal Generator
-            <span className="ml-auto rounded-full bg-blue-light/20 px-1.5 py-0.5 text-xs font-bold text-blue-light">AI</span>
-          </Link>
         </nav>
         <Link href="/login" className="relative px-3 py-2 text-xs text-white/70 hover:text-white">
           ← Log out
@@ -197,7 +190,7 @@ function OverviewPanel({
             </span>
           </div>
           <p className="mt-0.5 text-xs text-gray-soft">
-            Verified providers get the badge and are listed first in the directory. The first 20 also get the Founding Provider badge.
+            Verified providers get the badge and are listed first in the directory.
           </p>
           <ol className="mt-4 space-y-2.5">
             {steps.map((st, i) => (

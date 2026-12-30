@@ -30,10 +30,10 @@ export default function PostPage() {
         'Use two providers, keep API keys out of the frontend, and test the failover.',
       ]}
       cta={{
-        title: 'Compare RPC offers for your load',
-        text: 'Send your expected load once and compare offers from verified infrastructure providers on the same terms. Free for teams.',
-        href: '/solana-rpc-provider-match?ref=rpc-guide',
-        label: 'Compare offers →',
+        title: 'Tell us what you need',
+        text: 'Describe the project in a few sentences. Our team replies with a short list when a verified provider fits. Free for teams.',
+        href: '/smart-match?ref=rpc-guide',
+        label: 'Describe your project →',
       }}
     >
       <P>

@@ -4,7 +4,6 @@ import { useEffect, useState, type KeyboardEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase, type Company } from '@/lib/supabase';
 import ConciergeForm from '@/components/ConciergeForm';
-import { FoundingProviderCard } from '@/components/EarlyAccess';
 import { isDirectoryOpen } from '@/lib/directory';
 
 function providerHref(p: Company): string {
@@ -43,11 +42,10 @@ export default function CategoryProviders({ category }: { category: string }) {
     return (
       <div className="mt-4 space-y-4">
         <p className="text-sm text-gray">
-          Our founding cohort of verified {category.toLowerCase()} providers is being onboarded. Send
-          your brief and our team will hand-pick a shortlist for you, usually within two business days.
+          We verify {category.toLowerCase()} providers one by one. Send your brief and our team will
+          hand-pick a shortlist for you, usually within two business days.
         </p>
         <ConciergeForm need="" source={`category:${category}`} />
-        <FoundingProviderCard compact />
       </div>
     );
   }

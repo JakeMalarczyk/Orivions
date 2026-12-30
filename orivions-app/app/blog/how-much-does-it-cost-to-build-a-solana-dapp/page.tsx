@@ -71,9 +71,7 @@ export default function PostPage() {
         basic interface, might start around $3,000-5,500. A full protocol with several programs, a
         production frontend and integrations with other protocols commonly runs $20,000 or more,
         before the audit. For a range based on your own scope, try our free{' '}
-        <Link href="/tools/solana-dapp-cost-calculator" className="text-blue-deep">Solana dApp cost calculator</Link>;
-        live, indicative pricing from verified providers is on the{' '}
-        <Link href="/insights" className="text-blue-deep">insights page</Link>.
+        <Link href="/tools/solana-dapp-cost-calculator" className="text-blue-deep">Solana dApp cost calculator</Link>.
       </P>
 
       <H2>Where the money goes</H2>

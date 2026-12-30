@@ -22,7 +22,7 @@ const FAQS: [string, string][] = [
   ],
   [
     'What does "verified" mean on Orivions?',
-    'A person at Orivions has checked the provider: real company, real portfolio and services, transparent price ranges. No paid placements: ranking and matches are never for sale.',
+    'A person at Orivions has run four checks on the provider: the company is real, at least one portfolio project is confirmed by a source the provider does not control, a past client confirms the work, and we talk to the team for 15 minutes. No paid placements: ranking and matches are never for sale.',
   ],
 ];
 
@@ -30,22 +30,6 @@ const STEPS: [string, string][] = [
   ['Describe the project', 'Say what you are building, your stage, budget and timeline. A few plain sentences are enough. No account, no RFQ form.'],
   ['Get a shortlist with reasons', 'A person at Orivions picks up to three verified providers and writes why each one fits your scope. Early access means every shortlist is hand-checked.'],
   ['Talk to them directly', 'Message the providers you like, compare proposals and agree scope and milestones in writing. Orivions takes no commission from you.'],
-];
-
-const FOR_TEAMS: [string, string][] = [
-  ['Verified by a person', 'Real company, confirmed portfolio, a client reference and a call. No paid placements, ever.'],
-  ['A short list with reasons', 'Up to three providers that fit, each with a specific reason. No scrolling through hundreds of profiles.'],
-  ['Free for teams', 'Searching, matching and contacting providers costs nothing, and we take no cut from you.'],
-  ['Prices before calls', 'Providers state indicative ranges. Free calculators estimate an audit or a dApp build before you ask for quotes.'],
-  ['Guides that help you buy', 'Checklists, a brief template, audit timelines and a Solana glossary, written to make you a sharper client.'],
-  ['Direct line to the provider', 'You talk to the team that will do the work. Agree scope, milestones and ownership in writing.'],
-];
-
-const FOR_PROVIDERS: [string, string][] = [
-  ['Verified badge', 'Four checks, decided within 48 hours of receiving what we need. Free, and it cannot be bought.'],
-  ['Briefs that match', 'Teams describe their project and we route it to the providers who fit, instead of a cold-DM lottery.'],
-  ['Pay only on completed work', 'A flat 10% success fee. No subscription, no listing fee, no placement fee.'],
-  ['Direct line to clients', 'Teams message you directly. You agree scope, milestones and price with them in writing.'],
 ];
 
 const CHECKS: [string, string][] = [
@@ -118,11 +102,8 @@ export default function HomePage() {
                     >
                       Get a shortlist
                     </Link>
-                    <Link href="/solana-audit-quotes" className="rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white">
+                    <Link href="/solana-audit-quotes" className="px-2 py-3 text-sm font-medium text-white/80 underline underline-offset-4">
                       Get 3 audit quotes in 72 h
-                    </Link>
-                    <Link href="/login?signup=provider" className="px-2 py-3 text-sm font-medium text-white/70">
-                      Join as a provider
                     </Link>
                   </div>
                   <p className="mt-4 text-sm text-white/70">
@@ -190,26 +171,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="teams" className="bg-bg-soft px-8 py-20">
-        <div className="mx-auto max-w-6xl">
-          <div className="max-w-2xl">
-            <div className="text-xs font-semibold uppercase tracking-wider text-blue-deep">For teams</div>
-            <h2 className="mt-3 font-heading text-3xl font-medium tracking-tight md:text-4xl">
-              Everything you need to hire well, none of the noise.
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
-            {FOR_TEAMS.map(([title, desc]) => (
-              <div key={title} className="bg-white p-7">
-                <div aria-hidden className="h-1 w-8 rounded-full bg-gradient-to-r from-blue-deep to-blue-light" />
-                <h3 className="mt-5 font-heading text-xl font-medium">{title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-gray">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section
         id="verified"
         className="bg-ink px-8 py-20 text-white [background-image:radial-gradient(60%_80%_at_85%_0%,rgb(var(--c-blue-light)/0.22),transparent_70%),radial-gradient(50%_70%_at_0%_100%,rgb(var(--c-blue-deep)/0.35),transparent_70%)]"
@@ -246,34 +207,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="providers" className="px-8 py-20">
-        <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-blue-deep">For providers</div>
-            <h2 className="mt-3 font-heading text-3xl font-medium tracking-tight md:text-4xl">
-              Win work from teams that already know what they need.
-            </h2>
-            <p className="mt-4 max-w-sm text-gray">
-              Free to list. You pay 10% only when an engagement is completed.
-            </p>
-            <Link
-              href="/login?signup=provider"
-              className="mt-7 inline-block rounded-lg bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-deep"
-            >
-              List your company
-            </Link>
-          </div>
-          <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-            {FOR_PROVIDERS.map(([title, desc]) => (
-              <div key={title} className="border-t border-line pt-4">
-                <dt className="font-heading text-xl font-medium">{title}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-gray">{desc}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
       <section id="resources" className="bg-bg-soft px-8 py-20">
         <div className="mx-auto max-w-6xl">
           <h2 className="font-heading text-3xl font-medium tracking-tight md:text-4xl">Useful before you hire</h2>
@@ -290,19 +223,13 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section id="start" className="px-8 py-20">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="font-heading text-3xl font-medium tracking-tight md:text-4xl">Where to start</h2>
-          <ul className="mt-8 divide-y divide-line border-y border-line">
+          <ul className="mt-10 divide-y divide-line border-y border-line">
             {CATEGORIES.map(([href, name, desc]) => (
               <li key={href}>
-                <Link href={href} className="group flex items-center justify-between gap-6 py-6">
+                <Link href={href} className="group flex items-center justify-between gap-6 py-5">
                   <div>
-                    <div className="font-heading text-2xl font-medium">{name}</div>
-                    <div className="mt-1 text-gray">{desc}</div>
+                    <div className="font-heading text-xl font-medium">{name}</div>
+                    <div className="mt-0.5 text-gray">{desc}</div>
                   </div>
                   <span aria-hidden className="text-2xl text-blue-light transition group-hover:translate-x-1 group-hover:text-blue-deep">
                     →
@@ -314,7 +241,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="faq" className="bg-bg-soft px-8 py-20">
+      <section id="faq" className="px-8 py-20">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[0.8fr_1.2fr]">
           <h2 className="font-heading text-3xl font-medium tracking-tight md:text-4xl">Questions</h2>
           <div className="divide-y divide-line border-y border-line">
@@ -331,7 +258,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="ask" className="px-8 py-20">
+      <section id="ask" className="bg-bg-soft px-8 py-20">
         <Suspense fallback={null}>
           <WaitlistForm />
         </Suspense>

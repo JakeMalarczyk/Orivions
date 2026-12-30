@@ -56,11 +56,6 @@ const TOOLS = [
     title: 'Solana token check',
     text: 'Paste a mint address and see who can still mint or freeze the token, next to its liquidity, pools and holders. No signup.',
   },
-  {
-    href: '/ai-proposal-generator',
-    title: 'AI proposal generator',
-    text: 'For providers: turn a client brief into a structured proposal with scope, milestones and pricing.',
-  },
 ];
 
 export const metadata: Metadata = {

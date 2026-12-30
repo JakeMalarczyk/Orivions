@@ -6,9 +6,9 @@ import PageHero, { HERO_SECONDARY } from '@/components/PageHero';
 import { SITE_URL, formatPostDate, isoDate, postUrl, sortedPosts } from '@/lib/blog';
 
 export const metadata: Metadata = {
-  title: 'Blog: Building the business layer for Solana',
+  title: 'Guides for hiring onchain service providers',
   description:
-    'Building in public: practical guides for hiring auditors and development teams in the Solana ecosystem, product updates with real numbers, and market data.',
+    'Practical guides for hiring auditors, developers and agencies for an onchain project, with real price ranges, checklists and our own research data.',
   alternates: {
     canonical: '/blog',
     types: { 'application/rss+xml': '/blog/rss.xml' },
@@ -51,8 +51,8 @@ export default function BlogIndexPage() {
       <PageHero
         narrow
         eyebrow="Blog"
-        title="Building the business layer for Solana, in public."
-        lede="Guides for hiring in the Solana ecosystem, and notes from building Orivions."
+        title="Guides for hiring auditors, developers and agencies."
+        lede="Checklists, price ranges and research for onchain teams that need outside help. Most guides cover Solana."
       >
         <Link href="/solana-glossary" className={HERO_SECONDARY}>
           Solana glossary

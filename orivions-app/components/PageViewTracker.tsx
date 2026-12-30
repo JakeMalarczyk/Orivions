@@ -17,9 +17,7 @@ const MONEY_PATHS = [
   /^\/providers/,
   /^\/login/,
   /^\/contact/,
-  /^\/founding-providers/,
   /^\/tools/,
-  /^\/ai-proposal-generator/,
   /^\/solana-(smart-contract-audits|development-companies|marketing-growth-agencies)/,
 ];
 

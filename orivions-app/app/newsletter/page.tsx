@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: 'Orivions newsletter',
   description: DESCRIPTION,
   alternates: { canonical: '/newsletter' },
+  robots: { index: false, follow: true },
   openGraph: {
     type: 'website',
     title: 'Orivions newsletter',
@@ -38,7 +39,6 @@ export default function NewsletterPage() {
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
             <li>New providers that passed our four human checks, and what they are good at.</li>
             <li>Guides and calculators for audits, launches and hiring, with real price ranges.</li>
-            <li>Updates on Founding Providers and on what we announce at Breakpoint.</li>
           </ul>
           <p className="mt-4 text-[15px] leading-relaxed text-ink">
             Not ready to subscribe? <Link href="/blog" className="text-blue-deep">Read the guides</Link> or{' '}

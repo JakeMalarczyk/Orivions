@@ -6,7 +6,6 @@ import { supabase, PROVIDER_CATEGORIES, type Company, type PortfolioItem, type S
 import { isDirectoryOpen } from '@/lib/directory';
 import ConciergeForm from '@/components/ConciergeForm';
 import ProviderContactForm from '@/components/ProviderContactForm';
-import { FoundingProviderCard } from '@/components/EarlyAccess';
 import PageHero from '@/components/PageHero';
 
 // UI strings for this page. The site is English-only by design; these were
@@ -63,20 +62,17 @@ export default function ProvidersCatalog({ providers }: { providers: Company[] }
   const directoryOpen = isDirectoryOpen(providers.filter((p) => p.verified).length);
 
   // Early access: no empty grid or zero counts; teams get a hand-picked
-  // shortlist and providers can apply for the founding cohort.
+  // shortlist.
   if (!directoryOpen) {
     return (
       <>
         <PageHero
           eyebrow="Early access"
           title={t.title}
-          lede="We verify our founding cohort one by one: real company, confirmed portfolio, a client reference and a call. Until the directory opens, our team matches you by hand."
+          lede="We verify providers one by one: real company, confirmed portfolio, a client reference and a call. Until the directory opens, our team matches you by hand."
         />
         <section className="mx-auto max-w-5xl px-8 pb-20 pt-12">
-        <div className="grid gap-5 md:grid-cols-[1.4fr_1fr]">
-          <ConciergeForm need="" source="providers" />
-          <FoundingProviderCard />
-        </div>
+        <ConciergeForm need="" source="providers" />
         </section>
       </>
     );
@@ -171,9 +167,6 @@ function ProviderCard({
         {provider.verified && (
           <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-bold text-ok">{t.verified}</span>
         )}
-        {provider.founding_provider && (
-          <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink">★ Founding</span>
-        )}
       </div>
       <div className="mt-1.5 text-xs font-semibold text-ink">{provider.category}</div>
       <p className="mt-2.5 line-clamp-3 text-[13px] text-gray">{provider.tagline || provider.description || t.noDesc}</p>
@@ -213,11 +206,6 @@ function ProviderDetailModal({
               {provider.verified && (
                 <span className="rounded-full bg-ok/10 px-2 py-0.5 text-xs font-bold text-ok">
                   {t.verified}
-                </span>
-              )}
-              {provider.founding_provider && (
-                <span className="rounded-full bg-ink/5 px-2 py-0.5 text-xs font-bold text-ink">
-                  ★ Founding
                 </span>
               )}
             </div>

@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: 'The directory looks empty. How do I find a provider now?',
-    a: 'The directory opens as the founding cohort passes verification. Until then, describe your project to Smart Match and the Orivions team will send a hand-picked shortlist with a reason for each match.',
+    a: 'The directory opens as providers pass verification. Until then, describe your project to Smart Match and the Orivions team will send a hand-picked shortlist with a reason for each match.',
   },
 ];
 
