@@ -141,7 +141,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-2 text-xs text-gray-soft">Illustration.</p>
           </figure>
         </div>
       </section>
